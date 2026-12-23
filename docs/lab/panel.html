@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>写作活动 · 宿主面板</title><link rel="stylesheet" href="base.css"><style>
+:root{--paper:#f3f4f8;--ink:#202438;--edge:#73798d;--accent:#4939be;--sub:#54586c;--on:white;--host:#fff;--tint:#e8eaf6}
+:root.dark{--paper:#191923;--ink:#f0efff;--edge:#9a9cbb;--accent:#bdb4ff;--sub:#c4c3d9;--on:#211765;--host:#252533;--tint:#393653;color-scheme:dark}
+main{max-width:820px;margin:auto;padding:20px clamp(10px,3vw,32px)}
+header{margin-bottom:22px}header label{display:flex;gap:10px;align-items:center;font-size:.875rem;flex-wrap:wrap}
+input{margin:0;min-height:44px}
+#host{container-type:inline-size;background:var(--host);border:1px solid color-mix(in srgb,var(--edge) 36%,transparent);border-radius:14px;width:100%;max-width:100%;margin:auto}
+section{padding:24px}h1{font-size:1.25rem}h2{font-size:1.0625rem}
+.pill{font-size:.8125rem;color:var(--accent);font-weight:600}
+#map{margin:20px 0 12px;display:grid;gap:5px;grid-template-columns:repeat(14,minmax(0,1fr))}
+#map button{border:0;min-height:0;min-width:0;padding:0;aspect-ratio:1;border-radius:4px;background:color-mix(in srgb,var(--accent) var(--pct),var(--host))}
+#map [aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+#map button:focus-visible{box-shadow:inset 0 0 0 2px var(--host);outline:3px solid var(--ink)}
+.legend{display:flex;align-items:center;gap:5px;font-size:.75rem;color:var(--sub)}
+.legend i{width:12px;height:12px;border-radius:3px;background:var(--accent)}
+.summary{padding-top:16px;margin-top:20px;border-top:1px solid var(--tint)}
+#stats{font-size:2rem;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+select{width:100%;background:var(--host);margin:8px 0 12px}
+#items{list-style:none;padding:0;margin:8px 0}
+#items li{padding:10px 0;border-bottom:1px solid var(--tint)}
+#detail{margin-top:16px}
+#detail p{margin:16px 0}
+@container(width < 400px){section{padding:16px}#map{gap:4px}#map button{border-radius:2px}}
+@media(forced-colors:active){#map button{border:1px solid ButtonText}#map [aria-pressed=true]{outline:3px solid Highlight}}
+</style>
+<main><header class="bar"><label>窗格宽度<input id="width" type="range" min="280" max="640" step="10" value="550"><output id="measure" for="width"></output></label><button id="theme">深色模式</button></header>
+<div id="host"><section><div class="bar"><h1>写作活动</h1><span class="pill">14 周</span></div>
+<small>9 月 14 日 — 12 月 20 日</small>
+<div id="map" role="group" aria-label="写作日期，左右移动一周，上下移动一天，回车打开"></div>
+<div class="bar"><div class="legend">少<i style="opacity:.08"></i><i style="opacity:.28"></i><i style="opacity:.54"></i><i style="opacity:.8"></i><i></i>多</div><small>每日更新篇数</small></div>
+<div class="summary"><div class="bar"><h2 id="day"></h2><div role="status" id="stats"></div></div>
+<label for="date">按日期查看</label><select id="date"></select>
+<button class="primary" id="show">查看当日记录</button></div>
+<div hidden id="detail"><h2 tabindex="-1" id="heading"></h2><ul id="items"></ul><button id="back">返回日期</button></div>
+</section></div></main>
+<script>
+const $=id=>document.getElementById(id)
+function resize(){$('host').style.width=$('width').value+'px';$('measure').textContent=$('host').offsetWidth+' px'}
+$('width').oninput=resize;addEventListener('resize',resize);resize()
+function theme(dark){document.documentElement.classList.toggle('dark',dark);$('theme').textContent=dark?'浅色模式':'深色模式'}
+theme(matchMedia('(prefers-color-scheme:dark)').matches)
+$('theme').onclick=()=>theme(!document.documentElement.classList.contains('dark'))
+const cells=[],names=['海岸线的晨雾','色彩与光线笔记','本周阅读摘录','雨天录音索引']
+const days=Array.from({length:98},(_,i)=>{
+ const d=new Date(2026,8,14+i),count=(i*23+Math.floor(i/3)*7+i*i)%13%5
+ return {day:(d.getMonth()+1)+' 月 '+d.getDate()+' 日',count}
+})
+let current=0,origin
+function choose(i,focus=false){
+ const data=days[i]
+ cells[current].tabIndex=-1;cells[current].setAttribute('aria-pressed','false')
+ current=i;cells[i].tabIndex=0;cells[i].setAttribute('aria-pressed','true')
+ $('date').value=String(i);$('day').textContent=data.day;$('stats').textContent=data.count+' 篇'
+ $('detail').hidden=true
+ if(focus)cells[i].focus()
+}
+function openDay(from){
+ origin=from
+ $('detail').hidden=false;$('heading').textContent=days[current].day+'的记录'
+ $('items').replaceChildren(...(days[current].count?names.slice(0,days[current].count):['当天没有更新']).map(t=>{let li=document.createElement('li');li.textContent=t;return li}))
+ $('heading').focus()
+}
+days.forEach(({day,count},i)=>{
+ const b=document.createElement('button')
+ b.setAttribute('aria-label',day+'，'+count+' 篇');b.setAttribute('aria-pressed','false')
+ b.title=day+' · '+count+' 篇';b.style.setProperty('--pct',[8,28,54,80,100][count]+'%')
+ b.style.gridRow=i%7+1;b.style.gridColumn=Math.floor(i/7)+1;b.tabIndex=-1
+ b.onclick=()=>{choose(i);openDay(b)}
+ b.onkeydown=e=>{
+   const target={ArrowUp:i-1,ArrowDown:i+1,ArrowLeft:i-7,ArrowRight:i+7,Home:0,End:97}[e.key]
+   if(target===undefined||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return
+   e.preventDefault();choose(Math.max(0,Math.min(97,target)),true)
+ }
+ $('map').append(b);cells.push(b)
+ $('date').add(new Option(day+' · '+count+' 篇',String(i)))
+})
+$('date').onchange=e=>choose(+e.target.value)
+$('show').onclick=()=>openDay($('show'))
+$('back').onclick=()=>{$('detail').hidden=true;origin.focus()}
+choose(93)
+</script></html>

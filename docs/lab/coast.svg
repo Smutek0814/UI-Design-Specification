@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 410">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a9cbcc"/><stop offset="1" stop-color="#fbe6bd"/></linearGradient>
+<linearGradient id="sea" x2=".25" y2="1"><stop stop-color="#558d98"/><stop offset="1" stop-color="#1b4555"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" stitchTiles="stitch"/></filter>
+<pattern id="lines" width="70" height="14" patternUnits="userSpaceOnUse"><path d="M0 3h25m7 5h25" stroke="#fff3da" opacity=".21"/></pattern></defs>
+<path d="M0 0H1000V410H0Z" fill="url(#sky)"/>
+<circle cx="716" cy="145" r="73" fill="#f47449"/>
+<path d="M0 178Q76 107 130 122T260 144L358 183L461 202H0Z" fill="#90afb0"/>
+<path d="M0 144L59 143 137 167 208 175 259 194 376 201H0" fill="#42727b"/>
+<path d="M0 200H1000V410H0Z" fill="url(#sea)"/>
+<path d="M0 200H1000V410H0Z" fill="url(#lines)"/>
+<path d="M650 201h132l-84 6 97 5-128 4 80 7-117 5 76 5-58 3 128 8-97 5 63 5-81 7 62 3-30 5 43 4-95 5 103 6-46 3 25 7-63 6 86 9-40 5 12 8" fill="#fdc384" opacity=".9"/>
+<path d="M1000 142L964 150 928 173 901 175 844 193 806 200H1000" fill="#315566"/>
+<g fill="none" stroke="#cbe0ce" stroke-width="2"><path d="M0 303Q178 257 320 298T617 309M217 326Q340 301 485 340T829 349M530 371Q738 399 1000 320M42 258L203 252M373 244L520 242"/></g>
+<path d="M0 260L65 247 114 236 160 255 192 245 260 261 284 293 329 300 376 343 423 351 553 410H0" fill="#173741"/>
+<path d="M0 286L73 275 101 286 122 275 168 300 207 307 223 336 260 351 291 382 347 410H0" fill="#315763"/>
+<g transform="translate(181 92)"><path d="M-20 159L-10 31H11L21 159Z" fill="#fff0c8"/><path d="M0 31H11L21 159H5Z" fill="#bdba9c"/><path d="M-14 73H14L16 95H-16Z" fill="#e96644"/><path d="M-14 11H14V30H-14Z" fill="#ffd27f" stroke="#193745" stroke-width="4"/><path d="M-20 11L0 -3 20 11M-21 29H21V36H-21Z" fill="#193745"/><path d="M0 -2v-13M-3 120v14" stroke="#193745" stroke-width="4"/></g>
+<path d="M407 95q12 -3 19 6q6 -12 18 -12M476 74q9 -2 14 4q6 -9 13 -9M539 107q8 -2 13 4q6 -9 14 -9" stroke="#254659" stroke-width="3" fill="none"/>
+<path d="M1000 279L937 306 894 309 845 353 794 360 728 410H1000" fill="#183741"/>
+<path d="M0 0H1000V410H0Z" filter="url(#grain)" opacity=".16"/>
+</svg>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>今日计划 · 跨端验收</title>
+<link rel="stylesheet" href="ui.css">
+<body>
+<main>
+<nav aria-label="任务视图" id="side"></nav>
+<section id="list" aria-label="计划列表">
+  <div class="bar"><button id="open" aria-label="打开导航" data-tip="打开导航"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4H18M2 10H18M2 16H18"/></svg></button><span>12 月 20 日　星期日</span><button id="theme">深色模式</button></div>
+  <div class="head"><h1>今日计划</h1><button class="primary" id="add">新建任务</button></div>
+  <div id="progress"></div>
+  <div id="rows"></div>
+  <div id="bottom"></div>
+</section>
+<section id="detail" aria-label="任务详情">
+  <div id="empty">选择一项任务查看详情</div>
+  <form hidden novalidate>
+    <div class="bar"><h2>编辑任务</h2><button id="back" type="button">返回列表</button></div>
+    <label for="title">任务标题</label>
+    <input id="title" maxlength="80" aria-describedby="titleError" required>
+    <div id="titleError" role="alert"></div>
+    <label for="clock">开始时间</label>
+    <div class="field"><input id="clock" aria-describedby="clockError" required autocomplete="off">
+    <input type="time" id="picker" aria-label="选择时间"></div>
+    <div id="clockError" role="alert"></div>
+    <div class="actions"><div id="fail" role="alert"></div><button class="primary" id="save">保存任务</button></div>
+  </form>
+</section>
+</main>
+<div role="status" id="notice"></div>
+<dialog aria-labelledby="question"><h2 id="question"></h2><div id="choices"></div></dialog>
+<script src="app.js"></script>
+</body></html>

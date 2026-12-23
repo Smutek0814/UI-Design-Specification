@@ -1,0 +1,169 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>跨项目审查</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;background:#f8f7f4;color:#1b1c1e;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:#953f20;text-underline-offset:4px}main{margin:auto;max-width:1270px;padding:0 36px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px}
+nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:36px 8px 48px 0}
+nav a{display:block;text-decoration:none;color:inherit;font-size:14px;padding:6px 10px}nav a[aria-current],nav a:hover{color:#953f20;background:#eeeae1;box-shadow:inset 3px 0 #a34b25}
+nav span{display:inline-block;font:13px Georgia;width:32px;color:#666}
+article{min-width:0;padding:44px 0 100px}h1,h2{font:600 42px/1.35 Georgia,"Songti SC",SimSun,serif;margin:0 0 20px}h1:after{display:block;content:"";width:24px;height:3px;background:#a34b25;margin-top:8px}h2{font-size:30px;margin-top:52px;border-top:1px solid #d6d1c8;padding-top:30px}h3{margin-top:32px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7;background:white}th,td{text-align:left;padding:12px;vertical-align:top;border-bottom:1px solid #dfdcd4}th{background:#edeae3}td:first-child{min-width:104px}li{margin:8px 0}code{font-size:.92em}pre{white-space:pre-wrap}i{display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:middle;border:1px solid #888;border-radius:4px}details{display:none}
+@media(max-width:850px){main{display:block;padding:0 16px}article{padding-top:24px}nav{display:none}details{display:block;margin-top:20px}summary{cursor:pointer;color:#953f20}details a{display:inline-block;padding:8px}details span{display:none}h1{font-size:32px}h2{font-size:24px}th,td{padding:7px;font-size:13px}td:first-child{min-width:0}table{table-layout:fixed}}
+@media print{main{display:block;padding:0}nav,details{display:none}tr,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}body{background:white}}
+
+:root{--ink:#18221e;--paper:#f8f9f5;--muted:#505e55;--accent:#134f43;--panel:#fff;--tint:#e2eee7;--line:#ccd4cd;color-scheme:light}
+@media screen and (prefers-color-scheme:dark){
+:root{--ink:#e0ece7;--paper:#161e1b;--muted:#bed0c7;--accent:#a4e4bb;--panel:#1e2824;--tint:#294038;--line:#475e54;color-scheme:dark}}
+body{background:var(--paper);color:var(--ink)}
+a{color:var(--accent)}
+nav a{color:var(--ink)}
+nav span,output{color:var(--muted)}
+nav a[aria-current],nav a:hover{background:var(--tint);color:var(--accent);box-shadow:inset 3px 0 var(--accent)}
+h1:after{background:var(--accent)}
+h2,td,th{border-color:var(--line)}
+h2{font:600 1.65rem/1.45 system-ui,sans-serif}
+table{background:var(--panel)}
+th{background:var(--tint)}
+summary{color:var(--accent)}
+input{display:block;box-sizing:border-box;width:100%;max-width:420px;border-radius:6px;border:1px solid var(--muted);font:inherit;color:inherit;background:var(--panel);padding:10px 12px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.search{margin:0 4px 14px;font-size:.875rem}
+.search output{display:block;font-size:.8125rem;margin:4px 0}
+[hidden]{display:none!important}
+article>details{padding:12px 0}
+h2:focus{outline:none}
+.table-wrap{max-width:100%;overflow:auto}
+@media(max-width:580px){.table-wrap table{min-width:33rem;table-layout:auto}.table-wrap{padding-bottom:6px}h1{font-size:1.75rem}h2{font-size:1.35rem}}
+@media print{.table-wrap{overflow:visible}.table-wrap table{min-width:0}h2,h3{break-after:avoid}article>a{display:none}}
+</style><main><nav aria-label="目录"><div class="search"><label>查找本页章节<input type="search" placeholder="输入标题或正文关键词"></label><output aria-live="polite"></output></div><a href="#结论与优先级"><span>01</span>结论与优先级</a><a href="#Orbit"><span>02</span>Orbit</a><a href="#个人博客"><span>03</span>个人博客</a><a href="#StudyTrack"><span>04</span>StudyTrack</a><a href="#复现范围"><span>05</span>复现范围</a><a href="#候选方案实测"><span>06</span>候选方案实测</a></nav><article><a href="./个人UI设计规范.html">通用规范</a>　<a href="./index.html">设计工作台</a>　<a href="./跨项目审查.md">Markdown 原文</a><details><summary>章节目录</summary><div class="search"><label>查找本页章节<input type="search" placeholder="输入标题或正文关键词"></label><output aria-live="polite"></output></div><a href="#结论与优先级"><span>01</span>结论与优先级</a><a href="#Orbit"><span>02</span>Orbit</a><a href="#个人博客"><span>03</span>个人博客</a><a href="#StudyTrack"><span>04</span>StudyTrack</a><a href="#复现范围"><span>05</span>复现范围</a><a href="#候选方案实测"><span>06</span>候选方案实测</a></details><br><h1>跨项目 UI 审查</h1>
+<p>2026-12-21 · 只读检查本机三个项目。对照<a href="./%E4%B8%AA%E4%BA%BAUI%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83.md">通用规范</a>确定优先级。P1 表示常用路径存在操作或识别风险，P2 表示跨端一致性需要补证。未修改以下项目。</p>
+<h2 id="结论与优先级">结论与优先级</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>保留</th>
+<th>优先检查</th>
+<th>当前证据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Orbit</td>
+<td>宿主主题变量、原有日期操作</td>
+<td>P1 热力图键盘路径和命中区域</td>
+<td>源码及隔离 CSS 测量</td>
+</tr>
+<tr>
+<td>个人博客</td>
+<td>产品字体、文章层级、独立断点</td>
+<td>P1 代码复制按钮焦点</td>
+<td>隔离测试中浅底对比不足；线上背景待确认</td>
+</tr>
+<tr>
+<td>StudyTrack</td>
+<td>两端各自的导航和动效实现</td>
+<td>P2 查找历史记录和返回路径</td>
+<td>两端源代码；未做真机操作</td>
+</tr>
+</tbody></table>
+<h2 id="Orbit">Orbit</h2>
+<ul>
+<li><code>styles.css:3–16, 182–219</code> 使用宿主配色和减少动效规则，热力图有局部滚动。Chrome 隔离加载插件 CSS 后，单格为 12 × 12 CSS px，相邻行间距 3。实际宿主主题、缩放和系统输入方式会改变最终效果。</li>
+<li><code>src/dashboard/view.ts:320–337, 413–418, 437–456</code> 为日期和年内热力格分别设置按钮角色、可访问名称、Tab 停靠与键盘事件。每个年内格都加入 Tab 序列，连续按 Tab 移出整张图可能要经过数百个日期。</li>
+<li><strong>建议</strong>　光标键在日期间移动，整张网格只保留一个 Tab 入口，按 Enter 或空格沿用现有操作。触控提供日期选择器或按日列表作为等价入口，保留热力图密度。</li>
+<li><strong>复验</strong>　将插件分别放在窄侧栏和主窗格，切换两种宿主主题。从图前控件按 Tab 进入，方向键移动日期，Tab 离开，Shift+Tab 返回原日期。验证触控用户也能打开同一天的内容。</li>
+</ul>
+<h2 id="个人博客">个人博客</h2>
+<p>公开布局 <code>src/layouts/BaseLayout.astro:9–10</code> 先引入 <code>global.css</code> 再引入 <code>atlas.css</code>。后者第 39 行设置通用焦点样式，但 <code>global.css:2235–2236</code> 的复制按钮选择器优先级更高。下表为 Chrome 中按该顺序注入两份 CSS，使用 Tab 聚焦两个按钮后，对指定背景进行像素合成的结果。</p>
+<table>
+<thead>
+<tr>
+<th>测试对象</th>
+<th>轮廓颜色</th>
+<th>页面底 #FAF9F5</th>
+<th>内容底 #FFFEFA</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>普通按钮</td>
+<td><i style="background:#A94E32"></i>#A94E32</td>
+<td>5.21∶1</td>
+<td>5.44∶1</td>
+</tr>
+<tr>
+<td>.copy-code-button</td>
+<td>#A94E3280</td>
+<td>2.12∶1</td>
+<td>2.15∶1</td>
+</tr>
+</tbody></table>
+<p><strong>建议</strong>　用实际文章中的代码块、工具栏和明暗主题复测。若背景变化导致单一颜色不足 3∶1，给焦点增加独立底衬或双层轮廓。上述数据只对应两块浅色底，不能据此判定所有代码块或整个站点不合格。</p>
+<p><strong>复验</strong>　从正文链接按 Tab 到复制按钮，分别检查普通、聚焦、复制成功三种状态。测量轮廓与紧邻像素，确认未被代码块裁切。保留现有字体和文章布局，不套用管理台栏宽。</p>
+<h2 id="StudyTrack">StudyTrack</h2>
+<table>
+<thead>
+<tr>
+<th>观察点</th>
+<th>iOS</th>
+<th>Android</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一级入口</td>
+<td><code>iOS/StudyTrack/App/RootView.swift:21–25</code> 包含首页、科目、成绩分析、设置</td>
+<td><code>Android/app/src/main/java/com/repea/studytrack/ui/components/BottomNavigationBar.kt:34–41</code> 另有 ExamList</td>
+</tr>
+<tr>
+<td>上下文适配</td>
+<td><code>RootView.swift:28–31,69</code> 对减少动态效果做分支，使用 NavigationStack</td>
+<td>同一导航文件第 54–74 行按可用宽度小于 360 dp 切换紧凑布局</td>
+</tr>
+<tr>
+<td>记录入口</td>
+<td><code>Features/HomeView.swift:53–78</code> 提供添加成绩、批量录入和记录行</td>
+<td>底部导航有考试列表入口</td>
+</tr>
+</tbody></table>
+<p><strong>判断</strong>　四项和五项的差异本身不构成缺陷。源码能确认入口结构，无法确认两个平台能否同样方便地定位一条较早记录。不要仅为统一数量给 iOS 添加标签页。</p>
+<p><strong>复验</strong>　使用同一组跨月记录，在两端找到指定历史成绩、修改并返回。记录起点、路径、是否回到原筛选和滚动位置。在 Android 紧凑布局及 iOS 大字号下检查活动标签是否同时有可读名称和选中状态。</p>
+<h2 id="复现范围">复现范围</h2>
+<p>在原工作区执行 <code>python -X utf8 tests/audit.py</code>。脚本使用同级项目的源码和 Chrome，在隔离页面读取焦点轮廓、合成色及格子尺寸。它不执行目标应用脚本，不连接后台，不向目标项目写入。宿主运行时、真实文章和两款原生应用仍需按上述步骤复验。</p>
+<h2 id="候选方案实测">候选方案实测</h2>
+<p><a href="./evidence/isolated.json">隔离试验记录</a>保留了原样式与候选样式的测量结果。浅底复制按钮的焦点改用不透明操作色，两种底色对比度分别由 2.12、2.15 提升至 5.21、5.44。热力图按相同数量构造 98 个日期格，在原逐格停靠的模拟结构和<a href="./lab/panel.html">单入口原型</a>中，从第一个可聚焦日期到下一个网格外控件分别需要 98 次和 1 次 Tab。未更改原项目，也未在真实文章、宿主或原生设备中签收。</p>
+</article></main><script>(function setup(){
+ const heads=[...document.querySelectorAll('article h2')]
+ const texts=heads.map(h=>{
+  h.tabIndex=-1
+  let s=h.textContent
+  for(let n=h.nextElementSibling;n&&n.tagName!=='H2';n=n.nextElementSibling)s+=' '+n.textContent
+  return s.toLowerCase()
+ })
+ const menus=[document.querySelector('nav'),document.querySelector('details')]
+ for(const m of menus){
+  const input=m.querySelector('input'),out=m.querySelector('output'),links=[...m.querySelectorAll('a')]
+  function find(){
+   const q=input.value.trim().toLowerCase()
+   links.forEach((a,i)=>a.hidden=!texts[i].includes(q))
+   out.textContent=q?'匹配 '+links.filter(a=>!a.hidden).length+' 个章节':''
+  }
+  input.oninput=find
+  input.onkeydown=e=>{
+    if(e.key==='Escape'){input.value='';find()}
+    if(e.key==='Enter'&&!e.isComposing)links.find(a=>!a.hidden)?.click()
+  }
+  links.forEach((a,i)=>a.addEventListener('click',()=>{
+    if(m.tagName==='DETAILS')m.open=false
+    requestAnimationFrame(()=>heads[i].focus({preventScroll:true}))
+  }))
+ }
+ document.querySelectorAll('table').forEach(t=>{
+  const wrap=document.createElement('div')
+  wrap.className='table-wrap'
+  t.before(wrap);wrap.append(t)
+  wrap.tabIndex=0;wrap.setAttribute('role','region')
+  wrap.setAttribute('aria-label',t.querySelector('tr')?.innerText.trim().replace(/\s+/g,'、')+' 表格')
+ })
+ function update(){
+  const i=heads.findLastIndex(h=>h.getBoundingClientRect().top<110)
+  menus[0].querySelectorAll('a').forEach((a,n)=>n===i?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+ }
+ addEventListener('scroll',update);update()
+})()</script></html>

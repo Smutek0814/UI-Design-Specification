@@ -1,0 +1,28 @@
+{
+  "copyButton": [
+    [
+      "original",
+      "--bg",
+      2.12
+    ],
+    [
+      "original",
+      "--surface",
+      2.15
+    ],
+    [
+      "candidate",
+      "--bg",
+      5.21
+    ],
+    [
+      "candidate",
+      "--surface",
+      5.44
+    ]
+  ],
+  "tabSteps": [
+    98,
+    1
+  ]
+}

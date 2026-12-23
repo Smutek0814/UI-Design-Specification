@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今日计划 · 四种跨端设计样例</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9eaed;color:#23252c;font:15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}button,input,select{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;padding:0}button:hover{filter:brightness(.92);text-decoration:underline}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3878dc;outline-offset:2px}
+header,nav,.line,.group,.row,.hero,.stats,.filters,footer{display:flex;align-items:center;gap:12px}
+header{background:#202126;color:white;padding:12px 3vw;justify-content:space-between;flex-wrap:wrap}header button{padding:9px 14px;border-radius:7px;color:#d9d9df;font-size:14px}header button[aria-pressed=true]{color:#202126;background:white}nav,.group{gap:3px}header .group{background:#36373e;border-radius:9px;padding:3px}
+main{margin:26px auto;width:min(1200px,95%);container-type:inline-size;box-shadow:0 10px 36px #20212612;border-radius:18px;overflow:hidden}
+main.phone{width:min(390px,100%)}article,dialog{--bg:#faf9f5;--ink:#292720;--muted:#706c63;--line:#dfddd5;--accent:#a34625;--soft:#efece4;--radius:10px;color:var(--ink);background:var(--bg)}
+article{min-height:680px;padding:32px 4cqw;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:4cqw}
+.b{--bg:#f2f2f7;--ink:#151519;--muted:#62626c;--accent:#0062ce;--soft:#e2ebfc;--line:#dddde3;--radius:22px}
+.c{--bg:#f3f5f8;--ink:#181a20;--muted:#596271;--accent:#0052d9;--soft:#e9f1ff;--line:#e5e8ec;--radius:6px}
+.d{--bg:white;--ink:#1c1f23;--muted:#626970;--accent:#5740c6;--soft:#efecff;--line:#e6e8eb;--radius:5px}
+section,aside{min-width:0}.line,footer,.hero,.stats{justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:36px;letter-spacing:-1px;line-height:1.25}h2{font-size:18px}.a h1,.a h2,.a .date,.a strong{font-family:Georgia,"Songti SC",SimSun,serif}.a h1{font-size:44px}.date,small,footer,.note{color:var(--muted);font-size:14px}.date{margin-bottom:7px}
+.hero{min-height:155px;position:relative}.hero>div{position:relative;z-index:1}.hero svg{width:45%;max-width:300px}.hero p{margin-top:12px;color:var(--muted)}.add,.save{background:var(--accent);color:white;padding:10px 17px;border-radius:var(--radius);font-weight:600;white-space:nowrap}.a .add{border-radius:30px}.toolbar{margin:22px 0 16px}
+.filters{gap:5px}.filters button{color:var(--muted);padding:9px 13px;border-radius:var(--radius);font-size:14px}.filters button[aria-pressed=true]{background:var(--soft);color:var(--accent);font-weight:600}
+.row{min-height:72px;border-top:1px solid var(--line);padding:6px 1px;gap:9px}.edit{flex:1;text-align:left;min-width:0;overflow-wrap:anywhere;font-weight:600;font-size:16px;padding:9px 0}.done .edit{color:var(--muted);text-decoration:line-through}.check{width:44px;height:44px;display:grid;place-items:center;flex-shrink:0}.check span{border:1.6px solid var(--muted);border-radius:50%;width:21px;height:21px;display:grid;place-content:center;font-weight:bold;font-size:14px}.done .check span{background:var(--accent);border-color:transparent;color:white}
+.tag{padding:3px 9px;border-radius:5px;font-size:12px;background:var(--soft);color:var(--accent)}time{font:15px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;padding:10px 0 10px 12px}
+aside{border-left:1px solid var(--line);padding:25px 0 0 28px}aside h2{margin-bottom:22px}aside strong{font-size:34px}aside p{margin:12px 0 18px}.track{display:flex;gap:4px;margin:14px 0 28px}.track i{height:7px;border-radius:4px;flex:1;background:var(--line)}.track i.full{background:var(--accent)}.summary{padding:14px 0;border-bottom:1px solid var(--line)}.note{line-height:1.8;margin-top:30px}
+.b .hero{color:var(--accent)}.b .hero svg{width:110px}.b .rows,.b aside,.c .rows,.c aside{background:white;border-radius:var(--radius);padding:0 18px}.b aside,.c aside{padding:24px}.b .row:first-child,.c .row:first-child{border:0}.b .filters{background:#e1e1e8;border-radius:40px;padding:3px}.b .filters button[aria-pressed=true]{background:white;color:#111;box-shadow:0 2px 4px #12121218}.b .add{box-shadow:0 4px 12px #0062ce30}.b .tag{background:none;padding:0}.b .row{min-height:76px}
+.c .hero,.d .hero{min-height:94px}.c h1,.d h1{font-size:28px}.stats{gap:12px;margin:16px 0}.stats>div{background:white;border-radius:6px;padding:15px 20px;flex:1}.stats strong{font:600 30px/1.3 "Segoe UI";display:block}.stats>div:first-child{background:var(--accent);color:white}.stats>div:first-child small{color:white}.c .check span,.d .check span{border-radius:4px;width:17px;height:17px;font-size:12px}.c .filters button,.d .filters button{border-radius:0}.c .filters button[aria-pressed=true],.d .filters button[aria-pressed=true]{box-shadow:inset 0 -3px var(--accent);background:none}.c .row,.d .row{min-height:58px}.c .edit,.d .edit{font-size:14px}.c .tag,.d .tag{border-radius:3px}.t1{background:#e2f6ef;color:#12664f}.t2{background:#fff0d8;color:#8b4900}
+.d .row{padding:4px 10px}.d .row:hover{background:#f7f7fa}.d .rows{border:1px solid var(--line);border-radius:7px;overflow:hidden}.d .head{min-height:40px;background:#f6f7fa;border:0;color:var(--muted);font-size:13px}.head b{flex:1;margin-left:53px}.head span{width:48px;text-align:center}.head span:last-child{width:50px}.timeline{display:flex;height:52px;align-items:end;gap:4px;margin:8px 0}.timeline i{background:var(--soft);flex:1;border-radius:3px}.timeline i.busy{background:var(--accent)}.hours{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+footer{max-width:1200px;width:94%;margin:0 auto 24px;color:#494d57;flex-wrap:wrap}footer a{color:inherit}.blank{padding:50px 0;text-align:center}dialog{border:none;border-radius:16px;width:min(390px,94%);padding:24px}dialog::backdrop{background:#16192266}label{display:block;margin:18px 0}input,select{display:block;width:100%;border:1px solid #878787;background:white;border-radius:6px;padding:10px;margin-top:6px}dialog .line{margin-top:24px}dialog button{padding:10px}
+@container(max-width:850px){article{display:block}aside{display:none}}
+@container(max-width:550px){article{padding:22px 16px;min-height:806px}.hero{min-height:122px}.a h1,h1{font-size:32px}.hero svg{width:38%}.b .hero svg{width:80px}.date,.hero p{font-size:13px}.toolbar{gap:4px;margin:14px 0}.filters{gap:0}.filters button{padding:10px 8px;font-size:13px}.add{padding:11px 12px;font-size:14px}.edit{font-size:15px}.row{gap:5px}.b .rows,.c .rows{padding:0 8px}.check{width:44px}.filters button,.edit,.row button,.add{min-height:44px}.row button:last-child{min-width:44px}.stats{gap:6px}.stats>div{padding:11px}.stats strong{font-size:24px}.stats small{font-size:12px}.d .row{padding:6px 4px}.head b{margin-left:43px}.tag{padding:3px 5px}time{padding-left:4px;font-size:14px}.d .head span{width:36px}.d .head span:last-child{width:44px}.a .tag,.b .tag{display:none}.a .row,.b .row{min-height:70px}.c .hero,.d .hero{min-height:75px}.b .filters button{padding:9px 7px}}
+@media(max-width:760px){header{gap:4px;padding:8px 10px}header strong{font-size:14px}header button{padding:9px;font-size:13px}nav{order:3;width:100%;justify-content:space-between}main{margin:12px auto}footer{font-size:12px}}
+@media(max-width:400px){main{width:100%;border-radius:0}header button{padding:8px 5px}}
+</style>
+<header><strong>跨端设计样例</strong><nav aria-label="设计方向"></nav><div class="group"><button id="auto">自适应</button><button id="phone">手机</button></div></header>
+<main><article></article></main>
+<footer><span id="desc"></span><a id="source" target="_blank" rel="noopener">设计参考 ↗</a><button id="reset">还原示例数据</button></footer>
+<dialog><form><h2></h2><label>任务标题<input required maxlength="50" pattern=".*\S.*"></label><label>开始时间<input type="time" required></label><label>分类<select><option>设计</option><option>学习</option><option>生活</option></select></label><div class="line"><button type="button" id="cancel">取消</button><button class="save">保存任务</button></div></form></dialog>
+<script>
+const $=s=>document.querySelector(s), app=$('article'),modal=$('dialog'),form=$('form')
+const styles=[
+['Anthropic','衬线标题、暖纸色背景与手绘山景，时间沿右侧对齐。','https://github.com/anthropics/skills/blob/main/skills/brand-guidelines/SKILL.md'],
+['Apple','圆环显示完成进度，分段控件筛选列表，任务按时段分组。','https://developer.apple.com/videos/play/wwdc2025/219/'],
+['腾讯','借鉴 TDesign，用数字概览、标签页和状态标签组织任务。','https://github.com/Tencent/tdesign'],
+['字节跳动','借鉴 Semi Design，用表格和时间分布图对照任务与时刻。','https://semi.design/zh-CN/show/table']]
+const seed=[['整理调研笔记','08:30','学习',true],['绘制图标草图','10:00','设计',true],['调整首页排版','11:30','设计'],['阅读设计案例','14:00','学习'],['检查手机布局','16:30','设计'],['沿河散步','18:00','生活']]
+let tasks=structuredClone(seed),mode=0,filter=0,current
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const hills='<svg aria-hidden="true" viewBox="0 0 280 145"><circle cx="189" cy="53" r="36" fill="#d5704e"/><path fill="#f1dfca" d="M0 128 Q48 86 87 90 T169 86 T280 77V130H0Z"/><path fill="#c5c6a8" d="M0 130Q42 127 93 96T182 94T280 86V130Z"/><path fill="#586853" d="M38 130Q95 115 147 117T228 105T280 101V130Z"/><path d="M0 130Q55 105 99 107T181 89T280 74M50 130Q103 119 137 123T224 115T280 106M108 53l7 3 8-6M85 42l6 2 5-5" fill="none" stroke="#3c4335" stroke-width="1.5"/></svg>'
+function render(){
+ const n=tasks.length,k=tasks.filter(t=>t[3]).length,p=Math.round(k/n*100)
+ app.className='abcd'[mode]
+ $('nav').innerHTML=styles.map(([name],i)=>'<button aria-pressed="'+(mode===i)+'" onclick="mode='+i+';render();document.querySelectorAll(\'nav button\')['+i+'].focus()">'+name+'</button>').join('')
+ $('#desc').textContent=styles[mode][1];$('#source').href=styles[mode][2]
+ const ring='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="41" stroke="#d9e2f6" fill="none" stroke-width="10"/><circle cx="50" cy="50" r="41" stroke="currentColor" fill="none" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="'+p+' 100" transform="rotate(-90 50 50)"/><text x="50" y="57" font-size="21" font-weight="700" text-anchor="middle" fill="currentColor">'+p+'%</text></svg>'
+ const stats='<div class="stats">'+['待完成','已完成','完成率'].map((t,i)=>'<div><small>'+t+'</small><strong>'+[n-k,k,p+'%'][i]+'</strong></div>').join('')+'</div>'
+ const bars='<div class="timeline" aria-label="每小时任务分布">'+Array.from({length:24},(_,i)=>{const num=tasks.filter(t=>+t[1].slice(0,2)===i).length;return '<i title="'+i+' 点 · '+num+' 项" class="'+(num?'busy':'')+'" style="height:'+Math.min(52,8+num*22)+'px"></i>'}).join('')+'</div><div class="hours"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>'
+ let rows='',last=''
+ tasks.forEach(([title,time,tag,done],i)=>{
+ if(filter===1&&done||filter===2&&!done)return
+ const period=time<'12:00'?'上午':time<'18:00'?'下午':'晚上'
+ if(mode===1&&last!==period){rows+='<h2 style="padding:15px 0 7px;font-size:15px;color:var(--muted)">'+period+'</h2>';last=period}
+ const label=esc(title)
+ rows+='<div class="row '+(done?'done':'')+'"><button id="check'+i+'" class="check" aria-label="完成 '+label+'" aria-pressed="'+!!done+'" onclick="toggle('+i+')"><span>'+(done?'✓':'')+'</span></button><button class="edit" onclick="editTask('+i+')">'+label+'</button><span class="tag t'+['设计','学习','生活'].indexOf(tag)+'">'+tag+'</span><button aria-label="修改 '+label+' 的时间" onclick="editTask('+i+')"><time>'+time+'</time></button></div>'
+ })
+ app.innerHTML='<section><div class="hero"><div><div class="date">12 月 20 日　星期日</div><h1>今日计划</h1>'+(mode!==2?'<p>已完成 '+k+' 项，还剩 '+(n-k)+' 项</p>':'')+'</div>'+[hills,ring,'',''][mode]+'</div>'+['','',stats,bars][mode]+'<div class="line toolbar"><div class="filters">'+['全部','待完成','已完成'].map((t,i)=>'<button aria-pressed="'+(filter===i)+'" onclick="filter='+i+';render();activeFilter()">'+t+'</button>').join('')+'</div><button class="add" onclick="editTask(-1)">＋ 新建任务</button></div><div class="rows">'+(mode===3?'<div class="row head"><b>任务名称</b><span>分类</span><span>时间</span></div>':'')+(rows||'<p class="blank">没有符合条件的任务</p>')+'</div></section><aside><h2>今日进度</h2><strong>'+p+'%</strong><div class="track">'+tasks.map((_,i)=>'<i class="'+(i<k?'full':'')+'"></i>').join('')+'</div><h2>分类统计</h2>'+['设计','学习','生活'].map(tag=>{let list=tasks.filter(t=>t[2]===tag);return '<div class="line summary">'+tag+'<small>'+list.filter(t=>t[3]).length+' / '+list.length+'</small></div>'}).join('')+'<p class="note">点击任务标题或时间可编辑任务。切换设计时保留修改，刷新后恢复示例数据。</p></aside>'
+}
+function activeFilter(){$('.filters [aria-pressed=true]').focus()}
+function toggle(i){tasks[i][3]=!tasks[i][3];render();if($('#check'+i))$('#check'+i).focus();else activeFilter()}
+function editTask(i){current=i;modal.className=app.className;modal.querySelector('h2').textContent=i<0?'新建任务':'编辑任务';(tasks[i]||['','09:00','设计']).slice(0,3).forEach((v,j)=>form.elements[j].value=v);modal.showModal()}
+form.onsubmit=e=>{e.preventDefault();let t=[0,1,2].map(i=>form.elements[i].value.trim());t.push(!!tasks[current]?.[3]);if(current<0){tasks.push(t);filter=0}else tasks[current]=t;tasks.sort((a,b)=>a[1].localeCompare(b[1]));modal.close();render();$('#check'+tasks.indexOf(t)).nextElementSibling.focus()}
+$('#cancel').onclick=()=>modal.close()
+$('#reset').onclick=()=>{tasks=structuredClone(seed);filter=0;render()}
+function size(phone){$('main').classList.toggle('phone',phone);$('#auto').setAttribute('aria-pressed',!phone);$('#phone').setAttribute('aria-pressed',phone)}
+$('#auto').onclick=()=>size(false);$('#phone').onclick=()=>size(true)
+size(false);render()
+</script></html>

@@ -1,0 +1,22 @@
+:root {
+  --page: #F8F7F4;
+  --raised: #FFFFFF;
+  --ink: #1B1C1E;
+  --muted: #5F6166;
+  --accent: #A34B25;
+  --on: #FFFFFF;
+  --line: #E6E3DA;
+  --error: #A02732;
+  color-scheme: light;
+}
+:root.dark {
+  --page: #191917;
+  --raised: #252522;
+  --ink: #F5F2EB;
+  --muted: #B9B7AF;
+  --accent: #F6AA82;
+  --on: #24170F;
+  --line: #41413B;
+  --error: #FF9A9E;
+  color-scheme: dark;
+}

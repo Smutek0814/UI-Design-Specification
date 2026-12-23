@@ -1,0 +1,214 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>交付验收</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;background:#f8f7f4;color:#1b1c1e;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:#953f20;text-underline-offset:4px}main{margin:auto;max-width:1270px;padding:0 36px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px}
+nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:36px 8px 48px 0}
+nav a{display:block;text-decoration:none;color:inherit;font-size:14px;padding:6px 10px}nav a[aria-current],nav a:hover{color:#953f20;background:#eeeae1;box-shadow:inset 3px 0 #a34b25}
+nav span{display:inline-block;font:13px Georgia;width:32px;color:#666}
+article{min-width:0;padding:44px 0 100px}h1,h2{font:600 42px/1.35 Georgia,"Songti SC",SimSun,serif;margin:0 0 20px}h1:after{display:block;content:"";width:24px;height:3px;background:#a34b25;margin-top:8px}h2{font-size:30px;margin-top:52px;border-top:1px solid #d6d1c8;padding-top:30px}h3{margin-top:32px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7;background:white}th,td{text-align:left;padding:12px;vertical-align:top;border-bottom:1px solid #dfdcd4}th{background:#edeae3}td:first-child{min-width:104px}li{margin:8px 0}code{font-size:.92em}pre{white-space:pre-wrap}i{display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:middle;border:1px solid #888;border-radius:4px}details{display:none}
+@media(max-width:850px){main{display:block;padding:0 16px}article{padding-top:24px}nav{display:none}details{display:block;margin-top:20px}summary{cursor:pointer;color:#953f20}details a{display:inline-block;padding:8px}details span{display:none}h1{font-size:32px}h2{font-size:24px}th,td{padding:7px;font-size:13px}td:first-child{min-width:0}table{table-layout:fixed}}
+@media print{main{display:block;padding:0}nav,details{display:none}tr,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}body{background:white}}
+
+:root{--ink:#18221e;--paper:#f8f9f5;--muted:#505e55;--accent:#134f43;--panel:#fff;--tint:#e2eee7;--line:#ccd4cd;color-scheme:light}
+@media screen and (prefers-color-scheme:dark){
+:root{--ink:#e0ece7;--paper:#161e1b;--muted:#bed0c7;--accent:#a4e4bb;--panel:#1e2824;--tint:#294038;--line:#475e54;color-scheme:dark}}
+body{background:var(--paper);color:var(--ink)}
+a{color:var(--accent)}
+nav a{color:var(--ink)}
+nav span,output{color:var(--muted)}
+nav a[aria-current],nav a:hover{background:var(--tint);color:var(--accent);box-shadow:inset 3px 0 var(--accent)}
+h1:after{background:var(--accent)}
+h2,td,th{border-color:var(--line)}
+h2{font:600 1.65rem/1.45 system-ui,sans-serif}
+table{background:var(--panel)}
+th{background:var(--tint)}
+summary{color:var(--accent)}
+input{display:block;box-sizing:border-box;width:100%;max-width:420px;border-radius:6px;border:1px solid var(--muted);font:inherit;color:inherit;background:var(--panel);padding:10px 12px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.search{margin:0 4px 14px;font-size:.875rem}
+.search output{display:block;font-size:.8125rem;margin:4px 0}
+[hidden]{display:none!important}
+article>details{padding:12px 0}
+h2:focus{outline:none}
+.table-wrap{max-width:100%;overflow:auto}
+@media(max-width:580px){.table-wrap table{min-width:33rem;table-layout:auto}.table-wrap{padding-bottom:6px}h1{font-size:1.75rem}h2{font-size:1.35rem}}
+@media print{.table-wrap{overflow:visible}.table-wrap table{min-width:0}h2,h3{break-after:avoid}article>a{display:none}}
+</style><main><nav aria-label="目录"><div class="search"><label>查找本页章节<input type="search" placeholder="输入标题或正文关键词"></label><output aria-live="polite"></output></div><a href="#功能与交互"><span>01</span>功能与交互</a><a href="#跨引擎复跑"><span>02</span>跨引擎复跑</a><a href="#视觉反馈与回归"><span>03</span>视觉反馈与回归</a><a href="#实际发现与修复"><span>04</span>实际发现与修复</a><a href="#真实项目的隔离试验"><span>05</span>真实项目的隔离试验</a><a href="#仍未签收"><span>06</span>仍未签收</a></nav><article><a href="./个人UI设计规范.html">通用规范</a>　<a href="./index.html">设计工作台</a>　<a href="./交付验收.md">Markdown 原文</a><details><summary>章节目录</summary><div class="search"><label>查找本页章节<input type="search" placeholder="输入标题或正文关键词"></label><output aria-live="polite"></output></div><a href="#功能与交互"><span>01</span>功能与交互</a><a href="#跨引擎复跑"><span>02</span>跨引擎复跑</a><a href="#视觉反馈与回归"><span>03</span>视觉反馈与回归</a><a href="#实际发现与修复"><span>04</span>实际发现与修复</a><a href="#真实项目的隔离试验"><span>05</span>真实项目的隔离试验</a><a href="#仍未签收"><span>06</span>仍未签收</a></details><br><h1>交付验收 · v2.1</h1>
+<p><a href="./index.html">设计工作台</a> · <a href="./%E9%AA%8C%E6%94%B6%E8%AE%B0%E5%BD%95.md">Web 测试明细</a> · <a href="./evidence/engines.json">浏览器原始记录</a> · <a href="./evidence/isolated.json">隔离测量</a></p>
+<p>2026-12-21 · Windows 本机 · 本次范围为通用规范、离线阅读页、Web 参考实现、产品原型和项目级 AI 技能。不同套件存在覆盖重叠，按各自范围阅读，不将次数相加折算为产品分数。</p>
+<h2 id="功能与交互">功能与交互</h2>
+<table>
+<thead>
+<tr>
+<th>入口</th>
+<th>测试条件</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="./reference/index.html">Web 示例</a></td>
+<td>Chrome 主套件，含布局、状态、重复提交、键盘、模拟触控、浅深主题、组件和文档</td>
+<td>23 组通过，详见同版本测试明细</td>
+</tr>
+<tr>
+<td><a href="./lab/reading.html">阅读</a></td>
+<td>浏览器加载本地插图，切换字号和夜间模式</td>
+<td>通过</td>
+</tr>
+<tr>
+<td><a href="./lab/signal.html">编辑</a></td>
+<td>时间轴定位、重复标记、缩放、删除、撤销、跳转</td>
+<td>通过</td>
+</tr>
+<tr>
+<td><a href="./lab/panel.html">宿主面板</a></td>
+<td>1280 宽窗内独立调整 280、390、550、640，按键选日、日期选择器、恢复焦点</td>
+<td>通过</td>
+</tr>
+<tr>
+<td><a href="./reference/components.html">扩展控件</a></td>
+<td>只读与恢复、末页按键焦点、模拟系统深色、日期重排</td>
+<td>通过</td>
+</tr>
+<tr>
+<td><a href="./product-ui.zip">技能包</a></td>
+<td>三个发行副本一致，保留署名与许可，解压后运行。含 6 类负例和 4 个干净页面各 2 种宽度</td>
+<td>通过</td>
+</tr>
+</tbody></table>
+<h2 id="跨引擎复跑">跨引擎复跑</h2>
+<table>
+<thead>
+<tr>
+<th>引擎</th>
+<th>版本</th>
+<th>覆盖</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Chrome</td>
+<td>158.0.8127.37</td>
+<td>10 组通过，另执行 6 张截图比对和部分状态的 axe-core 扫描</td>
+</tr>
+<tr>
+<td>Firefox</td>
+<td>159.0</td>
+<td>相同的 10 组布局和交互检查通过</td>
+</tr>
+<tr>
+<td>WebKit</td>
+<td>27.2</td>
+<td>相同的 10 组布局和交互检查通过</td>
+</tr>
+</tbody></table>
+<p>三个原型各测 320、390、640、768、1024、1440 宽，并在 320 下将根字号提高到 200% 检查页面横向溢出。其余组覆盖原型行为、组件及列表详情。WebKit 在 Windows 上运行，不能等同于 iPhone 上的 Safari 和系统键盘。原始记录按引擎逐项列出。</p>
+<h2 id="视觉反馈与回归">视觉反馈与回归</h2>
+<table>
+<thead>
+<tr>
+<th>基线</th>
+<th>手机宽 390</th>
+<th>桌面宽 1440</th>
+<th>人工检查要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>阅读</td>
+<td><a href="./evidence/reading-mobile.png">手机</a></td>
+<td><a href="./evidence/reading-wide.png">桌面</a></td>
+<td>窄屏导文换至标题下方，桌面正文列窄于主图</td>
+</tr>
+<tr>
+<td>标注</td>
+<td><a href="./evidence/signal-mobile.png">手机</a></td>
+<td><a href="./evidence/signal-wide.png">桌面</a></td>
+<td>窄屏时间刻度减少，选中时间与标记仍可见</td>
+</tr>
+<tr>
+<td>面板</td>
+<td><a href="./evidence/panel-mobile.png">手机</a></td>
+<td><a href="./evidence/panel-wide.png">桌面</a></td>
+<td>网格保持 14 列，日期选择器独立存在</td>
+</tr>
+</tbody></table>
+<p>基线存放在 docs/evidence。再次渲染时像素任一 RGB 通道相差超过 16 计为变化；尺寸不同或变化面积超过 0.2% 则失败，保存 candidate 开头的候选截图。规则用于相同本机环境的漂移告警。首次独立复跑，6 张均未超过阈值。负例通过临时隐藏标注主体验证变化能够被拦截。更新基线前必须审阅差异和对应行为。字体、缩放和浏览器版本变化会影响像素结果。</p>
+<h2 id="实际发现与修复">实际发现与修复</h2>
+<table>
+<thead>
+<tr>
+<th>原问题</th>
+<th>修复</th>
+<th>反例与验证</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>只读开关遗漏日期及单选项</td>
+<td>改为按整个设置区域锁定业务字段</td>
+<td>锁定 8 项，解除后日期和输入仍在</td>
+</tr>
+<tr>
+<td>翻至末页后焦点掉到文档根部</td>
+<td>翻页后定位新页第一个复选框</td>
+<td>用 Enter 往返两页，验证焦点和跨页选择</td>
+</tr>
+<tr>
+<td>宽窗口中的窄侧栏仍用桌面内边距</td>
+<td>给组件示例设置局部宽度容器</td>
+<td>保持窗口 1280 宽，改变子面板，复核两列与一列</td>
+</tr>
+<tr>
+<td>组件页首次加载未跟随系统深色</td>
+<td>首次读取颜色偏好并保留手动切换</td>
+<td>模拟深色启动，读取实际根主题</td>
+</tr>
+</tbody></table>
+<h2 id="真实项目的隔离试验">真实项目的隔离试验</h2>
+<p><a href="./%E8%B7%A8%E9%A1%B9%E7%9B%AE%E5%AE%A1%E6%9F%A5.md">三个项目的源码审查</a>记录了原始观察和复验步骤。博客按钮加载本地 CSS 后覆盖一条轮廓颜色规则。页面浅底从 2.12∶1 变为 5.21∶1，内容浅底从 2.15∶1 变为 5.44∶1。模拟 98 格逐格停靠与单入口原型，从网格首个焦点到外部控件分别按 98 次与 1 次 Tab。StudyTrack 两端导航位置通过源码复核。没有修改、构建或发布三个产品。</p>
+<h2 id="仍未签收">仍未签收</h2>
+<ul>
+<li>iOS 和 Android 真机、实际系统字号、软键盘、触控手势、安全区与平台返回。</li>
+<li>VoiceOver、TalkBack、NVDA 的实际播报及高对比主题下的人工辨识。</li>
+<li>真实宿主插件、生产文章、在线服务持久化、真实网络并发和权限后端。</li>
+<li>新产品的视觉偏好、真实用户完成时间与误操作率。网页原型只使用模拟数据。</li>
+<li>不同客户端的自动技能选择。已校验包结构并进行独立评审，尚不能保证其他机器会自动加载。</li>
+</ul>
+<p>复跑环境与命令见<a href="../README.md">工程说明</a>。</p>
+</article></main><script>(function setup(){
+ const heads=[...document.querySelectorAll('article h2')]
+ const texts=heads.map(h=>{
+  h.tabIndex=-1
+  let s=h.textContent
+  for(let n=h.nextElementSibling;n&&n.tagName!=='H2';n=n.nextElementSibling)s+=' '+n.textContent
+  return s.toLowerCase()
+ })
+ const menus=[document.querySelector('nav'),document.querySelector('details')]
+ for(const m of menus){
+  const input=m.querySelector('input'),out=m.querySelector('output'),links=[...m.querySelectorAll('a')]
+  function find(){
+   const q=input.value.trim().toLowerCase()
+   links.forEach((a,i)=>a.hidden=!texts[i].includes(q))
+   out.textContent=q?'匹配 '+links.filter(a=>!a.hidden).length+' 个章节':''
+  }
+  input.oninput=find
+  input.onkeydown=e=>{
+    if(e.key==='Escape'){input.value='';find()}
+    if(e.key==='Enter'&&!e.isComposing)links.find(a=>!a.hidden)?.click()
+  }
+  links.forEach((a,i)=>a.addEventListener('click',()=>{
+    if(m.tagName==='DETAILS')m.open=false
+    requestAnimationFrame(()=>heads[i].focus({preventScroll:true}))
+  }))
+ }
+ document.querySelectorAll('table').forEach(t=>{
+  const wrap=document.createElement('div')
+  wrap.className='table-wrap'
+  t.before(wrap);wrap.append(t)
+  wrap.tabIndex=0;wrap.setAttribute('role','region')
+  wrap.setAttribute('aria-label',t.querySelector('tr')?.innerText.trim().replace(/\s+/g,'、')+' 表格')
+ })
+ function update(){
+  const i=heads.findLastIndex(h=>h.getBoundingClientRect().top<110)
+  menus[0].querySelectorAll('a').forEach((a,n)=>n===i?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+ }
+ addEventListener('scroll',update);update()
+})()</script></html>

@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>声场采样 · 片段标注</title><link rel="stylesheet" href="base.css"><style>
+:root{--paper:#121916;--ink:#edf7ef;--sub:#a1b6a9;--accent:#c7f778;--edge:#6e867b;--on:#1a2712;--border:#34423d;color-scheme:dark}
+main{max-width:1100px;margin:auto;padding:clamp(16px,4vw,44px)}
+header{border-bottom:1px solid var(--border);padding-bottom:16px}
+header b{letter-spacing:.1em}header span{color:var(--accent);font-size:.8125rem}
+button{border-radius:4px}
+h1{font-size:clamp(1.625rem,4vw,2.5rem);margin:18px 0 0;font-weight:550}
+#stamp{font:500 clamp(1.4rem,3vw,2rem)/1.3 Consolas,monospace;color:var(--accent)}
+#plot{display:block;width:100%;height:200px;background:#19231f;border:1px solid var(--border);margin-top:24px}
+.scale{font: .8125rem/2 Consolas,monospace;color:var(--sub)}
+label{font-size:.875rem}
+.control{display:flex;align-items:center;gap:14px;margin:4px 0;flex-wrap:wrap}
+.control input{flex:1 1 100px;min-height:44px;margin:0}
+#markers{margin-top:24px;padding-top:16px;border-top:1px solid var(--border)}
+h2{font-size:1.06rem}
+.row{display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:16px;border-bottom:1px solid var(--border);padding:6px 0}
+.row button{padding:4px 10px;background:none;border-color:transparent}
+.row button:first-child{color:var(--accent);font: .9375rem Consolas,monospace}
+.row button:last-child{color:var(--sub)}
+#label{background:#1c2924;border:1px solid var(--edge);border-radius:4px;min-height:44px;padding:8px 10px;flex:1 1 150px;width:100%}
+form{margin-top:20px}
+[role=status]{font-size:.875rem;min-height:1.5em;color:var(--accent)}
+@media(max-width:500px){#plot{height:150px}.row{gap:8px}.row button{padding:2px}.control{gap:8px}.scale span:nth-child(even){display:none}}
+</style>
+<main><header class="bar"><b>声场采样</b><span>模拟波形　/　60 秒</span></header>
+<div class="bar"><h1>西岸 · 风与潮</h1><div id="stamp">00:24</div></div>
+<small>拖动时间轴定位，或选择已有标记返回对应位置。</small>
+<svg id="plot" aria-label="前半段风声密集，后半段两次明显浪峰。下方时间轴可定位标注。" role="img" viewBox="0 0 900 200" preserveAspectRatio="none">
+<defs><pattern id="guide" width="75" height="50" patternUnits="userSpaceOnUse"><path d="M0 50V0H75" stroke="#36483f" fill="none"/></pattern></defs>
+<rect width="900" height="200" fill="url(#guide)"/><path id="wave" stroke="#669d89" stroke-width="2.4"/>
+<path id="played" stroke="#c7f778" stroke-width="2.4"/>
+<g id="lines"></g><path id="cursor" stroke="white" stroke-width="2"/>
+</svg>
+<div class="scale bar" aria-hidden="true"><span>00:00</span><span>00:10</span><span>00:20</span><span>00:30</span><span>00:40</span><span>00:50</span><span>01:00</span></div>
+<div class="control"><label for="time">定位时间</label><input id="time" type="range" min="0" max="60" value="24"></div>
+<form><label for="label">标记说明</label><div class="control"><input id="label" required maxlength="48" placeholder="例如 远处汽笛"><button id="add" class="primary">添加标记</button><button id="undo" type="button" disabled>撤销</button></div></form>
+<div role="status" id="msg"></div>
+<div id="markers"><div class="bar"><h2>片段标记</h2><small id="total"></small></div><div id="list"></div></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),stamp=t=>t===60?'01:00':'00:'+String(t).padStart(2,'0')
+let marks=[{t:7,n:'风吹过防波堤'},{t:26,n:'远处船笛'},{t:43,n:'第二次浪峰'}],historyStack=[]
+const bars=Array.from({length:224},(_,i)=>{
+ const drift=Math.abs(Math.sin(i*1.82)*Math.cos(i*.7))
+ const amp=6+(15+50*Math.pow(Math.sin(i*.068),4)+19*Math.sin(i*.3)**2)*(.37+drift*.8)
+ return 'M'+(i*4+3)+' '+(100-amp)+'v'+amp*2
+})
+$('wave').setAttribute('d',bars.join(''))
+function locate(t){
+ $('time').value=t;$('time').setAttribute('aria-valuetext',t+' 秒')
+ $('stamp').textContent=stamp(t);$('cursor').setAttribute('d','M'+Math.min(899,Math.max(1,t*15))+' 0v200')
+ $('played').setAttribute('d',bars.slice(0,Math.round(t/60*224)).join(''))
+}
+function show(){
+ $('total').textContent=marks.length+' 处';$('list').replaceChildren();$('lines').replaceChildren()
+ $('undo').disabled=!historyStack.length
+ marks.forEach((m,i)=>{
+ const row=document.createElement('div');row.className='row'
+ const jump=document.createElement('button'),name=document.createElement('span'),deleteBtn=document.createElement('button')
+ name.textContent=m.n;jump.textContent=stamp(m.t);jump.setAttribute('aria-label','定位到 '+stamp(m.t)+' '+m.n)
+ jump.onclick=()=>{locate(m.t);$('time').focus()}
+ deleteBtn.textContent='移除';deleteBtn.setAttribute('aria-label','移除 '+m.n)
+ deleteBtn.onclick=()=>{
+ historyStack.push([...marks]);marks.splice(i,1);show()
+ const entries=document.querySelectorAll('.row button:last-child')
+ ;(entries[i]||entries[i-1]||$('label')).focus()
+ $('msg').textContent='已移除，可撤销'
+ }
+ row.append(jump,name,deleteBtn);$('list').append(row)
+ const flag=document.createElementNS('http://www.w3.org/2000/svg','path')
+ flag.setAttribute('d','M'+(m.t*15)+' 0v200m0 -199h9l-9 10Z')
+ flag.setAttribute('stroke','#ffa777');flag.setAttribute('fill','#ffa777');$('lines').append(flag)
+ })
+}
+$('time').oninput=e=>locate(+e.target.value)
+$('undo').onclick=()=>{marks=historyStack.pop();show();$('msg').textContent='已撤销';if($('undo').disabled)$('label').focus()}
+document.querySelector('form').onsubmit=e=>{
+ e.preventDefault();const n=$('label').value.trim(),t=+$('time').value
+ if(!n||marks.some(m=>m.t===t&&m.n===n)){$('msg').textContent=n?'该时刻已有同名标记':'请填写标记说明';$('label').focus();return}
+ historyStack.push([...marks]);marks.push({t,n});marks.sort((a,b)=>a.t-b.t);show()
+ $('label').value='';$('msg').textContent='已添加 '+stamp(t)+' 标记';$('label').focus()
+}
+locate(24);show()
+</script></html>

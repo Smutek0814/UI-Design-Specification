@@ -1,0 +1,182 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>外部设计案例</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;background:#f8f7f4;color:#1b1c1e;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:#953f20;text-underline-offset:4px}main{margin:auto;max-width:1270px;padding:0 36px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px}
+nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:36px 8px 48px 0}
+nav a{display:block;text-decoration:none;color:inherit;font-size:14px;padding:6px 10px}nav a[aria-current],nav a:hover{color:#953f20;background:#eeeae1;box-shadow:inset 3px 0 #a34b25}
+nav span{display:inline-block;font:13px Georgia;width:32px;color:#666}
+article{min-width:0;padding:44px 0 100px}h1,h2{font:600 42px/1.35 Georgia,"Songti SC",SimSun,serif;margin:0 0 20px}h1:after{display:block;content:"";width:24px;height:3px;background:#a34b25;margin-top:8px}h2{font-size:30px;margin-top:52px;border-top:1px solid #d6d1c8;padding-top:30px}h3{margin-top:32px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7;background:white}th,td{text-align:left;padding:12px;vertical-align:top;border-bottom:1px solid #dfdcd4}th{background:#edeae3}td:first-child{min-width:104px}li{margin:8px 0}code{font-size:.92em}pre{white-space:pre-wrap}i{display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:middle;border:1px solid #888;border-radius:4px}details{display:none}
+@media(max-width:850px){main{display:block;padding:0 16px}article{padding-top:24px}nav{display:none}details{display:block;margin-top:20px}summary{cursor:pointer;color:#953f20}details a{display:inline-block;padding:8px}details span{display:none}h1{font-size:32px}h2{font-size:24px}th,td{padding:7px;font-size:13px}td:first-child{min-width:0}table{table-layout:fixed}}
+@media print{main{display:block;padding:0}nav,details{display:none}tr,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}body{background:white}}
+
+:root{--ink:#18221e;--paper:#f8f9f5;--muted:#505e55;--accent:#134f43;--panel:#fff;--tint:#e2eee7;--line:#ccd4cd;color-scheme:light}
+@media screen and (prefers-color-scheme:dark){
+:root{--ink:#e0ece7;--paper:#161e1b;--muted:#bed0c7;--accent:#a4e4bb;--panel:#1e2824;--tint:#294038;--line:#475e54;color-scheme:dark}}
+body{background:var(--paper);color:var(--ink)}
+a{color:var(--accent)}
+nav a{color:var(--ink)}
+nav span,output{color:var(--muted)}
+nav a[aria-current],nav a:hover{background:var(--tint);color:var(--accent);box-shadow:inset 3px 0 var(--accent)}
+h1:after{background:var(--accent)}
+h2,td,th{border-color:var(--line)}
+h2{font:600 1.65rem/1.45 system-ui,sans-serif}
+table{background:var(--panel)}
+th{background:var(--tint)}
+summary{color:var(--accent)}
+input{display:block;box-sizing:border-box;width:100%;max-width:420px;border-radius:6px;border:1px solid var(--muted);font:inherit;color:inherit;background:var(--panel);padding:10px 12px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.search{margin:0 4px 14px;font-size:.875rem}
+.search output{display:block;font-size:.8125rem;margin:4px 0}
+[hidden]{display:none!important}
+article>details{padding:12px 0}
+h2:focus{outline:none}
+.table-wrap{max-width:100%;overflow:auto}
+@media(max-width:580px){.table-wrap table{min-width:33rem;table-layout:auto}.table-wrap{padding-bottom:6px}h1{font-size:1.75rem}h2{font-size:1.35rem}}
+@media print{.table-wrap{overflow:visible}.table-wrap table{min-width:0}h2,h3{break-after:avoid}article>a{display:none}}
+</style><main><nav aria-label="目录"><div class="search"><label>查找本页章节<input type="search" placeholder="输入标题或正文关键词"></label><output aria-live="polite"></output></div><a href="#同一条记录如何跨窗口打开"><span>01</span>同一条记录如何跨窗口打开</a><a href="#编辑器与对话如何共享空间"><span>02</span>编辑器与对话如何共享空间</a><a href="#快捷操作怎样兼顾新用户"><span>03</span>快捷操作怎样兼顾新用户</a><a href="#表格如何支持批量操作"><span>04</span>表格如何支持批量操作</a><a href="#组件跨端复用的边界"><span>05</span>组件跨端复用的边界</a><a href="#视觉质量如何跨主题保持"><span>06</span>视觉质量如何跨主题保持</a><a href="#如何让密集工具有清晰的主次"><span>07</span>如何让密集工具有清晰的主次</a><a href="#键盘效率与可发现性"><span>08</span>键盘效率与可发现性</a><a href="#布局与间距参考"><span>09</span>布局与间距参考</a><a href="#动效工具选型"><span>10</span>动效工具选型</a></nav><article><a href="./个人UI设计规范.html">通用规范</a>　<a href="./index.html">设计工作台</a>　<a href="./外部设计案例.md">Markdown 原文</a><details><summary>章节目录</summary><div class="search"><label>查找本页章节<input type="search" placeholder="输入标题或正文关键词"></label><output aria-live="polite"></output></div><a href="#同一条记录如何跨窗口打开"><span>01</span>同一条记录如何跨窗口打开</a><a href="#编辑器与对话如何共享空间"><span>02</span>编辑器与对话如何共享空间</a><a href="#快捷操作怎样兼顾新用户"><span>03</span>快捷操作怎样兼顾新用户</a><a href="#表格如何支持批量操作"><span>04</span>表格如何支持批量操作</a><a href="#组件跨端复用的边界"><span>05</span>组件跨端复用的边界</a><a href="#视觉质量如何跨主题保持"><span>06</span>视觉质量如何跨主题保持</a><a href="#如何让密集工具有清晰的主次"><span>07</span>如何让密集工具有清晰的主次</a><a href="#键盘效率与可发现性"><span>08</span>键盘效率与可发现性</a><a href="#布局与间距参考"><span>09</span>布局与间距参考</a><a href="#动效工具选型"><span>10</span>动效工具选型</a></details><br><h1>外部设计案例与取舍</h1>
+<p><a href="./%E4%B8%AA%E4%BA%BAUI%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83.md">返回通用规范</a> · <a href="./%E9%A1%B9%E7%9B%AE%E6%8E%A5%E5%85%A5.md">项目接入表</a> · <a href="./%E8%B7%A8%E9%A1%B9%E7%9B%AE%E5%AE%A1%E6%9F%A5.md">本地项目审查</a></p>
+<p>按设计问题选择参考对象。下文“依据”对应官方说明、开发指南或公开项目文档。“采用”和“验证”是这套规范的工程决策，未对第三方产品做运行验收。</p>
+<h2 id="同一条记录如何跨窗口打开">同一条记录如何跨窗口打开</h2>
+<p><strong>依据</strong>　<a href="https://developer.apple.com/videos/play/wwdc2022/10058/">Apple 的 iPad 界面组织案例</a>展示分栏、自动布局与未选中时的详情占位。<a href="https://developer.android.com/develop/ui/compose/layouts/adaptive/list-detail">Android Compose 列表与详情</a>讨论多窗格和不同返回策略。</p>
+<p><strong>采用</strong>　内容由稳定 ID 标识。独立工具在宽窗并排查看，窄窗保留当前详情。只读浏览可按视图层级返回；需要逐条回看的工作流才把每次选择都加入历史。文章阅读不强制分栏。</p>
+<p><strong>验证</strong>　在列表依次打开甲、乙两条记录，缩窄并返回。事先写明返回列表还是甲，检查选中行、滚动锚点和草稿。平台按钮位置不参与业务一致性判定。</p>
+<h2 id="编辑器与对话如何共享空间">编辑器与对话如何共享空间</h2>
+<p><strong>依据</strong>　<a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them">Claude Artifacts</a>把可继续修改的成果与会话并置。<a href="https://code.visualstudio.com/api/ux-guidelines/webviews">VS Code Webviews</a>给出树形列表与独立详情的组合，并要求适配宿主主题。</p>
+<p><strong>采用</strong>　持久成果拥有独立选中状态与编辑草稿。大屏可并排，小屏用有标题的独立视图切换。短消息、一次性确认不需要第二个工作区。插件先用宿主支持的树、命令与菜单，自绘内容限制在必要区域。</p>
+<p><strong>验证</strong>　编辑到一半切回会话，再打开成果；核对光标、草稿和会话滚动位置。切换宿主主题，检查工具栏、编辑区和嵌入内容。</p>
+<h2 id="快捷操作怎样兼顾新用户">快捷操作怎样兼顾新用户</h2>
+<p><strong>依据</strong>　开源笔记应用 <a href="https://joplinapp.org/help/apps/search/">Joplin 的搜索说明</a>提供桌面快速跳转，<a href="https://joplinapp.org/help/apps/attachments/">附件说明</a>同时提供工具按钮与拖放。<a href="https://code.visualstudio.com/api/ux-guidelines/overview">VS Code 扩展 UX 指南</a>按宿主中的不同操作区域组织设计建议。</p>
+<p><strong>采用</strong>　同一命令共享权限、校验和执行逻辑。快捷键、拖放与右键菜单是加速方式。低频命令可归入有明确名称的菜单，不能只依赖用户记忆快捷键。保留宿主已注册的组合键。</p>
+<p><strong>验证</strong>　依次用纯键盘、鼠标和触控完成同一次导入。比较不支持的类型、取消和重复导入三种结果。触控端不要求重现桌面拖放。</p>
+<h2 id="表格如何支持批量操作">表格如何支持批量操作</h2>
+<p><strong>依据</strong>　<a href="https://carbondesignsystem.com/components/data-table/usage/">IBM Carbon 数据表</a>区分行操作与批量操作。<a href="https://semi.design/zh-CN/show/table">字节跳动 Semi Table</a>将筛选、排序和选择组织为表格能力。</p>
+<p><strong>采用</strong>　选择记录 ID，禁止仅保存行号。结果集发生变化时清空选择并公告；排序和换页保留原有选择。批量命令显示选中数量、范围和取消入口。批量模式不允许用含糊的“删除”同时代表单行与整批。</p>
+<p><strong>验证</strong>　跨页选两项后倒序，检查只修改原两项；再筛选，确认旧选择不会被提交。<a href="./reference/components.html">操作 Web 示例</a></p>
+<h2 id="组件跨端复用的边界">组件跨端复用的边界</h2>
+<p><strong>依据</strong>　<a href="https://github.com/Tencent/tdesign">腾讯 TDesign</a>分别提供桌面、移动和小程序实现。<a href="https://fluent2.microsoft.design/components/web/react/core/dialog/usage">Microsoft Fluent 2 对话框</a>明确了模态界面的焦点进入、约束与返回。</p>
+<p><strong>采用</strong>　复用名称、输入字段、校验及完成结果。手机可用全屏编辑或底部面板，桌面可用行内编辑或对话框。长表单超出一个视口时优先独立页面，阻断式确认只保留决定所需的信息。</p>
+<p><strong>验证</strong>　用键盘打开确认框，取消后回到原入口。若确认操作移除了入口，焦点移到相邻对象。手势取消时不提交。</p>
+<h2 id="视觉质量如何跨主题保持">视觉质量如何跨主题保持</h2>
+<p><strong>依据</strong>　<a href="https://obsidian.md/help/Extending+Obsidian/CSS+snippets">Obsidian 外观扩展说明</a>展示用户样式的覆盖机制。<a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html">W3C 可见焦点说明</a>说明键盘定位必须可见。<a href="https://github.com/anthropics/skills/blob/main/skills/brand-guidelines/SKILL.md">Anthropic 公开视觉指南</a>将视觉资产组织为具有用途的字体和颜色。</p>
+<p><strong>采用</strong>　独立产品按内容和受众选择字形、颜色与标志；宿主插件映射宿主主题。正文要求的焦点对比度是本规范的验收门槛。评审截图和运行时样式一起看，尤其检查局部选择器是否覆盖通用规则。</p>
+<p><strong>验证</strong>　逐个聚焦普通按钮、复制按钮、图标按钮和表单字段。按实际环形轮廓与紧邻底色测量。透明底叠在图片上时，取最不利区域复测。</p>
+<h2 id="如何让密集工具有清晰的主次">如何让密集工具有清晰的主次</h2>
+<p><strong>依据</strong>　<a href="https://linear.app/now/how-we-redesigned-the-linear-ui">Linear 的界面重设计复盘</a>展示了收件箱、标题和主题对比度的调整。<a href="https://carbondesignsystem.com/elements/typography/overview/">Carbon 排版</a>强调字重与字号共同建立信息层级。<a href="https://help.figma.com/hc/en-us/articles/360040451373-Explore-auto-layout-properties">Figma 自动布局</a>区分固定尺寸和填充容器等行为。</p>
+<p><strong>采用</strong>　保留一个与工作对象直接相关的宽区域。固定图标与时间列，标题允许换行，剩余空间给画布和数据。先靠位置、字重和间距形成层级，再为可操作状态着色。对比<a href="./lab/signal.html">声场标注</a>的整宽波形和<a href="./lab/reading.html">文章阅读</a>的限宽正文。</p>
+<p><strong>验证</strong>　将容器宽度从 640 缩到 320，再插入长标题。核查当前值、选中状态和撤销入口仍可见；正文列不因外部显示器变宽而无限增长。</p>
+<h2 id="键盘效率与可发现性">键盘效率与可发现性</h2>
+<p><strong>依据</strong>　<a href="https://developers.raycast.com/api-reference/user-interface/action-panel">Raycast ActionPanel</a>按所选对象组织动作并给主要动作分配快捷键。<a href="https://www.notion.com/help/keyboard-shortcuts">Notion 快捷键</a>为编辑与层级导航提供键盘路径。<a href="https://www.w3.org/WAI/ARIA/apg/patterns/grid/">W3C APG 网格模式</a>说明如何管理网格内部焦点。</p>
+<p><strong>采用</strong>　主路径用可见菜单承载，快捷键复用同一处理函数。对高密度二维选择器，先定义当前项与选中项的关系，再决定采用原生列表、按钮组或完整网格语义。原型使用按钮组及移动的 Tab 入口，没有宣称实现全部 ARIA 网格行为。</p>
+<p><strong>验证</strong>　方向键选择、Enter 打开、返回原日期、Tab 离开；关掉快捷键后也能用日期选择器完成同一流程。比较<a href="./lab/panel.html">宿主面板原型</a>和<a href="./%E8%B7%A8%E9%A1%B9%E7%9B%AE%E5%AE%A1%E6%9F%A5.md">本地审查</a>。</p>
+<h2 id="布局与间距参考">布局与间距参考</h2>
+<table>
+<thead>
+<tr>
+<th>当前问题</th>
+<th>官方资料</th>
+<th>可采用的做法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原生界面的内容如何随空间变化</td>
+<td><a href="https://developer.apple.com/design/human-interface-guidelines/layout">Apple HIG Layout</a></td>
+<td>按目标系统核对安全区、控件和视图空间</td>
+</tr>
+<tr>
+<td>列表和详情何时并排</td>
+<td><a href="https://m3.material.io/foundations/layout/canonical-examples/overview">Material 自适应布局</a> · <a href="https://developer.android.com/develop/ui/compose/layouts/adaptive/list-detail">Android 列表与详情</a></td>
+<td>先测内容所需宽度，再检查跨布局的选中项和返回路径</td>
+</tr>
+<tr>
+<td>紧凑控件的图标与文字如何对齐</td>
+<td><a href="https://fluent2.microsoft.design/layout">Fluent 2 Layout</a></td>
+<td>用 4 px 基准和文档中的小尺度变体理解图标间距，按项目组件测量</td>
+</tr>
+<tr>
+<td>怎样定义组件内外的间距角色</td>
+<td><a href="https://carbondesignsystem.com/building-blocks/foundations/spacing/overview">IBM Carbon Spacing</a> · <a href="https://atlassian.design/foundations/spacing/">Atlassian Spacing</a></td>
+<td>把紧邻、组内和分区留白映射到可复用的项目变量</td>
+</tr>
+<tr>
+<td>管理台的表单和内容如何按列对齐</td>
+<td><a href="https://ant.design/docs/spec/layout/">Ant Design Layout</a></td>
+<td>采用 Ant 的 Web 项目可使用 24 栏栅格，按内容与容器调整跨度</td>
+</tr>
+</tbody></table>
+<p>在项目接入表记录采用的来源、映射和最窄容器。先核对单个控件，再用真实内容验证完整页面。资料入口来自<a href="https://x.com/jackluos3lpo/status/2135264321584128336">这篇布局参考汇总</a>。</p>
+<h2 id="动效工具选型">动效工具选型</h2>
+<p><a href="https://x.com/alexpursue/status/2135405099866522061">推文</a>列出 15 个与动效相关的仓库，涵盖运行时库、素材播放、视频制作和 AI 技能。以下按产物挑选其中可直接用于项目决策的资料。</p>
+<table>
+<thead>
+<tr>
+<th>需要交付的东西</th>
+<th>选型起点</th>
+<th>采用条件与验收</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>按压、展开、进入和退出等界面反馈</td>
+<td>平台原生组件、CSS 或 Web Animations API。复杂 React 布局可查 <a href="https://motion.dev/docs/react-accessibility">Motion</a></td>
+<td>能连续操作、反向切换并恢复焦点。减少动效时仍能识别状态</td>
+</tr>
+<tr>
+<td>有顺序的多步骤界面动效</td>
+<td><a href="https://github.com/juliangarnier/anime">Anime.js</a> 或项目已有的时间轴</td>
+<td>多对象确实需要同步与中断，离开页面后清理播放和事件</td>
+</tr>
+<tr>
+<td>已有矢量动效素材</td>
+<td><a href="https://github.com/airbnb/lottie-web">Lottie Web</a></td>
+<td>已有匹配导出的素材，实测渲染、资源大小和静态回退。关键状态另有文字</td>
+</tr>
+<tr>
+<td>可拖拽、命中检测或分层绘制的二维工作区</td>
+<td><a href="https://konvajs.org/docs/overview.html">Konva</a></td>
+<td>确实需要画布交互。补齐可访问名称、键盘入口与等价操作</td>
+</tr>
+<tr>
+<td>宣传片、教学视频或动态图解</td>
+<td><a href="https://motioncanvas.io/docs/">Motion Canvas</a> 或使用 <a href="https://github.com/remotion-dev/skills">Remotion Skills</a> 辅助 Remotion 制作</td>
+<td>独立验收镜头及输出。使用工具和素材前分别核对适用许可，见 <a href="https://www.remotion.dev/docs/license">Remotion 授权说明</a></td>
+</tr>
+</tbody></table>
+<p>技能和参考组件可以辅助拆镜、写代码和复查。每个项目仍需按场景挑选依赖。交互动效的降级设计参照 <a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html">W3C 交互触发动画说明</a>和 <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion">Web 减少动效偏好</a>。</p>
+</article></main><script>(function setup(){
+ const heads=[...document.querySelectorAll('article h2')]
+ const texts=heads.map(h=>{
+  h.tabIndex=-1
+  let s=h.textContent
+  for(let n=h.nextElementSibling;n&&n.tagName!=='H2';n=n.nextElementSibling)s+=' '+n.textContent
+  return s.toLowerCase()
+ })
+ const menus=[document.querySelector('nav'),document.querySelector('details')]
+ for(const m of menus){
+  const input=m.querySelector('input'),out=m.querySelector('output'),links=[...m.querySelectorAll('a')]
+  function find(){
+   const q=input.value.trim().toLowerCase()
+   links.forEach((a,i)=>a.hidden=!texts[i].includes(q))
+   out.textContent=q?'匹配 '+links.filter(a=>!a.hidden).length+' 个章节':''
+  }
+  input.oninput=find
+  input.onkeydown=e=>{
+    if(e.key==='Escape'){input.value='';find()}
+    if(e.key==='Enter'&&!e.isComposing)links.find(a=>!a.hidden)?.click()
+  }
+  links.forEach((a,i)=>a.addEventListener('click',()=>{
+    if(m.tagName==='DETAILS')m.open=false
+    requestAnimationFrame(()=>heads[i].focus({preventScroll:true}))
+  }))
+ }
+ document.querySelectorAll('table').forEach(t=>{
+  const wrap=document.createElement('div')
+  wrap.className='table-wrap'
+  t.before(wrap);wrap.append(t)
+  wrap.tabIndex=0;wrap.setAttribute('role','region')
+  wrap.setAttribute('aria-label',t.querySelector('tr')?.innerText.trim().replace(/\s+/g,'、')+' 表格')
+ })
+ function update(){
+  const i=heads.findLastIndex(h=>h.getBoundingClientRect().top<110)
+  menus[0].querySelectorAll('a').forEach((a,n)=>n===i?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+ }
+ addEventListener('scroll',update);update()
+})()</script></html>

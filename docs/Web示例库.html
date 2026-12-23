@@ -1,0 +1,1053 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Web示例库</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;background:#f8f7f4;color:#1b1c1e;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:#953f20;text-underline-offset:4px}main{margin:auto;max-width:1270px;padding:0 36px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px}
+nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:36px 8px 48px 0}
+nav a{display:block;text-decoration:none;color:inherit;font-size:14px;padding:6px 10px}nav a[aria-current],nav a:hover{color:#953f20;background:#eeeae1;box-shadow:inset 3px 0 #a34b25}
+nav span{display:inline-block;font:13px Georgia;width:32px;color:#666}
+article{min-width:0;padding:44px 0 100px}h1,h2{font:600 42px/1.35 Georgia,"Songti SC",SimSun,serif;margin:0 0 20px}h1:after{display:block;content:"";width:24px;height:3px;background:#a34b25;margin-top:8px}h2{font-size:30px;margin-top:52px;border-top:1px solid #d6d1c8;padding-top:30px}h3{margin-top:32px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7;background:white}th,td{text-align:left;padding:12px;vertical-align:top;border-bottom:1px solid #dfdcd4}th{background:#edeae3}td:first-child{min-width:104px}li{margin:8px 0}code{font-size:.92em}pre{white-space:pre-wrap}i{display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:middle;border:1px solid #888;border-radius:4px}details{display:none}
+@media(max-width:850px){main{display:block;padding:0 16px}article{padding-top:24px}nav{display:none}details{display:block;margin-top:20px}summary{cursor:pointer;color:#953f20}details a{display:inline-block;padding:8px}details span{display:none}h1{font-size:32px}h2{font-size:24px}th,td{padding:7px;font-size:13px}td:first-child{min-width:0}table{table-layout:fixed}}
+@media print{main{display:block;padding:0}nav,details{display:none}tr,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}body{background:white}}
+
+:root{--ink:#18221e;--paper:#f8f9f5;--muted:#505e55;--accent:#134f43;--panel:#fff;--tint:#e2eee7;--line:#ccd4cd;color-scheme:light}
+@media screen and (prefers-color-scheme:dark){
+:root{--ink:#e0ece7;--paper:#161e1b;--muted:#bed0c7;--accent:#a4e4bb;--panel:#1e2824;--tint:#294038;--line:#475e54;color-scheme:dark}}
+body{background:var(--paper);color:var(--ink)}
+a{color:var(--accent)}
+nav a{color:var(--ink)}
+nav span,output{color:var(--muted)}
+nav a[aria-current],nav a:hover{background:var(--tint);color:var(--accent);box-shadow:inset 3px 0 var(--accent)}
+h1:after{background:var(--accent)}
+h2,td,th{border-color:var(--line)}
+h2{font:600 1.65rem/1.45 system-ui,sans-serif}
+table{background:var(--panel)}
+th{background:var(--tint)}
+summary{color:var(--accent)}
+input{display:block;box-sizing:border-box;width:100%;max-width:420px;border-radius:6px;border:1px solid var(--muted);font:inherit;color:inherit;background:var(--panel);padding:10px 12px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.search{margin:0 4px 14px;font-size:.875rem}
+.search output{display:block;font-size:.8125rem;margin:4px 0}
+[hidden]{display:none!important}
+article>details{padding:12px 0}
+h2:focus{outline:none}
+.table-wrap{max-width:100%;overflow:auto}
+@media(max-width:580px){.table-wrap table{min-width:33rem;table-layout:auto}.table-wrap{padding-bottom:6px}h1{font-size:1.75rem}h2{font-size:1.35rem}}
+@media print{.table-wrap{overflow:visible}.table-wrap table{min-width:0}h2,h3{break-after:avoid}article>a{display:none}}
+</style><main><nav aria-label="目录"><div class="search"><label>查找本页章节<input type="search" placeholder="输入标题或正文关键词"></label><output aria-live="polite"></output></div><a href="#适用范围"><span>01</span>适用范围</a><a href="#设计变量"><span>02</span>设计变量</a><a href="#跨端适配"><span>03</span>跨端适配</a><a href="#布局"><span>04</span>布局</a><a href="#排版"><span>05</span>排版</a><a href="#颜色"><span>06</span>颜色</a><a href="#形状与标志"><span>07</span>形状与标志</a><a href="#图标与媒体"><span>08</span>图标与媒体</a><a href="#层级与动效"><span>09</span>层级与动效</a><a href="#导航与筛选"><span>10</span>导航与筛选</a><a href="#按钮"><span>11</span>按钮</a><a href="#时间输入"><span>12</span>时间输入</a><a href="#表单与选择控件"><span>13</span>表单与选择控件</a><a href="#数据展示"><span>14</span>数据展示</a><a href="#弹层与反馈"><span>15</span>弹层与反馈</a><a href="#文案与本地化"><span>16</span>文案与本地化</a><a href="#任务列表"><span>17</span>任务列表</a><a href="#编辑流程"><span>18</span>编辑流程</a><a href="#无障碍"><span>19</span>无障碍</a><a href="#组件交付与维护"><span>20</span>组件交付与维护</a><a href="#验收"><span>21</span>验收</a><a href="#设计样例"><span>22</span>设计样例</a></nav><article><a href="./个人UI设计规范.html">通用规范</a>　<a href="./index.html">设计工作台</a>　<a href="./Web示例库.md">Markdown 原文</a><details><summary>章节目录</summary><div class="search"><label>查找本页章节<input type="search" placeholder="输入标题或正文关键词"></label><output aria-live="polite"></output></div><a href="#适用范围"><span>01</span>适用范围</a><a href="#设计变量"><span>02</span>设计变量</a><a href="#跨端适配"><span>03</span>跨端适配</a><a href="#布局"><span>04</span>布局</a><a href="#排版"><span>05</span>排版</a><a href="#颜色"><span>06</span>颜色</a><a href="#形状与标志"><span>07</span>形状与标志</a><a href="#图标与媒体"><span>08</span>图标与媒体</a><a href="#层级与动效"><span>09</span>层级与动效</a><a href="#导航与筛选"><span>10</span>导航与筛选</a><a href="#按钮"><span>11</span>按钮</a><a href="#时间输入"><span>12</span>时间输入</a><a href="#表单与选择控件"><span>13</span>表单与选择控件</a><a href="#数据展示"><span>14</span>数据展示</a><a href="#弹层与反馈"><span>15</span>弹层与反馈</a><a href="#文案与本地化"><span>16</span>文案与本地化</a><a href="#任务列表"><span>17</span>任务列表</a><a href="#编辑流程"><span>18</span>编辑流程</a><a href="#无障碍"><span>19</span>无障碍</a><a href="#组件交付与维护"><span>20</span>组件交付与维护</a><a href="#验收"><span>21</span>验收</a><a href="#设计样例"><span>22</span>设计样例</a></details><br><h1>独立 Web 示例库 · v1.0</h1>
+<p><a href="./%E4%B8%AA%E4%BA%BAUI%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83.md">返回通用规范</a></p>
+<p>本页保留原版示例的视觉参数、业务流程和测试条件。仅供独立 Web 项目选用。宿主插件、原生应用与不同类型产品按通用规范另行映射。</p>
+<p><a href="./reference/components.html">组件验收页</a> · <a href="./reference/index.html">交互参考页</a> · <a href="./%E9%AA%8C%E6%94%B6%E8%AE%B0%E5%BD%95.md">验收记录</a> · <a href="./%E8%AE%BE%E8%AE%A1%E6%A0%B7%E4%BE%8B.html">四种风格对照</a> · <a href="./%E4%B8%AA%E4%BA%BAUI%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83-v0.1%E5%88%9D%E7%A8%BF.md">历史初稿</a></p>
+<h2 id="适用范围">适用范围</h2>
+<p>手机、平板、PC 的列表、详情、表单和数据管理界面使用同一套语义角色。先按窗口可用宽度选择布局，再按输入设备确定热区与操作方式。触屏笔记本同时支持触控与键盘。鼠标悬停、长按和滑动只能提供快捷操作。</p>
+<table>
+<thead>
+<tr>
+<th>设计问题</th>
+<th>决定规则</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>需要切换页面还是执行操作</td>
+<td>有独立地址用链接；改变当前数据用按钮</td>
+<td>查看帮助 / 保存任务</td>
+</tr>
+<tr>
+<td>保留上下文还是进入新层级</td>
+<td>并排后列表能保留 360、详情能保留 360 时按下方断点并排；小于 800 分屏</td>
+<td>列表 → 编辑时间</td>
+</tr>
+<tr>
+<td>需要用户立即决定吗</td>
+<td>丢弃输入或不可撤销删除使用确认界面；可恢复结果用就地提示</td>
+<td>放弃修改 / 已保存</td>
+</tr>
+<tr>
+<td>是否增加装饰</td>
+<td>标题短线每页最多一处，强调色同时用于操作与选择；正文区不叠加透明材质</td>
+<td>标题、选中行、保存按钮</td>
+</tr>
+</tbody></table>
+<p><strong>执行顺序</strong>　平台返回行为、安全区、系统文字缩放与辅助技术优先。正文规定组件行为，数值取下方表格和配套变量。四组设计样例用于比较风格。交付前按验收表逐项记录环境、步骤与结果。</p>
+<h2 id="设计变量">设计变量</h2>
+<p><a href="./reference/tokens.json">变量清单</a> · <a href="./reference/ui.css">Web 样式</a> · <a href="./reference/app.js">交互实现</a></p>
+<p>基础值记录色值、长度与时长。组件通过语义角色使用这些值。例如浅色主题的 <code>action.primary</code> 和深色主题的 <code>action.primary</code> 均映射到 Web 的 <code>--accent</code>。主题切换不改变组件名称、布局或输入值。</p>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>变量或取值</th>
+<th>约束</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>基础间距</td>
+<td>4、8、12、16、24、32、48</td>
+<td>4 用于字段提示，8 用于关联元素，12 用于行内，16 用于标题到正文，24 用于字段组，32 用于分区，48 用于宽屏页顶</td>
+</tr>
+<tr>
+<td>类型映射</td>
+<td>Web rem、iOS 动态字体、Android sp</td>
+<td>行高为最小排版目标，文字缩放时容器随内容增高</td>
+</tr>
+<tr>
+<td>边框</td>
+<td>1、2、3</td>
+<td>1 用于分隔和输入边界，2 用于焦点，3 用于选中标记</td>
+</tr>
+<tr>
+<td>圆角</td>
+<td>0、8、16、半高</td>
+<td>长列表、输入、弹层、主按钮按此顺序对应</td>
+</tr>
+<tr>
+<td>过渡</td>
+<td>100、150、200 ms</td>
+<td>按下、复位、面板进出；减少动效时归零</td>
+</tr>
+</tbody></table>
+<h2 id="跨端适配">跨端适配</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>触控</th>
+<th>指针与键盘</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>展开操作</td>
+<td>轻触「更多操作」</td>
+<td>单击或聚焦后按 Enter、空格</td>
+</tr>
+<tr>
+<td>返回上一级</td>
+<td>页面返回键或系统返回手势</td>
+<td>返回按钮；Esc 先关闭最上层浮层</td>
+</tr>
+<tr>
+<td>输入时间</td>
+<td>使用平台选择器，可手动键入</td>
+<td>24 小时文本输入，Tab 离开时校验</td>
+</tr>
+<tr>
+<td>选择条目</td>
+<td>轻触标题；复选框独立响应</td>
+<td>标题接收焦点，空格切换复选框</td>
+</tr>
+<tr>
+<td>查看解释</td>
+<td>点击可见的说明按钮</td>
+<td>悬停、键盘聚焦或主动展开</td>
+</tr>
+</tbody></table>
+<ul>
+<li>iOS 触控区域至少 44 × 44 pt，Android 至少 48 × 48 dp，Web 触控至少 44 × 44 CSS px。图形可以小于热区。图标与相邻按钮不得共用热区。</li>
+<li>输入法打开时以可见高度重算滚动范围。先把当前字段和错误提示滚入视口，再定位底部操作区。若剩余空间不足一行正文与一个主按钮，操作区回到文档流。</li>
+<li>横竖屏切换、窗口吸附和分屏时保留选中 ID、筛选值、文本草稿与滚动锚点。锚点被删除则聚焦下一行，无下一行时聚焦上一行，空列表聚焦新建入口。</li>
+<li>Web 的返回按钮与原生返回手势使用同一未保存检查。原生模态先关闭键盘，再关闭面板，最后离开页面。多窗体分别保存输入和焦点。</li>
+</ul>
+<h2 id="布局">布局</h2>
+<p>列表与详情页按窗口可用宽度切换布局。宽度取扣除系统安全区和常驻宿主面板后的页面宽度，包含页面内边距。Web 尺寸单位为 CSS px，iOS 布局使用 pt，Android 布局使用 dp。原生端按对应逻辑单位读取布局数值，不使用屏幕物理像素。</p>
+<table>
+<thead>
+<tr>
+<th>可用宽度 W</th>
+<th>布局</th>
+<th align="right">左右内边距</th>
+<th align="right">栏间距</th>
+<th>栏宽分配</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>W &lt; 800</td>
+<td>单栏</td>
+<td align="right">各 16</td>
+<td align="right">0</td>
+<td>列表、详情分屏显示，各占满内容区</td>
+</tr>
+<tr>
+<td>800 ≤ W &lt; 1120</td>
+<td>双栏</td>
+<td align="right">各 24</td>
+<td align="right">24</td>
+<td>详情 360，剩余宽度分给列表</td>
+</tr>
+<tr>
+<td>W ≥ 1120</td>
+<td>三栏</td>
+<td align="right">各 32</td>
+<td align="right">24</td>
+<td>导航 224，详情 400，剩余宽度分给列表</td>
+</tr>
+</tbody></table>
+<p>三栏外框最大宽度为 1600，包含内边距，超出后居中。单栏和双栏通过标题栏的菜单按钮打开导航抽屉。</p>
+<table>
+<thead>
+<tr>
+<th align="right">窗口宽度</th>
+<th align="right">导航</th>
+<th align="right">列表</th>
+<th align="right">详情</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">390</td>
+<td align="right">抽屉</td>
+<td align="right">358</td>
+<td align="right">358，单独显示</td>
+</tr>
+<tr>
+<td align="right">800</td>
+<td align="right">抽屉</td>
+<td align="right">368</td>
+<td align="right">360</td>
+</tr>
+<tr>
+<td align="right">1120</td>
+<td align="right">224</td>
+<td align="right">384</td>
+<td align="right">400</td>
+</tr>
+<tr>
+<td align="right">1440</td>
+<td align="right">224</td>
+<td align="right">704</td>
+<td align="right">400</td>
+</tr>
+</tbody></table>
+<p><strong>切换布局</strong>　多栏收为单栏时，正在编辑或已打开详情就显示详情，否则显示列表。扩为多栏时恢复选中行和列表滚动位置。没有选中项时，详情区显示「选择一项任务查看详情」。切换时不提交或清空输入。</p>
+<p><strong>间距</strong>　图标与标签间隔 8，字段与错误提示间隔 4，列表行上下内边距各 12，标题区与正文间隔 16，表单字段组间隔 24，页面分区间隔 32。固定底栏下方计入安全区，滚动区底部留出底栏实际占用高度。</p>
+<h2 id="排版">排版</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>单栏字号 / 行高</th>
+<th>多栏字号 / 行高</th>
+<th>字形与字重</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>展示标题</td>
+<td>32 / 42</td>
+<td>44 / 56</td>
+<td>Georgia、思源宋体、宋体类回退，600</td>
+</tr>
+<tr>
+<td>分区标题</td>
+<td>20 / 28</td>
+<td>22 / 32</td>
+<td>系统无衬线，600</td>
+</tr>
+<tr>
+<td>阅读正文</td>
+<td>17 / 28</td>
+<td>16 / 28</td>
+<td>系统无衬线，400</td>
+</tr>
+<tr>
+<td>列表与操作</td>
+<td>16 / 24</td>
+<td>14 / 22</td>
+<td>系统无衬线，列表 400，操作 500</td>
+</tr>
+<tr>
+<td>时间与说明</td>
+<td>13 / 20</td>
+<td>13 / 20</td>
+<td>系统无衬线，400，时间使用等宽数字</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>展示标题</strong>用于页面一级标题，每页最多一次。拉丁字母和数字优先使用 Georgia，中文优先使用思源宋体，缺字时回退到系统衬线字体。标题左下方放置一条 24 × 3 的短线，距标题末行 8，颜色取 <code>action.primary</code>。弹窗、分区和列表行不加短线。</li>
+<li><strong>界面文字</strong>使用系统无衬线字体。时间和计数启用等宽数字，列表内的时间右对齐。字体不支持等宽数字时，为同列时间预留相同宽度。</li>
+<li><strong>文字缩放</strong>以表内字号和行高为默认值。Web 按根字号 16 换算为 rem，行高取表内行高与字号的比值。iOS 跟随动态字体，Android 字号使用 sp。字号放大时增加容器高度，允许标题、按钮文字和错误提示换行。</li>
+</ul>
+<h2 id="颜色">颜色</h2>
+<p>组件通过角色名引用颜色。主题切换时替换角色值，保留组件状态。</p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>浅色</th>
+<th>深色</th>
+<th>用法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>surface.page</td>
+<td><i style="background:#F8F7F4"></i>#F8F7F4</td>
+<td><i style="background:#191917"></i>#191917</td>
+<td>页面背景</td>
+</tr>
+<tr>
+<td>surface.raised</td>
+<td><i style="background:#FFFFFF"></i>#FFFFFF</td>
+<td><i style="background:#252522"></i>#252522</td>
+<td>弹窗、浮层</td>
+</tr>
+<tr>
+<td>text.primary</td>
+<td><i style="background:#1B1C1E"></i>#1B1C1E</td>
+<td><i style="background:#F5F2EB"></i>#F5F2EB</td>
+<td>正文和标题</td>
+</tr>
+<tr>
+<td>text.secondary</td>
+<td><i style="background:#5F6166"></i>#5F6166</td>
+<td><i style="background:#B9B7AF"></i>#B9B7AF</td>
+<td>日期、说明</td>
+</tr>
+<tr>
+<td>action.primary</td>
+<td><i style="background:#A34B25"></i>#A34B25</td>
+<td><i style="background:#F6AA82"></i>#F6AA82</td>
+<td>主按钮、链接、焦点环</td>
+</tr>
+<tr>
+<td>text.onAction</td>
+<td><i style="background:#FFFFFF"></i>#FFFFFF</td>
+<td><i style="background:#24170F"></i>#24170F</td>
+<td>主按钮文字</td>
+</tr>
+<tr>
+<td>line.subtle</td>
+<td><i style="background:#E6E3DA"></i>#E6E3DA</td>
+<td><i style="background:#41413B"></i>#41413B</td>
+<td>装饰分隔线，不单独表示输入边界</td>
+</tr>
+<tr>
+<td>status.error</td>
+<td><i style="background:#A02732"></i>#A02732</td>
+<td><i style="background:#FF9A9E"></i>#FF9A9E</td>
+<td>错误提示，配图标与文字</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>元素</th>
+<th>前景</th>
+<th>背景</th>
+<th>附加标记</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主按钮</td>
+<td><code>text.onAction</code></td>
+<td><code>action.primary</code></td>
+<td>实心填充</td>
+</tr>
+<tr>
+<td>正文链接</td>
+<td><code>action.primary</code></td>
+<td>所在页面或浮层底色</td>
+<td>常驻下划线</td>
+</tr>
+<tr>
+<td>输入错误</td>
+<td><code>status.error</code></td>
+<td>所在页面或浮层底色</td>
+<td>错误图标和纠正方法</td>
+</tr>
+<tr>
+<td>选中行</td>
+<td><code>text.primary</code></td>
+<td>所在页面底色</td>
+<td>行首 3 宽的强调色竖线，向读屏软件报告选中状态</td>
+</tr>
+</tbody></table>
+<p>普通文字与底色对比度至少 4.5∶1。输入边框、选中标记和键盘焦点环与相邻底色至少 3∶1。图片上方的文字或控件使用不透明的 <code>surface.raised</code> 承托。</p>
+<h2 id="形状与标志">形状与标志</h2>
+<table>
+<thead>
+<tr>
+<th>元素</th>
+<th>规格</th>
+<th>限制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主按钮、筛选标签</td>
+<td>圆角半径为高度的 50%</td>
+<td>多行文字时按实际高度计算</td>
+</tr>
+<tr>
+<td>次按钮、输入框</td>
+<td>圆角 8</td>
+<td>聚焦时保持外形</td>
+</tr>
+<tr>
+<td>弹窗、底部面板</td>
+<td>圆角 16</td>
+<td>贴屏幕边缘的角取 0</td>
+</tr>
+<tr>
+<td>列表行</td>
+<td>圆角 0，行间分隔线宽 1</td>
+<td>同组条目共用外框</td>
+</tr>
+</tbody></table>
+<h3>产品 Logo</h3>
+<p>每个产品独立设计 Logo。图形、色彩、字标和材质由产品用途与使用环境决定。个人开发者无需建立统一标识，产品之间不要求共享图案、首字母、主色或外轮廓。</p>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>设计要求</th>
+<th>验收方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>提取主题</td>
+<td>从产品的核心动作或使用对象中选一个主体，用一句话说明图形与产品的关系</td>
+<td>隐去产品名称，检查主轮廓能否与同类应用区分</td>
+</tr>
+<tr>
+<td>简化轮廓</td>
+<td>优先用外轮廓和负空间形成识别点。删除不影响识别的描边、光效、纹理与重复符号</td>
+<td>把图形转成单色剪影，与原图并排比较。关键缺口仍可见，独立笔画不粘连</td>
+</tr>
+<tr>
+<td>校准比例</td>
+<td>对齐相邻边缘，统一同类线条的粗细和转角。按视觉重心调整位置</td>
+<td>放入导航栏和应用列表，检查图形有无偏移、贴边或裁切</td>
+</tr>
+<tr>
+<td>适配背景</td>
+<td>允许使用产品专属色。浅色与深色背景可分别提供变体；阴影或渐变不承担唯一的轮廓边界</td>
+<td>在两种实际背景下查看，去掉效果后仍能辨认主体</td>
+</tr>
+</tbody></table>
+<p><strong>输出尺寸</strong>　只交付产品实际使用的版本。Web 标签页按 16 × 16、导航栏按 24 × 24、应用列表按 32 × 32 检查原尺寸效果。16 像素版本的关键空隙至少保留 1 像素；无法保留时另画小尺寸图形，省略细节和长字标。系统启动图标单独按目标平台的模板导出。</p>
+<p><strong>交付位置</strong>　图形源文件、浅深背景预览和所需的导出文件归各自产品维护。通用组件通过产品资源入口加载 Logo。参考页的勾选符号只用于「今日计划」。</p>
+<h2 id="图标与媒体">图标与媒体</h2>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>尺寸与位置</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>操作图标</td>
+<td>20 × 20 画布，常规线宽 1.5–2，圆端点；文字左侧间距 8</td>
+<td>与文字同义时对读屏隐藏；图标独立使用时提供动作名称</td>
+</tr>
+<tr>
+<td>状态图标</td>
+<td>16 × 16，和首行文字垂直居中</td>
+<td>成功用勾，警告用三角，错误用感叹号，同时显示文字</td>
+</tr>
+<tr>
+<td>列表缩略图</td>
+<td>48 × 48，圆角 8</td>
+<td>照片居中裁切，文档和标志完整显示</td>
+</tr>
+<tr>
+<td>内容图片</td>
+<td>最大宽度为容器宽度，预留原图比例</td>
+<td>有信息的图提供等价描述，纯装饰使用空替代文本</td>
+</tr>
+</tbody></table>
+<p>方向箭头跟随阅读方向。时间轴、媒体播放和数值轴保持原有含义。图片加载失败时保留尺寸，显示替代文字和重新加载入口。列表首屏外的图片延迟加载。</p>
+<h2 id="层级与动效">层级与动效</h2>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>内容</th>
+<th>约束</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>页面、分区与列表</td>
+<td>通过留白与 1 宽分隔线分组</td>
+</tr>
+<tr>
+<td>10</td>
+<td>吸顶工具栏、底部操作区</td>
+<td>不透明底色，给被聚焦内容预留滚动间距</td>
+</tr>
+<tr>
+<td>20</td>
+<td>菜单、说明提示</td>
+<td>对齐触发器，距边缘至少 8，越界改在另一侧展开</td>
+</tr>
+<tr>
+<td>30</td>
+<td>遮罩及模态层</td>
+<td>遮罩使用黑色 40% 不透明度，面板使用浮层底色。Web 优先使用原生顶层对话框</td>
+</tr>
+<tr>
+<td>40</td>
+<td>当前层的操作结果</td>
+<td>仅在当前交互层内显示，不遮挡焦点、字段标签和主操作</td>
+</tr>
+</tbody></table>
+<p>面板从所在边缘向内移动 16，200 ms 内减速到位。退出 150 ms 内完成。焦点和读屏通知在状态改变时立即更新，不等待动画结束。减少动态效果时直接显示最终帧，加载占位保持静止。列表刷新保留原行位置，不对所有行依次播放入场动画。</p>
+<h2 id="导航与筛选">导航与筛选</h2>
+<ul>
+<li>主导航列出互斥视图，当前视图使用文字、选中标记及程序状态。单栏与双栏的抽屉从起始侧打开，宽度取 320 与可用宽度的 90% 中较小值。关闭后焦点返回打开按钮。</li>
+<li>页内筛选只改变数据集，保留页面标题。多个筛选条件同时生效时显示已选数量和「清除筛选」。查询条件变化时清空批量选择，切换页码和排序保留选择。切换筛选后展示匹配数量，区分全量进度与筛选结果。勾选使当前任务移出筛选结果时，关闭对应详情并按相邻行恢复焦点。有未保存输入时先确认，选择继续编辑则撤销本次勾选。</li>
+<li>标签页只承载同层内容，默认激活一项。左右键移动标签焦点，Home、End 到首尾，Enter 或空格激活；Tab 进入面板。标签过多时允许标签条自身滚动，激活项始终可见。</li>
+<li>搜索框提供常驻标签和清除按钮。连续输入停止 300 ms 后检索，输入法组词期间不提交。仅接受最新查询结果。按 Enter 立即执行，清空后恢复未搜索列表。</li>
+</ul>
+<h2 id="按钮">按钮</h2>
+<p>按钮触发当前界面的操作。前往独立地址使用链接。切换二元设置使用开关。</p>
+<h3>类型与尺寸</h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>使用条件</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主按钮</td>
+<td>同一表单或工具栏中最主要的提交或创建操作，最多一个</td>
+<td>新建任务、保存时间</td>
+</tr>
+<tr>
+<td>次按钮</td>
+<td>与主操作并列的其他操作，透明底、1 宽的 <code>text.secondary</code> 边框</td>
+<td>取消、返回列表</td>
+</tr>
+<tr>
+<td>图标按钮</td>
+<td>工具栏内重复出现、已有固定图形的操作</td>
+<td>搜索、关闭、更多操作</td>
+</tr>
+</tbody></table>
+<p>文字按钮左右内边距各 16，上下各 8，图标尺寸 20，图标与文字间距 8。单栏最小高度 48，多栏最小高度 40。触控设备的可点击区域至少 44 × 44，相邻热区不得重叠。图标按钮提供可访问名称，指针悬停或键盘聚焦时显示同名提示。</p>
+<h3>状态与行为</h3>
+<table>
+<thead>
+<tr>
+<th>触发条件</th>
+<th>界面反馈</th>
+<th>输入处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>指针悬停</td>
+<td>文字加下划线，纯图标按钮显示提示</td>
+<td>移出后恢复</td>
+</tr>
+<tr>
+<td>键盘聚焦</td>
+<td>2 宽的 <code>action.primary</code> 外环，与控件相距 3</td>
+<td>Tab 移动焦点，Enter 或空格触发一次</td>
+</tr>
+<tr>
+<td>按下</td>
+<td>100 ms 内缩至 98%，释放后 150 ms 复位</td>
+<td>取消手势不触发操作</td>
+</tr>
+<tr>
+<td>正在提交</td>
+<td>保留按钮和焦点，显示「正在保存…」，向读屏软件报告忙碌状态</td>
+<td>屏蔽再次点击和键盘提交</td>
+</tr>
+<tr>
+<td>不可用</td>
+<td>使用次要文字色与轮廓样式，在相邻位置写明原因</td>
+<td>不执行操作，向辅助技术报告不可用</td>
+</tr>
+<tr>
+<td>提交失败</td>
+<td>恢复原标签，在操作区上方显示错误，原按钮恢复为重试入口</td>
+<td>保留输入，允许重试</td>
+</tr>
+</tbody></table>
+<p>开启减少动态效果时取消缩放和过渡，按下期间显示 2 宽的内描边，颜色沿用按钮文字色。焦点环独立于悬停、按下和加载状态。</p>
+<h3>文案</h3>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>使用</th>
+<th>避免</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>保存时间</td>
+<td>保存时间</td>
+<td>确定</td>
+<td>指明修改对象</td>
+</tr>
+<tr>
+<td>丢弃编辑</td>
+<td>放弃修改</td>
+<td>是</td>
+<td>指明操作后果</td>
+</tr>
+<tr>
+<td>网络失败</td>
+<td>重试</td>
+<td>知道了</td>
+<td>提供恢复操作</td>
+</tr>
+</tbody></table>
+<h2 id="时间输入">时间输入</h2>
+<p>用于输入一天中的时刻。持续时长、日期范围使用独立字段。</p>
+<p><strong>结构</strong>　从上到下排列常驻标签「开始时间」、输入框、帮助或错误文字。标签与输入框相距 8。输入框左右内边距各 12，边框宽 1，颜色取 <code>text.secondary</code>，最小高度和焦点环沿用按钮规格。</p>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>行为与文案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>触控选择</td>
+<td>打开系统时间选择器，确认后回填，取消后保持原值</td>
+</tr>
+<tr>
+<td>键盘输入</td>
+<td>接受一位或两位小时、半角冒号和两位分钟。离开字段时将 9:05 规范为 09:05</td>
+</tr>
+<tr>
+<td>必填项为空</td>
+<td>提交时显示「请选择开始时间」</td>
+</tr>
+<tr>
+<td>格式或范围错误</td>
+<td>离开字段或提交时显示「请输入 00:00 到 23:59 之间的时间，例如 09:05」</td>
+</tr>
+<tr>
+<td>修正为有效值</td>
+<td>清除错误提示，恢复默认边框</td>
+</tr>
+</tbody></table>
+<p>校验失败时保留原值，边框切换为 <code>status.error</code>，将错误说明关联到字段。提交时将焦点移至首个错误字段。编辑过程中不因输入尚未完成而弹出提示。</p>
+<h2 id="表单与选择控件">表单与选择控件</h2>
+<p>标签放在字段上方，必填属性以程序方式声明，选填字段在标签后标注「选填」。提示不代替标签。错误优先于帮助文字，保留原输入，提交后聚焦第一个错误字段。只读字段允许复制，禁用字段不触发操作。</p>
+<table>
+<thead>
+<tr>
+<th>控件</th>
+<th>使用条件</th>
+<th>结构和行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单行文本</td>
+<td>一行能表达的标题、关键词</td>
+<td>默认全宽，最小高度沿用按钮，左右内边距 12。任务标题最多 80 个 UTF-16 代码单元，去除首尾空白后不得为空</td>
+</tr>
+<tr>
+<td>多行文本</td>
+<td>备注、描述</td>
+<td>起始 3 行，最多自动增至 8 行，之后内部滚动。Enter 换行，不提交整个表单</td>
+</tr>
+<tr>
+<td>复选框</td>
+<td>独立勾选或多选</td>
+<td>图形 20，标签与框共享热区；父级部分选中时显示横线并报告 mixed</td>
+</tr>
+<tr>
+<td>单选组</td>
+<td>同组 2–5 项互斥选项</td>
+<td>组标题说明目的，方向键更改，清空必须提供显式「无」选项</td>
+</tr>
+<tr>
+<td>下拉选择</td>
+<td>6 项以上互斥选项</td>
+<td>默认使用平台选择器。超过 12 项提供检索，Esc 关闭并保留原值</td>
+</tr>
+<tr>
+<td>开关</td>
+<td>立即生效的二元设置</td>
+<td>轨道 44 × 26，滑块 22，左右各留 2；滑块位置与程序状态同步。更新失败回滚并说明原因</td>
+</tr>
+<tr>
+<td>日期</td>
+<td>单日、区间</td>
+<td>标签写明日期用途。区间开始日不得晚于结束日，跨年显示两端年份，禁选日期提供原因</td>
+</tr>
+</tbody></table>
+<p>校验顺序为必填、格式、范围、业务冲突。一次只展示一个字段级错误。请求期间锁定提交与写入，保留焦点；失败后恢复编辑。重复点击不得增加同一操作的提交次数。</p>
+<h2 id="数据展示">数据展示</h2>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>多栏页面</th>
+<th>单栏页面</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>对照多条记录</td>
+<td>表头标明字段和单位。文本起始对齐，数值与时间末端对齐</td>
+<td>首行展示主字段与状态，次行展示时间和分类；必须逐列比较时只允许表格区域横向滚动</td>
+</tr>
+<tr>
+<td>排序与分页</td>
+<td>表头按钮显示升序、降序或未排序；一次只有一个主排序列</td>
+<td>使用带文字的排序选择器，提供「下一页」或「加载更多」</td>
+</tr>
+<tr>
+<td>批量操作</td>
+<td>勾选后显示数量、作用范围和取消选择；跨页全选需要单独操作</td>
+<td>操作栏显示选中数，次要动作收进菜单</td>
+</tr>
+<tr>
+<td>进度</td>
+<td>同时显示完成数、总数与进度条</td>
+<td>保留数值，缩短进度条；总数为零显示「暂无任务」</td>
+</tr>
+<tr>
+<td>图表</td>
+<td>标注数值、单位和范围，同时提供可读数据表</td>
+<td>保留数据表入口，触控可读取与悬停相同的数值</td>
+</tr>
+</tbody></table>
+<p>新增或编辑任务后按开始时间升序排列，相同时间保持原顺序。筛选与排序按任务 ID 恢复选中状态。数据更新失败保留最后一次成功结果，显示失败提示和重试操作。</p>
+<h2 id="弹层与反馈">弹层与反馈</h2>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>触发及位置</th>
+<th>关闭与恢复</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>操作菜单</td>
+<td>从完全可见的按钮打开，逐项显示动词</td>
+<td>选择后执行，取消或 Esc 返回触发器。删除需二次确认</td>
+</tr>
+<tr>
+<td>确认面板</td>
+<td>单栏底部对齐，宽度占满；多栏居中，最大宽度 390，内容内边距 24</td>
+<td>焦点默认在保守操作。退出不等于确认。触发器已删除时按列表焦点规则处理</td>
+</tr>
+<tr>
+<td>成功提示</td>
+<td>当前层顶部，显示 1.8 秒，使用礼貌播报</td>
+<td>不抢焦点，不承载唯一的撤销入口</td>
+</tr>
+<tr>
+<td>字段错误</td>
+<td>输入框下方 4，图标加文字，程序关联字段</td>
+<td>修正后清除，未修正时持续显示</td>
+</tr>
+<tr>
+<td>页面错误</td>
+<td>取代加载占位，显示失败对象和重试入口</td>
+<td>重试成功移除错误并聚焦首条内容</td>
+</tr>
+<tr>
+<td>权限不足</td>
+<td>显示「没有编辑权限」，保留允许查看的内容</td>
+<td>可申请时提供「申请权限」，不可申请时提供「返回列表」</td>
+</tr>
+<tr>
+<td>离线</td>
+<td>页面顶部显示「连接中断，修改尚未保存」</td>
+<td>保留草稿，恢复连接后由用户重试，不自动再次执行删除</td>
+</tr>
+</tbody></table>
+<p>同时最多显示一个模态界面。操作菜单进入确认步骤时先关闭菜单。键盘焦点在模态内循环，关闭后恢复到原入口。确认文案写明操作对象与影响范围，例如「删除这项任务？」配「取消」「删除任务」。</p>
+<h2 id="文案与本地化">文案与本地化</h2>
+<ul>
+<li>页面标题用对象名称，按钮使用动词和对象。错误先写失败结果，再写恢复动作。例如「任务未保存，请重试」。不暴露堆栈、内部标识和凭据。</li>
+<li>中文与英文单词、数字之间使用半角空格；时分、百分数和小数内部不插入空格。中文正文用全角标点，时间采用半角冒号。</li>
+<li>中文日期示例「2026 年 12 月 20 日」，同年列表可省略年份。跨时区事件显示时区。时长使用「1 小时 20 分钟」，避免与开始时间混用。</li>
+<li>字符串按完整语句翻译。预留译文扩展空间，按钮先换行再纵向排列。文件名、长网址允许在容器内断行，禁止截断错误纠正方法。</li>
+</ul>
+<h2 id="任务列表">任务列表</h2>
+<p>每行由完成复选框、任务标题、时间和更多操作组成。单栏的「新建任务」位于列表底栏，多栏位于列表标题右侧。空列表时只保留一个新建入口。复选框切换完成状态，标题打开详情，更多菜单提供编辑和删除。三者分别接收焦点，不嵌套可点击控件。</p>
+<p><strong>排版</strong>　标题占剩余宽度，允许换行。标题可用宽度不足 160 时，将时间移至标题下方并左对齐。完成状态使用复选框勾选标记，选中状态使用行首竖线。两种状态可以同时出现。</p>
+<table>
+<thead>
+<tr>
+<th>数据条件</th>
+<th>显示内容</th>
+<th>可执行操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>首次加载</td>
+<td>三行与默认列表行等高的占位内容，读屏提示「正在加载任务」</td>
+<td>占位内容不接收焦点</td>
+</tr>
+<tr>
+<td>加载成功且无任务</td>
+<td>今天还没有任务</td>
+<td>新建任务</td>
+</tr>
+<tr>
+<td>筛选结果为空</td>
+<td>没有符合条件的任务</td>
+<td>清除筛选</td>
+</tr>
+<tr>
+<td>首次加载失败</td>
+<td>暂时无法读取任务</td>
+<td>重试</td>
+</tr>
+<tr>
+<td>刷新失败</td>
+<td>保留已有列表，顶部显示「刷新失败，仍显示上次的任务」</td>
+<td>重新刷新</td>
+</tr>
+</tbody></table>
+<h2 id="编辑流程">编辑流程</h2>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>单栏</th>
+<th>双栏与三栏</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>打开任务</td>
+<td>进入详情，记录列表位置</td>
+<td>更新右侧详情，标记选中行</td>
+</tr>
+<tr>
+<td>修改时间</td>
+<td>保存区位于可见区域底部，避开软键盘</td>
+<td>保存区位于详情表单下方</td>
+</tr>
+<tr>
+<td>保存成功</td>
+<td>返回列表，恢复滚动位置与原任务焦点</td>
+<td>同步列表和详情，焦点返回最后编辑的字段</td>
+</tr>
+<tr>
+<td>保存失败</td>
+<td>留在详情，显示「时间未保存，请重试」</td>
+<td>保持选中行和详情面板，显示相同提示</td>
+</tr>
+<tr>
+<td>有未保存内容时返回或切换任务</td>
+<td>打开确认面板</td>
+<td>打开确认对话框</td>
+</tr>
+</tbody></table>
+<p>确认界面标题为「放弃未保存的修改？」，初始焦点放在「继续编辑」。选择「继续编辑」或按 Esc 返回原字段并保留输入。选择「放弃修改」才执行此前的导航。模态界面打开期间，焦点仅在其内部循环，背景不可操作。</p>
+<h2 id="无障碍">无障碍</h2>
+<table>
+<thead>
+<tr>
+<th>检查对象</th>
+<th>实现要求</th>
+<th>验证方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>阅读顺序</td>
+<td>页面标题、导航、主体、详情按任务顺序排列，标题级别连续</td>
+<td>用读屏软件列出地标和标题，逐行读取任务</td>
+</tr>
+<tr>
+<td>控件语义</td>
+<td>名称描述动作，勾选、展开、当前项和忙碌状态分别暴露</td>
+<td>勾选并选中同一行，验证两种状态可独立识别</td>
+</tr>
+<tr>
+<td>焦点</td>
+<td>所有操作可用键盘到达，无正数 tabIndex；焦点不被底栏遮挡</td>
+<td>从首项 Tab 到末项再 Shift+Tab 返回，确认可退出弹层</td>
+</tr>
+<tr>
+<td>对比度</td>
+<td>两套主题分别计算文字、有效边界和焦点对比度</td>
+<td>使用最终合成背景；装饰分隔线不作为唯一边界</td>
+</tr>
+<tr>
+<td>文字和缩放</td>
+<td>320 宽下测试 200% 字号，长标题、错误和按钮允许增高</td>
+<td>检查文字完整、控件可见和页面无横向溢出</td>
+</tr>
+<tr>
+<td>提示</td>
+<td>成功和加载用状态通知，阻断错误用即时通知</td>
+<td>模拟保存失败和重试，播报一次结果，避免重复朗读</td>
+</tr>
+</tbody></table>
+<h2 id="组件交付与维护">组件交付与维护</h2>
+<p>每个新增组件记录用途、禁用场景、结构、尺寸、变量、状态、输入方式、异常恢复和测试用例。适用状态至少包含默认、悬停、焦点、按下、选中、不可用、加载、空数据与错误。对不适用项写明原因。</p>
+<p><strong>开发与 AI 执行规则</strong></p>
+<ol>
+<li>确定页面任务、数据字段和有效操作，引用本规范中的对应章节及角色名。先复用现有控件；缺少角色时记录使用场景、浅深色值、对比度和替换范围。</li>
+<li>用同一组数据交付 390 和 1440 两个视口，补测 320、799、800、1119、1120。不可只截取无错误的默认画面。</li>
+<li>保持正文、变量清单、参考实现和测试同步。正文变更时保留旧版本链接；删除角色需给出替代角色与迁移步骤。</li>
+<li>交付记录区分通过、失败、未测与不适用。失败写复现步骤；未测写缺少的环境。浏览器模拟不能替代真机签收。</li>
+</ol>
+<p><strong>版本规则</strong>　修改已有角色含义或删除接口升主版本；新增兼容组件或角色升次版本；文案纠错与不改变行为的修复升补丁版本。</p>
+<h2 id="验收">验收</h2>
+<p><a href="./%E9%AA%8C%E6%94%B6%E8%AE%B0%E5%BD%95.md">查看运行结果和复跑步骤</a> · <a href="./reference/index.html">进入参考页</a> · <a href="./reference/desktop.png">PC 截图</a> · <a href="./reference/mobile.png">手机截图</a></p>
+<p>参考页使用本地内存数据，刷新即还原。以下参数可直接打开指定状态。</p>
+<p><a href="./reference/index.html?state=loading">加载中</a> · <a href="./reference/index.html?state=empty">无任务</a> · <a href="./reference/index.html?state=error">加载失败</a> · <a href="./reference/index.html?state=refresh">刷新失败</a> · <a href="./reference/index.html?state=save">首次保存失败</a></p>
+<p><strong>范围</strong>　参考页覆盖今日计划的导航、筛选、增删改、勾选、异常恢复和主题。搜索、标签页、批量表格、日期区间、开关和媒体组件在<a href="./reference/components.html">组件验收页</a>按相应章节单独验收。</p>
+<table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>操作</th>
+<th>通过条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>布局边界</td>
+<td>依次调整至 320、390、799、800、1119、1120、1440 宽</td>
+<td>栏数依次为 1、1、1、2、2、3、3，页面无横向滚动</td>
+</tr>
+<tr>
+<td>编辑连续性</td>
+<td>输入 09:05 后跨越两个布局边界再返回</td>
+<td>同一任务仍处于编辑状态，输入不丢失，未触发保存</td>
+</tr>
+<tr>
+<td>文字放大</td>
+<td>320 宽下将文字放大至 200%，输入 30 个汉字的任务标题</td>
+<td>标题完整换行，时间、错误提示和保存操作均可访问</td>
+</tr>
+<tr>
+<td>键盘与触控</td>
+<td>分别只用键盘、只用触控完成编辑、取消、保存</td>
+<td>无仅靠悬停或滑动才能访问的操作，焦点返回对应入口</td>
+</tr>
+<tr>
+<td>输入边界</td>
+<td>依次输入 00:00、9:05、23:59、24:00、12:60</td>
+<td>前三项通过并按两位小时显示，后两项阻止提交并保留原值</td>
+</tr>
+<tr>
+<td>重复提交</td>
+<td>延迟保存响应，连续触发两次保存，再模拟失败</td>
+<td>仅发出一次保存操作，失败后输入内容仍在，可再次提交</td>
+</tr>
+<tr>
+<td>主题与动效</td>
+<td>切换浅深主题，开启减少动态效果</td>
+<td>达到颜色章节的对比度要求，按下时无缩放或位移</td>
+</tr>
+<tr>
+<td>辅助技术</td>
+<td>使用读屏软件遍历任务行，触发输入错误和保存</td>
+<td>能区分完成和选中状态，能听到字段名称、错误和提交状态</td>
+</tr>
+</tbody></table>
+<h3>补充验收场景</h3>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>操作</th>
+<th>通过条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>手机真机</td>
+<td>iOS 和 Android 分别打开系统时间选择器，取消一次后确认一次，再旋转屏幕</td>
+<td>取消不写入，确认只写入一次，软键盘与安全区不遮住字段或操作</td>
+</tr>
+<tr>
+<td>读屏</td>
+<td>VoiceOver、TalkBack、NVDA 分别打开列表、编辑并触发无效时间</td>
+<td>当前项、勾选、字段错误、保存结果都可辨认，关闭后焦点可预测</td>
+</tr>
+<tr>
+<td>搜索和标签页</td>
+<td>连续输入两组查询，让旧查询最后返回；键盘切换标签</td>
+<td>仅展示新结果，标签和面板对应</td>
+</tr>
+<tr>
+<td>表格与批量操作</td>
+<td>跨页选择、筛选、排序并清除</td>
+<td>数量与操作范围一致，无隐式跨页删除</td>
+</tr>
+<tr>
+<td>表单控件</td>
+<td>切换开关后模拟失败；选择反向日期区间</td>
+<td>开关恢复原值，日期字段阻止提交并说明原因</td>
+</tr>
+<tr>
+<td>媒体与图表</td>
+<td>模拟图片加载失败、关闭颜色、使用键盘读取图表</td>
+<td>保留布局和替代说明，数据可通过表格获取</td>
+</tr>
+</tbody></table>
+<h2 id="设计样例">设计样例</h2>
+<p><a href="./%E8%AE%BE%E8%AE%A1%E6%A0%B7%E4%BE%8B.html">打开交互样例</a> · <a href="./%E5%9B%9B%E6%AC%BE%E6%89%8B%E6%9C%BA%E6%A0%B7%E4%BE%8B.png">手机对照图</a> · <a href="./%E5%9B%9B%E6%AC%BEPC%E6%A0%B7%E4%BE%8B.png">PC 对照图</a></p>
+<p>四个原创方案使用同一组 6 项任务，其中 2 项已完成。各方案的颜色和排版仅用于比较，不覆盖前文的组件规格。</p>
+<table>
+<thead>
+<tr>
+<th>参考资料</th>
+<th>页面结构</th>
+<th>对比操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/anthropics/skills/blob/main/skills/brand-guidelines/SKILL.md">Anthropic 品牌指南</a></td>
+<td>暖白背景、衬线标题、右对齐时间，手机隐藏分类标签</td>
+<td>查找 16:30 的任务</td>
+</tr>
+<tr>
+<td><a href="https://developer.apple.com/videos/play/wwdc2025/219/">Apple 设计材料</a></td>
+<td>进度圆环、分段筛选、上午与下午及晚上分组</td>
+<td>将 11:30 改为 13:00，观察分组变化</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Tencent/tdesign">腾讯 TDesign</a></td>
+<td>顶部显示待完成数、已完成数、完成率，行内保留分类</td>
+<td>勾选一项未完成任务，核对三项统计</td>
+</tr>
+<tr>
+<td><a href="https://semi.design/zh-CN/show/table">字节跳动 Semi Design 表格</a></td>
+<td>24 小时时间分布图，任务名称、分类和时间按列对齐</td>
+<td>新建 15:00 的任务，检查图表与行顺序</td>
+</tr>
+</tbody></table>
+<p>选择「手机」可把预览宽度限制在 390 CSS px 以内。选择「自适应」恢复随窗口变化的布局。切换方案保留任务修改，刷新页面或选择「还原示例数据」清空修改。</p>
+</article></main><script>(function setup(){
+ const heads=[...document.querySelectorAll('article h2')]
+ const texts=heads.map(h=>{
+  h.tabIndex=-1
+  let s=h.textContent
+  for(let n=h.nextElementSibling;n&&n.tagName!=='H2';n=n.nextElementSibling)s+=' '+n.textContent
+  return s.toLowerCase()
+ })
+ const menus=[document.querySelector('nav'),document.querySelector('details')]
+ for(const m of menus){
+  const input=m.querySelector('input'),out=m.querySelector('output'),links=[...m.querySelectorAll('a')]
+  function find(){
+   const q=input.value.trim().toLowerCase()
+   links.forEach((a,i)=>a.hidden=!texts[i].includes(q))
+   out.textContent=q?'匹配 '+links.filter(a=>!a.hidden).length+' 个章节':''
+  }
+  input.oninput=find
+  input.onkeydown=e=>{
+    if(e.key==='Escape'){input.value='';find()}
+    if(e.key==='Enter'&&!e.isComposing)links.find(a=>!a.hidden)?.click()
+  }
+  links.forEach((a,i)=>a.addEventListener('click',()=>{
+    if(m.tagName==='DETAILS')m.open=false
+    requestAnimationFrame(()=>heads[i].focus({preventScroll:true}))
+  }))
+ }
+ document.querySelectorAll('table').forEach(t=>{
+  const wrap=document.createElement('div')
+  wrap.className='table-wrap'
+  t.before(wrap);wrap.append(t)
+  wrap.tabIndex=0;wrap.setAttribute('role','region')
+  wrap.setAttribute('aria-label',t.querySelector('tr')?.innerText.trim().replace(/\s+/g,'、')+' 表格')
+ })
+ function update(){
+  const i=heads.findLastIndex(h=>h.getBoundingClientRect().top<110)
+  menus[0].querySelectorAll('a').forEach((a,n)=>n===i?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+ }
+ addEventListener('scroll',update);update()
+})()</script></html>

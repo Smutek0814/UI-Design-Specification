@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>组件验收 · 个人 UI 设计规范</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+main{display:block;max-width:1000px}
+section{border-top:1px solid var(--line);padding:24px 0;margin-top:24px}
+h2{margin-bottom:12px}
+[role=tablist],.tools,fieldset,.dates{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tools{margin:10px 0}
+.dates>div{flex:1 1 220px}
+[aria-selected=true]{box-shadow:inset 0 -3px var(--accent);color:var(--accent)}
+fieldset{border:1px solid var(--muted);margin:16px 0;border-radius:8px}
+fieldset label,.box{display:flex;align-items:center;gap:8px;margin:0;min-height:44px;cursor:pointer}
+input[type=checkbox],input[type=radio]{min-width:20px;width:20px;min-height:20px;height:20px;margin:0;accent-color:var(--accent)}
+select,textarea{width:100%;font:inherit;background:var(--raised);color:var(--ink);border:1px solid var(--muted);border-radius:8px;padding:8px 12px;min-height:48px}
+textarea{max-height:calc(14em + 18px);resize:vertical}
+[role=switch]{display:flex;align-items:center;gap:8px;padding:8px 0}
+[role=switch]:before{content:"";background:var(--muted);border-radius:16px;width:44px;height:26px;flex:none}
+[role=switch]:after{content:"";width:22px;height:22px;background:var(--page);border-radius:50%;position:absolute;left:2px}
+[aria-checked=true]:before{background:var(--accent)}
+[aria-checked=true]:after{left:20px}
+table{border-collapse:collapse;width:100%;font-size:var(--size);font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+td:last-child,th:last-child{text-align:right}
+td:first-child{width:54px}
+th button{padding:0}
+.box{min-width:44px;justify-content:center}
+.chart{display:grid;gap:12px;margin:20px 0}
+meter{width:100%;height:24px}
+a{color:var(--accent)}
+#media{display:flex;gap:16px;align-items:center}
+#media img{flex:none;width:48px;height:48px;border-radius:8px}
+</style>
+<div class="viewport" style="container-type:inline-size;margin:auto"><main>
+<div class="bar"><a href="index.html">今日计划</a><button id="theme">深色模式</button></div>
+<h1>组件验收</h1>
+<section aria-labelledby="records"><h2 id="records">任务记录</h2>
+<div role="tablist" aria-label="展示方式">
+<button role="tab" aria-selected="true" aria-controls="grid" id="tab1">任务表格</button>
+<button role="tab" aria-selected="false" aria-controls="chart" id="tab2" tabindex="-1">分类统计</button>
+</div>
+<div role="tabpanel" id="grid" aria-labelledby="tab1">
+<label for="query">搜索任务</label><input type="search" id="query" maxlength="80">
+<div class="tools"><button id="clear" class="secondary">清除筛选</button><span id="result" role="status"></span></div>
+<table aria-label="任务"><thead><tr><th>选择</th><th>任务</th><th aria-sort="ascending"><button id="sort">时间 ↑</button></th></tr></thead><tbody></tbody></table>
+<div class="tools"><button id="prev">上一页</button><span id="pages"></span><button id="next">下一页</button></div>
+<div class="tools"><span id="count" role="status"></span><button id="uncheck" class="secondary">取消选择</button><button id="finish" class="primary">标记完成</button></div>
+</div>
+<div role="tabpanel" id="chart" aria-labelledby="tab2" hidden tabindex="0">
+<p>全部任务按分类统计，单位为项。</p><div class="chart"></div>
+<table aria-label="分类统计"><thead><tr><th>分类</th><th>数量</th></tr></thead><tbody></tbody></table>
+</div>
+</section>
+<section aria-labelledby="settings"><h2 id="settings">提醒设置</h2>
+<button role="switch" id="reminder" aria-checked="false">每日提醒</button>
+<label class="box"><input id="offline" type="checkbox">模拟离线</label>
+<label class="box"><input id="denied" type="checkbox">模拟只读权限</label>
+<div id="problem" role="alert"></div>
+<fieldset><legend>提醒方式</legend><label><input type="radio" checked name="way">应用内</label><label><input type="radio" name="way">系统通知</label></fieldset>
+<label for="lead">提前时间</label><select id="lead"><option>准时</option><option>5 分钟</option><option>10 分钟</option><option>15 分钟</option><option>30 分钟</option><option>1 小时</option></select>
+<div class="dates"><div><label for="start">开始日期</label><input id="start" type="date"></div><div><label for="end">结束日期</label><input id="end" type="date" aria-describedby="rangeError"></div></div>
+<div id="rangeError" role="alert"></div>
+<label for="notes">备注（选填）</label><textarea id="notes" rows="3"></textarea>
+<div class="tools"><button id="apply" class="primary">保存设置</button><span role="status" id="saved"></span></div>
+</section>
+<section aria-labelledby="imageHeading"><h2 id="imageHeading">图片加载</h2>
+<div id="media"><img src="mobile.png" alt="任务列表缩略图" style="object-fit:contain"><button class="secondary" id="retry">模拟图片失败</button></div><div role="status" id="alt"></div>
+</section></main></div>
+<script>
+const $=s=>document.querySelector(s),id=s=>document.getElementById(s)
+function theme(dark){
+ document.documentElement.classList.toggle('dark',dark)
+ id('theme').textContent=dark?'浅色模式':'深色模式'
+}
+theme(matchMedia('(prefers-color-scheme:dark)').matches)
+id('theme').onclick=()=>theme(!document.documentElement.classList.contains('dark'))
+const tabs=[...document.querySelectorAll('[role=tab]')]
+tabs.forEach((tab,i)=>{
+ tab.onclick=()=>tabs.forEach(t=>{
+  const active=t===tab
+  t.setAttribute('aria-selected',active);t.tabIndex=active?0:-1;id(t.getAttribute('aria-controls')).hidden=!active
+ })
+ tab.onkeydown=e=>{
+  const target={ArrowRight:1-i,ArrowLeft:1-i,Home:0,End:1}[e.key]
+  if(target!==undefined){e.preventDefault();tabs[target].focus()}
+ }
+})
+const tasks=['整理调研笔记','绘制图标草图','调整首页排版','阅读设计案例','检查手机布局','沿河散步'].map((title,i)=>({title,time:['08:30','10:00','11:30','14:00','16:30','18:00'][i],cat:['学习','设计','设计','学习','设计','生活'][i]}))
+for(const cat of ['设计','学习','生活']){
+ const n=tasks.filter(t=>t.cat===cat).length
+ $('.chart').insertAdjacentHTML('beforeend','<div>'+cat+' '+n+' 项<meter aria-label="'+cat+'" value="'+n+'" min="0" max="6"></meter></div>')
+ $('#chart tbody').insertAdjacentHTML('beforeend','<tr><td>'+cat+'</td><td>'+n+'</td></tr>')
+}
+let page=0,asc=true,term='',timer,composing=false,revision=0
+const selected=new Set()
+function counts(){
+ id('count').textContent='跨页已选 '+selected.size+' 项'
+ id('finish').disabled=id('uncheck').disabled=!selected.size
+}
+function render(){
+ const rows=tasks.filter(t=>t.title.includes(term))
+ if(!asc)rows.reverse()
+ const pages=Math.max(1,Math.ceil(rows.length/3))
+ id('pages').textContent=(page+1)+' / '+pages
+ id('prev').disabled=!page;id('next').disabled=page>=pages-1
+ id('result').textContent=rows.length?'共 '+rows.length+' 项':'没有符合条件的任务'
+ $('#grid tbody').replaceChildren()
+ for(const t of rows.slice(page*3,page*3+3)){
+  const row=$('#grid tbody').insertRow()
+  row.insertCell().innerHTML='<label class="box"><input type="checkbox" aria-label="选择 '+t.title+'"></label>'
+  row.insertCell().textContent=t.title+(t.done?'（已完成）':'')
+  row.insertCell().textContent=t.time
+  const c=row.querySelector('input');c.checked=selected.has(t)
+  c.onchange=()=>{if(c.checked)selected.add(t);else selected.delete(t);counts()}
+ }
+ counts()
+}
+function search(delay){
+ const key=++revision,value=id('query').value.trim()
+ clearTimeout(timer)
+ timer=setTimeout(()=>{
+  if(composing||revision!==key)return
+  term=value;page=0;selected.clear();render()
+ },delay)
+}
+id('query').oncompositionstart=()=>{composing=true;revision++}
+id('query').oncompositionend=()=>{composing=false;search(300)}
+id('query').oninput=()=>{if(!composing)search(300)}
+id('query').onkeydown=e=>{if(e.key==='Enter'&&!composing)search(0)}
+id('clear').onclick=()=>{id('query').value='';search(0);id('query').focus()}
+function turnPage(step){
+ page+=step
+ render()
+ $('#grid tbody input')?.focus()
+}
+id('prev').onclick=()=>turnPage(-1)
+id('next').onclick=()=>turnPage(1)
+id('sort').onclick=()=>{
+ asc=!asc;id('sort').textContent=asc?'时间 ↑':'时间 ↓'
+ id('sort').parentElement.setAttribute('aria-sort',asc?'ascending':'descending');page=0;render()
+}
+id('finish').onclick=()=>{selected.forEach(t=>t.done=true);selected.clear();render();id('query').focus()}
+id('uncheck').onclick=()=>{selected.clear();render();id('query').focus()}
+render()
+function access(){
+ const denied=id('denied').checked,offline=id('offline').checked
+ id('problem').textContent=denied?'没有编辑权限':offline?'连接中断，修改尚未保存':''
+ for(const el of document.querySelectorAll('section[aria-labelledby="settings"] :is(input,select,textarea,button):not(#offline,#denied)'))el.disabled=denied
+ id('saved').textContent=''
+ return !denied&&!offline
+}
+id('offline').onchange=id('denied').onchange=access
+id('reminder').onclick=e=>{
+ const prev=e.currentTarget.getAttribute('aria-checked')==='true'
+ e.currentTarget.setAttribute('aria-checked',!prev)
+ if(!access())e.currentTarget.setAttribute('aria-checked',prev)
+}
+function range(){
+ const invalid=id('start').value>id('end').value&&!!id('end').value
+ id('end').setAttribute('aria-invalid',invalid)
+ id('rangeError').textContent=invalid?'结束日期不能早于开始日期':''
+ return !invalid
+}
+$('section[aria-labelledby="settings"]').addEventListener('input',()=>{id('saved').textContent=''})
+id('start').oninput=id('end').oninput=range
+id('notes').oninput=e=>{e.target.style.height='auto';e.target.style.height=e.target.scrollHeight+2+'px'}
+id('apply').onclick=()=>{
+ if(!access())return
+ if(!range()){id('end').focus();return}
+ if(!id('start').value||!id('end').value){id('rangeError').textContent='请选择开始和结束日期';id(id('start').value?'end':'start').focus();return}
+ id('saved').textContent='设置已保存'
+}
+const img=$('img')
+img.onerror=()=>{img.alt='';id('alt').textContent='任务列表缩略图加载失败';id('retry').textContent='重新加载'}
+img.onload=()=>{img.alt='任务列表缩略图';id('alt').textContent='';id('retry').textContent='模拟图片失败'}
+id('retry').onclick=()=>{img.src=id('alt').textContent?'mobile.png':'data:image/png;base64,AA=='}
+</script></html>

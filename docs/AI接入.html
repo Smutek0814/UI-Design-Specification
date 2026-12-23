@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI接入</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;background:#f8f7f4;color:#1b1c1e;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:#953f20;text-underline-offset:4px}main{margin:auto;max-width:1270px;padding:0 36px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px}
+nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:36px 8px 48px 0}
+nav a{display:block;text-decoration:none;color:inherit;font-size:14px;padding:6px 10px}nav a[aria-current],nav a:hover{color:#953f20;background:#eeeae1;box-shadow:inset 3px 0 #a34b25}
+nav span{display:inline-block;font:13px Georgia;width:32px;color:#666}
+article{min-width:0;padding:44px 0 100px}h1,h2{font:600 42px/1.35 Georgia,"Songti SC",SimSun,serif;margin:0 0 20px}h1:after{display:block;content:"";width:24px;height:3px;background:#a34b25;margin-top:8px}h2{font-size:30px;margin-top:52px;border-top:1px solid #d6d1c8;padding-top:30px}h3{margin-top:32px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7;background:white}th,td{text-align:left;padding:12px;vertical-align:top;border-bottom:1px solid #dfdcd4}th{background:#edeae3}td:first-child{min-width:104px}li{margin:8px 0}code{font-size:.92em}pre{white-space:pre-wrap}i{display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:middle;border:1px solid #888;border-radius:4px}details{display:none}
+@media(max-width:850px){main{display:block;padding:0 16px}article{padding-top:24px}nav{display:none}details{display:block;margin-top:20px}summary{cursor:pointer;color:#953f20}details a{display:inline-block;padding:8px}details span{display:none}h1{font-size:32px}h2{font-size:24px}th,td{padding:7px;font-size:13px}td:first-child{min-width:0}table{table-layout:fixed}}
+@media print{main{display:block;padding:0}nav,details{display:none}tr,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}body{background:white}}
+
+:root{--ink:#18221e;--paper:#f8f9f5;--muted:#505e55;--accent:#134f43;--panel:#fff;--tint:#e2eee7;--line:#ccd4cd;color-scheme:light}
+@media screen and (prefers-color-scheme:dark){
+:root{--ink:#e0ece7;--paper:#161e1b;--muted:#bed0c7;--accent:#a4e4bb;--panel:#1e2824;--tint:#294038;--line:#475e54;color-scheme:dark}}
+body{background:var(--paper);color:var(--ink)}
+a{color:var(--accent)}
+nav a{color:var(--ink)}
+nav span,output{color:var(--muted)}
+nav a[aria-current],nav a:hover{background:var(--tint);color:var(--accent);box-shadow:inset 3px 0 var(--accent)}
+h1:after{background:var(--accent)}
+h2,td,th{border-color:var(--line)}
+h2{font:600 1.65rem/1.45 system-ui,sans-serif}
+table{background:var(--panel)}
+th{background:var(--tint)}
+summary{color:var(--accent)}
+input{display:block;box-sizing:border-box;width:100%;max-width:420px;border-radius:6px;border:1px solid var(--muted);font:inherit;color:inherit;background:var(--panel);padding:10px 12px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.search{margin:0 4px 14px;font-size:.875rem}
+.search output{display:block;font-size:.8125rem;margin:4px 0}
+[hidden]{display:none!important}
+article>details{padding:12px 0}
+h2:focus{outline:none}
+.table-wrap{max-width:100%;overflow:auto}
+@media(max-width:580px){.table-wrap table{min-width:33rem;table-layout:auto}.table-wrap{padding-bottom:6px}h1{font-size:1.75rem}h2{font-size:1.35rem}}
+@media print{.table-wrap{overflow:visible}.table-wrap table{min-width:0}h2,h3{break-after:avoid}article>a{display:none}}
+</style><main><nav aria-label="目录"><div class="search"><label>查找本页章节<input type="search" placeholder="输入标题或正文关键词"></label><output aria-live="polite"></output></div><a href="#项目级使用"><span>01</span>项目级使用</a><a href="#可直接使用的请求"><span>02</span>可直接使用的请求</a><a href="#本地脚本"><span>03</span>本地脚本</a><a href="#验证边界"><span>04</span>验证边界</a></nav><article><a href="./个人UI设计规范.html">通用规范</a>　<a href="./index.html">设计工作台</a>　<a href="./AI接入.md">Markdown 原文</a><details><summary>章节目录</summary><div class="search"><label>查找本页章节<input type="search" placeholder="输入标题或正文关键词"></label><output aria-live="polite"></output></div><a href="#项目级使用"><span>01</span>项目级使用</a><a href="#可直接使用的请求"><span>02</span>可直接使用的请求</a><a href="#本地脚本"><span>03</span>本地脚本</a><a href="#验证边界"><span>04</span>验证边界</a></details><br><h1>AI 接入与复用</h1>
+<p><a href="./index.html">设计工作台</a> · <a href="./%E4%B8%AA%E4%BA%BAUI%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83.md">通用规范</a> · <a href="./%E9%A1%B9%E7%9B%AE%E6%8E%A5%E5%85%A5.md">项目接入表</a> · <a href="./product-ui.zip">下载独立技能包</a></p>
+<h2 id="项目级使用">项目级使用</h2>
+<p>本工作区以 <code>.agents/skills/product-ui/</code> 为维护源。打包工具将同一版本发布到项目内的 <code>.claude/skills/product-ui/</code> 和 ZIP。两份交付包含同一套指令、通用规范快照、视觉与行为检查方法、离线脚本以及署名和许可文件。不修改全局配置。</p>
+<p>在新产品中按所在工具选用项目级目录。Codex 项目将压缩包内的 <code>product-ui</code> 放到 <code>.agents/skills/</code>，Claude Code 项目放到 <code>.claude/skills/</code>。目录内已有同名技能时先比较版本。入口为 <a href="../.agents/skills/product-ui/SKILL.md">SKILL.md</a>。工具未自动载入时可将入口明确提供给当前对话。</p>
+<h2 id="可直接使用的请求">可直接使用的请求</h2>
+<p><strong>启动新产品</strong></p>
+<blockquote>
+<p>读取 product-ui 的 SKILL.md。根据当前仓库定位系统版本、宿主和可复用组件。对最常用流程给出两种构图，写明窄窗、宽窗、错误与取消路径。先输出设计决策，不改代码。</p>
+</blockquote>
+<p><strong>实现或改版</strong></p>
+<blockquote>
+<p>使用 product-ui 完成指定页面。复用现有主题和业务接口，标出自绘控件的理由。用同一条数据跑新增、编辑、取消和重试。提交改动前列出实测窗口、失败和未测项。</p>
+</blockquote>
+<p><strong>只读审查</strong></p>
+<blockquote>
+<p>使用 product-ui 检查当前页面。优先找数据丢失、操作不可达、宿主冲突与状态错误。每条给复现条件、位置、最小改动和回归操作。不要修改目标项目。</p>
+</blockquote>
+<h2 id="本地脚本">本地脚本</h2>
+<p>从工作区根目录运行以下命令，需 Python Playwright 和 Chrome。只在可信静态 HTML 上使用。脚本阻止非文件网络请求，依赖服务端或外部资源的应用应使用自身测试环境。</p>
+<pre><code class="language-powershell">python -X utf8 .agents/skills/product-ui/scripts/inspect_ui.py docs/lab/reading.html --widths 320 390 1440
+</code></pre>
+<p>脚本对每个宽度输出页面横向溢出、标题与语言缺失、重复 ID、无可访问名称的按钮和加载脚本异常。发现问题退出码为 1。它不检查所有交互状态，不判断美感，也不会验证真实读屏效果。</p>
+<h2 id="验证边界">验证边界</h2>
+<p>本版以独立只读评审检验技能能否从实际控件发现问题。评审定位了只读控件遗漏、翻页焦点丢失及侧栏宽度依赖整窗。随后针对这些行为补了测试。当前记录不代表不同模型都会自动选中技能，也不保证其他仓库直接适用。</p>
+<p>产品信息和业务例外保留在目标产品。通用规范更新后用 <code>python -X utf8 tests/package_skill.py</code> 重建交付物，再运行 <code>python -X utf8 tests/skill_checks.py</code> 验证包内容及正反例。</p>
+</article></main><script>(function setup(){
+ const heads=[...document.querySelectorAll('article h2')]
+ const texts=heads.map(h=>{
+  h.tabIndex=-1
+  let s=h.textContent
+  for(let n=h.nextElementSibling;n&&n.tagName!=='H2';n=n.nextElementSibling)s+=' '+n.textContent
+  return s.toLowerCase()
+ })
+ const menus=[document.querySelector('nav'),document.querySelector('details')]
+ for(const m of menus){
+  const input=m.querySelector('input'),out=m.querySelector('output'),links=[...m.querySelectorAll('a')]
+  function find(){
+   const q=input.value.trim().toLowerCase()
+   links.forEach((a,i)=>a.hidden=!texts[i].includes(q))
+   out.textContent=q?'匹配 '+links.filter(a=>!a.hidden).length+' 个章节':''
+  }
+  input.oninput=find
+  input.onkeydown=e=>{
+    if(e.key==='Escape'){input.value='';find()}
+    if(e.key==='Enter'&&!e.isComposing)links.find(a=>!a.hidden)?.click()
+  }
+  links.forEach((a,i)=>a.addEventListener('click',()=>{
+    if(m.tagName==='DETAILS')m.open=false
+    requestAnimationFrame(()=>heads[i].focus({preventScroll:true}))
+  }))
+ }
+ document.querySelectorAll('table').forEach(t=>{
+  const wrap=document.createElement('div')
+  wrap.className='table-wrap'
+  t.before(wrap);wrap.append(t)
+  wrap.tabIndex=0;wrap.setAttribute('role','region')
+  wrap.setAttribute('aria-label',t.querySelector('tr')?.innerText.trim().replace(/\s+/g,'、')+' 表格')
+ })
+ function update(){
+  const i=heads.findLastIndex(h=>h.getBoundingClientRect().top<110)
+  menus[0].querySelectorAll('a').forEach((a,n)=>n===i?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+ }
+ addEventListener('scroll',update);update()
+})()</script></html>

@@ -1,0 +1,110 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>个人 UI 设计规范 · 工作台</title>
+<style>
+:root{--ink:#18221e;--sub:#535f58;--paper:#f8f9f5;--rule:#cbd0c9;--accent:#134f43;--bright:#d3ef94}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}a,button{font:inherit;color:inherit;cursor:pointer;text-underline-offset:4px}a{text-decoration:none}a:hover,button:hover{text-decoration:underline}button{background:none;border:0;padding:0}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #b34720;outline-offset:4px}
+main,header,footer{max-width:1480px;padding-inline:5vw;margin:auto}
+header,.line,nav,.tools,footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+header{min-height:84px;border-bottom:1px solid var(--rule)}header b{display:flex;align-items:center;gap:12px;font-size:1.1rem}header small{color:var(--accent);font:600 .8rem Consolas,monospace}header svg{width:32px;height:32px}
+nav a,footer a{padding:11px 0;font-size:.91rem}
+.hero{display:grid;grid-template-columns:36% 1fr;gap:5%;align-items:center;margin:clamp(30px,5vw,80px) 0}
+.hero h1{font-size:clamp(2rem,3.35vw,3.45rem);letter-spacing:-.045em;line-height:1.22;margin:.35em 0 .55em}
+p{margin:0;color:var(--sub)}.hero p{max-width:27em}.kicker{color:var(--accent);font-size:.875rem;font-weight:650;letter-spacing:.12em}
+.hero .tools{justify-content:start;margin-top:28px}.cta{background:var(--accent);color:white;padding:12px 22px;border-radius:7px;font-weight:600}.textlink{color:var(--accent);font-weight:600;text-decoration:underline}
+.preview{position:relative;display:flex;justify-content:space-between;align-items:center;gap:5%;background:#e1e7dd;border-radius:14px;padding:6% 6% 5%;overflow:hidden}
+.preview:before{content:'';position:absolute;inset:0;background-image:radial-gradient(#78877955 .75px,transparent .75px);background-size:14px 14px}
+.preview img{display:block;width:100%}.screen{z-index:1;width:74%;border:4px solid #24312b;background:#24312b;border-radius:10px;overflow:hidden;box-shadow:0 14px 24px #20362726}
+.portrait{z-index:2;width:23%;border:4px solid #24312b;border-radius:15px;overflow:hidden;box-shadow:0 12px 24px #20362727}
+.screen img{aspect-ratio:1.62;object-fit:cover;object-position:top}.portrait img{aspect-ratio:.49;object-fit:cover;object-position:top}
+.caption{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0 0}
+.caption button,select{font-size:.875rem;min-height:44px;min-width:44px;padding:7px 12px;border-radius:6px;color:var(--sub)}
+.caption [aria-pressed=true]{background:#dce7df;color:var(--accent);font-weight:bold}
+.caption a{margin-left:auto;color:var(--accent);font-weight:600;font-size:.9rem}
+section{padding:36px 0 48px;border-top:1px solid var(--rule)}h2{margin:0;font-size:1.6rem;letter-spacing:-.03em}
+.catalog{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;margin-top:24px}
+.catalog a{padding:20px 0;display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:16px;border-top:1px solid var(--rule)}
+.catalog a:hover{color:var(--accent);text-decoration:none}.catalog a:hover b{text-decoration:underline}.catalog i{font:1rem Georgia,serif;color:var(--sub)}.catalog small{display:block;margin-top:4px;color:var(--sub);font-size:.875rem}.catalog span{font-size:1.3rem}
+#review>p{margin:10px 0 22px}.test{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--rule)}.test p{font-size:.875rem}
+select{background:var(--paper);color:var(--ink);border:1px solid #75827b}
+output{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:600}.tools{justify-content:start}.tools button{min-height:44px}
+textarea,input{display:block;width:100%;background:#fff;color:var(--ink);border:1px solid #7a847e;border-radius:6px;padding:10px 14px;font:inherit;margin-top:6px}
+.test textarea{font-size:.875rem;min-height:48px;resize:vertical}label{font-weight:500}.test label{font-size:.875rem}
+footer{border-top:1px solid var(--rule);padding-block:20px;color:var(--sub)}
+@media(max-width:920px){.hero{display:flex;flex-direction:column;align-items:stretch;gap:28px}.hero h1{font-size:2.25rem}.hero p{max-width:100%}.catalog{grid-template-columns:1fr}header{padding-block:12px;gap:8px}nav{gap:16px}.hero .tools{margin-top:16px}.line{gap:8px}.caption{gap:4px}.caption button{padding:6px 8px}}
+@media(max-width:520px){header{display:block}nav{margin-top:8px;gap:9px;justify-content:start}nav a{font-size:.84rem}.hero h1{font-size:1.95rem}.test{grid-template-columns:1fr;gap:8px}.test select{width:100%}.caption a{width:100%;padding:8px}.catalog a{gap:10px}.portrait{border-width:2px;border-radius:7px}.screen{border-width:2px;border-radius:6px}.hero .tools{gap:12px}.cta{padding:11px 16px}}
+</style>
+<header><b><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#134f43" d="M1 3h13v26H1zM17 3h14v11H17z"/><path fill="#55836d" d="M17 17h14L17 30z"/></svg>界面设计手册 <small>v2.1</small></b>
+<nav><a href="#library">规范与案例</a><a href="#review">项目评审</a><a href="交付验收.html">实测记录</a><a href="AI接入.html">AI 接入</a></nav></header>
+<main>
+<div class="hero">
+<div><div class="kicker">产品设计 · 跨端适配</div><h1>个人 UI 设计规范</h1>
+<p>从产品的核心操作出发，决定哪些行为要保持一致，哪些界面交给系统与宿主。用同一组数据检验手机和桌面的操作结果。</p>
+<div class="tools"><a class="cta" href="个人UI设计规范.html">阅读规范　→</a><a class="textlink" href="视觉设计方法.html">视觉设计方法</a></div></div>
+<div><div class="preview"><div class="screen"><img id="wide" src="evidence/reading-wide.png" alt="阅读页桌面视口"></div><div class="portrait"><img id="mobile" src="evidence/reading-mobile.png" alt="阅读页手机视口"></div></div>
+<div class="caption" aria-label="切换示例"><button aria-pressed="true">阅读</button><button aria-pressed="false">标注工具</button><button aria-pressed="false">宿主面板</button><a id="open" href="lab/reading.html">打开阅读页 ↗</a></div></div></div>
+<section id="library"><div class="line"><h2>规范与案例</h2><a class="textlink" href="项目接入.html">填写前先看项目接入表</a></div>
+<div class="catalog">
+<a href="个人UI设计规范.html"><i>01</i><div><b>跨平台决策</b><small>窗口、布局、平台控件、反馈与异常恢复</small></div><span>↗</span></a>
+<a href="视觉设计方法.html"><i>02</i><div><b>构图与审美评审</b><small>信息层级、中英混排、视觉重心与反面检查</small></div><span>↗</span></a>
+<a href="外部设计案例.html"><i>03</i><div><b>外部项目研究</b><small>从 Linear、Apple、Figma 等案例提取可验证的规则</small></div><span>↗</span></a>
+<a href="跨项目审查.html"><i>04</i><div><b>真实项目审查</b><small>查看博客、学习应用与插件中的适配取舍</small></div><span>↗</span></a>
+<a href="Web示例库.html"><i>05</i><div><b>Web 组件与视觉对照</b><small>可操作组件、颜色角色、四种风格与异常场景</small></div><span>↗</span></a>
+<a href="AI接入.html"><i>06</i><div><b>AI 工作流与技能包</b><small>在其他产品中使用同一套设计与验证流程</small></div><span>↗</span></a>
+</div></section>
+<section id="review"><div class="line"><h2>项目评审</h2><output aria-live="polite" id="summary"></output></div>
+<p>逐项选择结果，填写复现步骤或证据。数据只在当前页面保留，刷新前请导出。</p>
+<label>产品或界面、环境与版本<input id="product" placeholder="例如　阅读页 · Chrome · 390 px"></label>
+<div id="checks"></div>
+<div class="tools" style="margin-top:24px"><button class="cta" id="download">导出 Markdown</button><span role="status" id="status"></span></div></section>
+</main><footer><a href="交付验收.html">跨引擎验证与限制</a><a href="验收记录.html">Web 示例测试明细</a><a href="个人UI设计规范.md">规范源文件</a></footer>
+<script>
+const $=id=>document.getElementById(id)
+const samples=[['reading','阅读页'],['signal','标注工具'],['panel','宿主面板']]
+const switches=Array.from(document.querySelectorAll('.caption button'))
+switches.forEach((b,i)=>b.onclick=()=>{
+ switches.forEach(e=>e.setAttribute('aria-pressed',e===b))
+ const [file,label]=samples[i]
+ for(const device of ['wide','mobile']){
+  $(device).src='evidence/'+file+'-'+device+'.png'
+  $(device).alt=label+(device==='wide'?'桌面':'手机')+'视口'
+ }
+ $('open').href='lab/'+file+'.html';$('open').textContent='打开'+label+' ↗'
+})
+const tests=[
+ ['信息层级','缩小首屏，确认主体和下一步操作仍易找到。'],
+ ['字体与构图','检查最长标题、中英数字混排、200% 文字和最窄窗口。'],
+ ['产品辨识','写出一个与产品功能相关的视觉特征及其取舍。'],
+ ['核心操作','用相同数据验证完成、取消、编辑和返回。'],
+ ['错误与恢复','断网、权限变化和重复提交不能导致丢失或重复写入。'],
+ ['输入与焦点','用键盘、触控、指针分别操作，检查退出后的焦点。'],
+ ['颜色与动效','切换主题，检查实际背景下的文字、焦点和减少动效。'],
+ ['系统与宿主','在目标环境复验软键盘、返回手势或宿主快捷键。'],
+ ['读屏体验','用目标读屏工具确认名称、状态、表单错误及结果播报。'],
+ ['交付与回归','记录变量来源、平台例外、变更范围和可复跑步骤。']
+]
+const choices=['未测','通过','失败','不适用']
+const entries=tests.map(([name,description],i)=>{
+ const row=document.createElement('div');row.className='test'
+ row.innerHTML='<div><b>'+String(i+1).padStart(2,'0')+'　'+name+'</b><p>'+description+'</p><textarea aria-label="'+name+'的证据" rows="1" placeholder="证据、失败步骤或不适用原因"></textarea></div><select aria-label="'+name+'的结果">'+choices.map(s=>'<option>'+s+'</option>').join('')+'</select>'
+ $('checks').append(row);return [name,row.querySelector('select'),row.querySelector('textarea')]
+})
+function update(){
+ const counts=choices.map(c=>entries.filter(([,s])=>s.value===c).length)
+ const missing=entries.filter(([,s,n])=>s.value!=='未测'&&!n.value.trim()).length
+ $('summary').textContent=choices.map((c,i)=>c+' '+counts[i]).join(' · ')+(missing?' · 缺证据 '+missing:'')
+ $('status').textContent=''
+}
+$('checks').oninput=update;update()
+$('download').onclick=()=>{
+ const name=$('product').value.trim()
+ if(!name){$('status').textContent='请填写评审环境';$('product').focus();return}
+ const lines=['# '+name,'',$('summary').textContent,'']
+ for(const [label,s,n] of entries){
+  if(s.value!=='未测'&&!n.value.trim()){$('status').textContent='请补充「'+label+'」的证据或原因';n.focus();return}
+  lines.push('## '+label+' · '+s.value,'',n.value.trim()||'待验证','')
+ }
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/markdown;charset=utf-8'}))
+ a.download='UI-review.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+ $('status').textContent='已生成评审记录'
+}
+</script></html>
