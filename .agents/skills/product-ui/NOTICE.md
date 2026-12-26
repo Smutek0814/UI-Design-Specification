@@ -11,3 +11,14 @@
 署名可放在 README、作品说明或合理可见的位置。署名不得暗示原作者认可改版。
 
 本说明便于查阅。许可条款见 [LICENSE](LICENSE)。
+
+## 组件库与依赖
+
+组件实现、示例与样式分别遵守原始许可。对应提交在 [来源记录](components/sources.json) 中。集成修改包括目录重排、移除应用工程、Gradle 组合构建、设计变量映射、代码索引和隔离预览。保留源码头部和模块内的附加声明。
+
+- [Mochi Compose](components/licenses/mochi.txt) · [第三方说明](components/compose/mochi/THIRD_PARTY_NOTICES.md)
+- [Miuix](components/licenses/miuix.txt)
+- [Lucian](components/licenses/lucian.txt)
+- [Galaxy](components/licenses/galaxy.txt)
+- [Tailwind CSS](components/licenses/tailwindcss.txt)
+- [Marked](components/licenses/marked.txt)

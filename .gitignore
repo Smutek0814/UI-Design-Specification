@@ -12,6 +12,11 @@ venv/
 __pycache__/
 *.py[cod]
 node_modules/
+.gradle/
+.kotlin/
+**/build/
+local.properties
+/UI-Design-规范与组件库.zip
 .pytest_cache/
 .DS_Store
 Thumbs.db

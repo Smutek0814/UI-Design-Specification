@@ -1,44 +1,12 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>个人UI设计规范</title><style>
-*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;background:#f8f7f4;color:#1b1c1e;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
-a{color:#953f20;text-underline-offset:4px}main{margin:auto;max-width:1270px;padding:0 36px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px}
-nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:36px 8px 48px 0}
-nav a{display:block;text-decoration:none;color:inherit;font-size:14px;padding:6px 10px}nav a[aria-current],nav a:hover{color:#953f20;background:#eeeae1;box-shadow:inset 3px 0 #a34b25}
-nav span{display:inline-block;font:13px Georgia;width:32px;color:#666}
-article{min-width:0;padding:44px 0 100px}h1,h2{font:600 42px/1.35 Georgia,"Songti SC",SimSun,serif;margin:0 0 20px}h1:after{display:block;content:"";width:24px;height:3px;background:#a34b25;margin-top:8px}h2{font-size:30px;margin-top:52px;border-top:1px solid #d6d1c8;padding-top:30px}h3{margin-top:32px}
-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7;background:white}th,td{text-align:left;padding:12px;vertical-align:top;border-bottom:1px solid #dfdcd4}th{background:#edeae3}td:first-child{min-width:104px}li{margin:8px 0}code{font-size:.92em}pre{white-space:pre-wrap}i{display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:middle;border:1px solid #888;border-radius:4px}details{display:none}
-@media(max-width:850px){main{display:block;padding:0 16px}article{padding-top:24px}nav{display:none}details{display:block;margin-top:20px}summary{cursor:pointer;color:#953f20}details a{display:inline-block;padding:8px}details span{display:none}h1{font-size:32px}h2{font-size:24px}th,td{padding:7px;font-size:13px}td:first-child{min-width:0}table{table-layout:fixed}}
-@media print{main{display:block;padding:0}nav,details{display:none}tr,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}body{background:white}}
-
-:root{--ink:#18221e;--paper:#f8f9f5;--muted:#505e55;--accent:#134f43;--panel:#fff;--tint:#e2eee7;--line:#ccd4cd;color-scheme:light}
-@media screen and (prefers-color-scheme:dark){
-:root{--ink:#e0ece7;--paper:#161e1b;--muted:#bed0c7;--accent:#a4e4bb;--panel:#1e2824;--tint:#294038;--line:#475e54;color-scheme:dark}}
-body{background:var(--paper);color:var(--ink)}
-a{color:var(--accent)}
-nav a{color:var(--ink)}
-nav span,output{color:var(--muted)}
-nav a[aria-current],nav a:hover{background:var(--tint);color:var(--accent);box-shadow:inset 3px 0 var(--accent)}
-h1:after{background:var(--accent)}
-h2,td,th{border-color:var(--line)}
-h2{font:600 1.65rem/1.45 system-ui,sans-serif}
-table{background:var(--panel)}
-th{background:var(--tint)}
-summary{color:var(--accent)}
-input{display:block;box-sizing:border-box;width:100%;max-width:420px;border-radius:6px;border:1px solid var(--muted);font:inherit;color:inherit;background:var(--panel);padding:10px 12px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.search{margin:0 4px 14px;font-size:.875rem}
-.search output{display:block;font-size:.8125rem;margin:4px 0}
-[hidden]{display:none!important}
-article>details{padding:12px 0}
-h2:focus{outline:none}
-.table-wrap{max-width:100%;overflow:auto}
-@media(max-width:580px){.table-wrap table{min-width:33rem;table-layout:auto}.table-wrap{padding-bottom:6px}h1{font-size:1.75rem}h2{font-size:1.35rem}}
-@media print{.table-wrap{overflow:visible}.table-wrap table{min-width:0}h2,h3{break-after:avoid}article>a{display:none}}
-</style><main><nav aria-label="目录"><div class="search"><label>查找本页章节<input type="search" placeholder="输入标题或正文关键词"></label><output aria-live="polite"></output></div><a href="#适用范围"><span>01</span>适用范围</a><a href="#冲突处理"><span>02</span>冲突处理</a><a href="#项目启动"><span>03</span>项目启动</a><a href="#平台与宿主"><span>04</span>平台与宿主</a><a href="#设计变量"><span>05</span>设计变量</a><a href="#布局与窗口"><span>06</span>布局与窗口</a><a href="#页面模式"><span>07</span>页面模式</a><a href="#排版与色彩"><span>08</span>排版与色彩</a><a href="#产品标志"><span>09</span>产品标志</a><a href="#图标与媒体"><span>10</span>图标与媒体</a><a href="#文案与本地化"><span>11</span>文案与本地化</a><a href="#动效与层级"><span>12</span>动效与层级</a><a href="#导航与命令"><span>13</span>导航与命令</a><a href="#组件行为"><span>14</span>组件行为</a><a href="#列表与数据展示"><span>15</span>列表与数据展示</a><a href="#反馈与恢复"><span>16</span>反馈与恢复</a><a href="#无障碍与输入"><span>17</span>无障碍与输入</a><a href="#交付与维护"><span>18</span>交付与维护</a><a href="#验收"><span>19</span>验收</a></nav><article><a href="./个人UI设计规范.html">通用规范</a>　<a href="./index.html">设计工作台</a>　<a href="./个人UI设计规范.md">Markdown 原文</a><details><summary>章节目录</summary><div class="search"><label>查找本页章节<input type="search" placeholder="输入标题或正文关键词"></label><output aria-live="polite"></output></div><a href="#适用范围"><span>01</span>适用范围</a><a href="#冲突处理"><span>02</span>冲突处理</a><a href="#项目启动"><span>03</span>项目启动</a><a href="#平台与宿主"><span>04</span>平台与宿主</a><a href="#设计变量"><span>05</span>设计变量</a><a href="#布局与窗口"><span>06</span>布局与窗口</a><a href="#页面模式"><span>07</span>页面模式</a><a href="#排版与色彩"><span>08</span>排版与色彩</a><a href="#产品标志"><span>09</span>产品标志</a><a href="#图标与媒体"><span>10</span>图标与媒体</a><a href="#文案与本地化"><span>11</span>文案与本地化</a><a href="#动效与层级"><span>12</span>动效与层级</a><a href="#导航与命令"><span>13</span>导航与命令</a><a href="#组件行为"><span>14</span>组件行为</a><a href="#列表与数据展示"><span>15</span>列表与数据展示</a><a href="#反馈与恢复"><span>16</span>反馈与恢复</a><a href="#无障碍与输入"><span>17</span>无障碍与输入</a><a href="#交付与维护"><span>18</span>交付与维护</a><a href="#验收"><span>19</span>验收</a></details><br><h1>个人 UI 设计规范 v2.1</h1>
-<p><a href="./index.html">设计工作台</a> · <a href="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E6%96%B9%E6%B3%95.md">视觉设计方法</a> · <a href="./AI%E6%8E%A5%E5%85%A5.md">AI 接入</a> · <a href="./%E4%BA%A4%E4%BB%98%E9%AA%8C%E6%94%B6.md">交付验收</a></p>
-<p><a href="./%E9%A1%B9%E7%9B%AE%E6%8E%A5%E5%85%A5.md">项目接入表</a> · <a href="./%E8%B7%A8%E9%A1%B9%E7%9B%AE%E5%AE%A1%E6%9F%A5.md">跨项目审查</a> · <a href="./%E5%A4%96%E9%83%A8%E8%AE%BE%E8%AE%A1%E6%A1%88%E4%BE%8B.md">外部设计案例</a> · <a href="./Web%E7%A4%BA%E4%BE%8B%E5%BA%93.md">独立 Web 示例库</a> · <a href="./%E9%AA%8C%E6%94%B6%E8%AE%B0%E5%BD%95.md">示例验收记录</a></p>
-<h2 id="适用范围">适用范围</h2>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设计规范 · UI 设计规范</title><link rel="stylesheet" href="style.css">
+<header><a class="brand" href="index.html"><b aria-hidden="true">◩</b> UI 设计规范</a><nav><a href="index.html" aria-current="page">设计规范</a><a href="视觉设计方法.html" >视觉方法</a><a href="外部设计案例.html" >设计案例</a><a href="组件选型.html" >组件选型</a><a href="components.html" >组件库</a></nav></header>
+<main><aside><details open><summary>本页目录</summary><a href="#part-1">适用范围</a><a href="#part-2">冲突处理</a><a href="#part-3">项目启动</a><a href="#part-4">平台与宿主</a><a href="#part-5">设计变量</a><a href="#part-6">布局与窗口</a><a href="#part-7">页面模式</a><a href="#part-8">排版与色彩</a><a href="#part-9">产品标志</a><a href="#part-10">图标与媒体</a><a href="#part-11">文案与本地化</a><a href="#part-12">动效与层级</a><a href="#part-13">导航与命令</a><a href="#part-14">组件行为</a><a href="#part-15">列表与数据展示</a><a href="#part-16">反馈与恢复</a><a href="#part-17">无障碍与输入</a><a href="#part-18">交付与维护</a><a href="#part-19">验收</a></details></aside><article><h1>个人 UI 设计规范</h1>
+<h2 id="part-1">适用范围</h2>
+<p><a href="./%E7%BB%84%E4%BB%B6%E9%80%89%E5%9E%8B.html">按操作选组件</a> · <a href="./components.html">查阅组件库</a></p>
+<p>从一条真实操作确定设计。以保存草稿为例，手机触控和桌面快捷键都应写入同一份数据。先确定写入成功、失败、结果未知时各显示什么，再选择<a href="./components.html?q=button">按钮实现</a>和<a href="./components.html?q=loader">加载反馈</a>。</p>
 <p>同一产品跨端统一功能含义、数据结果和恢复方式。不同产品独立决定 Logo、字体、配色和图形。导航、输入、窗口与动效跟随当前平台及宿主。手机与 PC 都要覆盖常用流程，按窗口和输入条件分别验收。</p>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>层级</th>
@@ -61,16 +29,16 @@ h2:focus{outline:none}
 <td>系统控件、返回和关闭、菜单、焦点、窗口、手势、字体缩放</td>
 <td>用户沿用该环境的操作习惯能否完成流程？</td>
 </tr>
-</tbody></table>
-<p><strong>规则强度</strong>　“必须”作为交付门槛。“默认”用于没有更具体约束的情况，偏离时在项目接入表写明原因与验证方式。“示例”仅用于说明。具体配色、尺寸表和页面内容归对应产品或示例维护。</p>
-<h2 id="冲突处理">冲突处理</h2>
+</tbody></table></div>
+<p><strong>规则强度</strong>　“必须”作为交付门槛。“默认”用于没有更具体约束的情况，偏离时在产品文档写明原因与验证方式。“示例”仅用于说明。具体配色、尺寸表和页面内容归对应产品或示例维护。</p>
+<h2 id="part-2">冲突处理</h2>
 <ol>
 <li>先满足数据保护、可访问性、平台与宿主的强制要求。遇到相互冲突的硬性约束，记录阻塞的功能和环境，提供可达的替代路径，不能直接标为通过。</li>
 <li>确认界面的控制方。宿主提供的菜单、窗格、快捷键和主题使用宿主接口。系统提供的返回、输入法、权限和窗口控件分别遵循系统行为。嵌入式页面只管理自身内容区。</li>
 <li>产品定义操作含义和最终结果。视觉表达与平台惯例冲突时先保留平台可操作性，再用内容、图形和可替换的强调色体现产品特点。</li>
 <li>没有成熟控件时才自定义。记录原生方案无法满足的条件，补齐键盘、触控、读屏、缩放和取消路径。只在缺失能力的范围内覆盖。</li>
 </ol>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>冲突</th>
@@ -98,13 +66,13 @@ h2:focus{outline:none}
 <td>保留图表，另给选择器或明细列表</td>
 <td>小色块是访问数据的唯一入口</td>
 </tr>
-</tbody></table>
-<h2 id="项目启动">项目启动</h2>
+</tbody></table></div>
+<h2 id="part-3">项目启动</h2>
 <p>开发前读取本项目已有的导航入口、主题资源、依赖与组件库。列出目标平台、宿主、实际支持的输入设备、最窄内容区、首要流程和失败分支。缺少证据的项标“待确认”。不要根据操作系统名称猜测窗口大小或是否存在触屏。</p>
-<p>先选一个能贯穿各端的真实流程，例如“找到历史记录 → 修改 → 返回原位置”。用相同测试数据比较各端的结果、错误和恢复路径。新产品从<a href="./%E9%A1%B9%E7%9B%AE%E6%8E%A5%E5%85%A5.md">接入表</a>开始，已有产品先记录沿用项与局部缺口。</p>
-<h2 id="平台与宿主">平台与宿主</h2>
+<p>先选一个能贯穿各端的真实流程，例如“找到历史记录 → 修改 → 返回原位置”。用相同测试数据比较各端的结果、错误和恢复路径。新产品列出目标设备、主要输入和场景，已有产品先记录沿用项与局部缺口。</p>
+<h2 id="part-4">平台与宿主</h2>
 <p>以下是选型起点。具体组件可用性以项目支持的系统版本、依赖和实测为准。</p>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>环境</th>
@@ -152,11 +120,12 @@ h2:focus{outline:none}
 <td>宿主导航、主题变量、弹层与命令注册接口</td>
 <td>窄窗格、主题切换、宿主快捷键冲突、关闭后焦点归还</td>
 </tr>
-</tbody></table>
-<p><strong>查阅入口</strong>　<a href="https://developer.apple.com/design/human-interface-guidelines/">Apple HIG</a> · <a href="https://developer.android.com/develop/ui/compose/layouts/adaptive">Android 自适应布局</a> · <a href="https://learn.microsoft.com/en-us/windows/apps/design/layout/responsive-design">Windows 响应式布局</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html">W3C 键盘焦点</a>。上表是个人项目的检查清单。按当前场景查阅<a href="./%E5%A4%96%E9%83%A8%E8%AE%BE%E8%AE%A1%E6%A1%88%E4%BE%8B.md">布局与间距参考</a>，使用项目支持的控件、尺寸资源与度量单位。</p>
-<h2 id="设计变量">设计变量</h2>
+</tbody></table></div>
+<p><strong>查阅入口</strong>　<a href="https://developer.apple.com/design/human-interface-guidelines/">Apple HIG</a> · <a href="https://developer.android.com/develop/ui/compose/layouts/adaptive">Android 自适应布局</a> · <a href="https://learn.microsoft.com/en-us/windows/apps/design/layout/responsive-design">Windows 响应式布局</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html">W3C 键盘焦点</a>。上表是个人项目的检查清单。按当前场景查阅<a href="./%E5%A4%96%E9%83%A8%E8%AE%BE%E8%AE%A1%E6%A1%88%E4%BE%8B.html">布局与间距参考</a>，使用项目支持的控件、尺寸资源与度量单位。</p>
+<h2 id="part-5">设计变量</h2>
+<p><a href="./%E7%BB%84%E4%BB%B6%E9%80%89%E5%9E%8B.html">查看从基础值到组件的映射</a>。统一维护基础值、语义角色和组件变量。跨主题换肤时先更新语义角色，再检查局部覆盖。</p>
 <p>先按用途命名，再映射到平台资源。项目为下列角色记录来源、浅深主题取值、缺失时的回退与适用组件。原生和宿主方案允许直接引用动态资源，不要求复制为静态色值。</p>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>角色</th>
@@ -209,10 +178,10 @@ h2:focus{outline:none}
 <td>按压、页面切换</td>
 <td>随系统减少动态效果设置降级</td>
 </tr>
-</tbody></table>
-<p><strong>间距规则</strong>　新增布局先复用项目已有变量，按<a href="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E6%96%B9%E6%B3%95.md">间距用途表</a>确认元素关系。只有既有角色无法表达布局或平台要求时才增加映射，并记录适用场景。触控热区、系统安全区与焦点留量单独验收。</p>
+</tbody></table></div>
+<p><strong>间距规则</strong>　新增布局先复用项目已有变量，按<a href="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E6%96%B9%E6%B3%95.html">间距用途表</a>确认元素关系。只有既有角色无法表达布局或平台要求时才增加映射，并记录适用场景。触控热区、系统安全区与焦点留量单独验收。</p>
 <p>新增组件先查语义角色，再查原生或宿主已有实现。角色缺失才增加映射。产品默认主题不作为其他产品的回退主题。</p>
-<h2 id="布局与窗口">布局与窗口</h2>
+<h2 id="part-6">布局与窗口</h2>
 <p><strong>可用空间</strong>　从内容容器扣除安全区、系统占用和宿主常驻区域，已由宿主扣除的部分不重复减。桌面插件使用窗格宽度，网页组件使用所在容器，分屏使用当前窗口。Web 使用 CSS px，原生使用平台逻辑单位。</p>
 <p><strong>分栏条件</strong>　用本产品的长文本、最大支持字号和必要操作，测出每栏最小可用宽度。所需宽度等于各栏最小宽度之和加间距与两侧内边距。宽度不足先折叠次要导航，再让列表和详情分屏。阅读页可始终单列。</p>
 <p><strong>计算示例</strong>　列表 360、详情 360、栏距 24、两侧各 24，共需 792 CSS px。用 791、792、793 验证边界。在 791 CSS px 时显示当前详情或列表，两者通过返回入口切换。在 792、793 CSS px 时列表与详情并排，沿用原选中记录。用同一条未保存草稿跨过断点往返，核对输入、选中 ID、返回目标和列表滚动位置。字号变化使最小宽度改变时重新计算。数值属于此算例。</p>
@@ -221,8 +190,8 @@ h2:focus{outline:none}
 <li>固定操作区预留实际占用高度。软键盘打开后将字段、错误和保存入口滚入可见区域。空间不足时让操作区回到文档流。</li>
 <li>多窗口独立维护焦点、选中与草稿。并发修改同一记录时显示冲突，允许保留输入或重新加载，不静默覆盖。</li>
 </ul>
-<h2 id="页面模式">页面模式</h2>
-<table>
+<h2 id="part-7">页面模式</h2>
+<div class="table"><table>
 <thead>
 <tr>
 <th>场景</th>
@@ -273,9 +242,9 @@ h2:focus{outline:none}
 <td>按容器扩展分区</td>
 <td>不污染宿主样式，不截获全局按键</td>
 </tr>
-</tbody></table>
-<h2 id="排版与色彩">排版与色彩</h2>
-<p>将首要对象、辅助信息和操作区按实际使用顺序排列。用产品内容试排两种方案，固定其余变量，记录选择依据。参阅<a href="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E6%96%B9%E6%B3%95.md">构图、字形与视觉审阅</a>。</p>
+</tbody></table></div>
+<h2 id="part-8">排版与色彩</h2>
+<p>将首要对象、辅助信息和操作区按实际使用顺序排列。用产品内容试排两种方案，固定其余变量，记录选择依据。参阅<a href="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E6%96%B9%E6%B3%95.html">构图、字形与视觉审阅</a>。</p>
 <ul>
 <li>项目至少定义展示标题、分区标题、正文、操作标签与说明五级。明确字体回退、字号、行高、字重及缩放。正文和操作优先系统可缩放文字。展示字体按产品单独选择。</li>
 <li>每个内容视图有清晰主标题，分区按阅读顺序排列。正文与操作不依赖装饰线区分。连续数据用等宽数字或稳定列宽，对齐小数位与单位。</li>
@@ -283,9 +252,9 @@ h2:focus{outline:none}
 <li>透明背景、壁纸和照片上无法保证对比时加不透明承托。链接使用下划线或等价的持续非颜色标记。切换主题不改变数据和焦点。</li>
 <li>同组内容靠近，不同组用更大间距或标题分开。同一列表共用行边界，只有需要整体移动、选择或独立操作的内容才单独成卡。</li>
 </ul>
-<h2 id="产品标志">产品标志</h2>
+<h2 id="part-9">产品标志</h2>
 <p>每个产品独立设计 Logo。图形、色彩、字标和材质由产品用途与使用环境决定。个人开发者无需建立统一标识，产品之间不要求共享图案、首字母、主色或外轮廓。</p>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>环节</th>
@@ -313,31 +282,33 @@ h2:focus{outline:none}
 <td>允许使用产品专属色。浅色与深色背景可分别提供变体；阴影或渐变不承担唯一的轮廓边界</td>
 <td>在两种实际背景下查看，去掉效果后仍能辨认主体</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p><strong>输出尺寸</strong>　只交付产品实际使用的版本。Web 标签页按 16 × 16、导航栏按 24 × 24、应用列表按 32 × 32 检查原尺寸效果。16 像素版本的关键空隙至少保留 1 像素；无法保留时另画小尺寸图形，省略细节和长字标。系统启动图标单独按目标平台的模板导出。</p>
 <p><strong>交付位置</strong>　图形源文件、浅深背景预览和所需的导出文件归各自产品维护。通用组件通过产品资源入口加载 Logo。</p>
-<h2 id="图标与媒体">图标与媒体</h2>
+<h2 id="part-10">图标与媒体</h2>
 <p>功能图标在同一操作区采用相同线宽、对齐方式与视觉尺寸。系统符号优先使用平台资源。图形尺寸和可点击区域分别定义。内容图片预留显示比例，失败保留占位和文字说明。装饰图对读屏隐藏，图表另提供可读数据。</p>
-<h2 id="文案与本地化">文案与本地化</h2>
+<h2 id="part-11">文案与本地化</h2>
 <ul>
 <li>页面标题用对象名称，按钮使用动词和对象。错误先写失败结果，再写恢复动作。例如「更改未保存，请重试」。不暴露堆栈、内部标识和凭据。</li>
 <li>中文与英文单词、数字之间使用半角空格；时分、百分数和小数内部不插入空格。中文正文用全角标点，时间采用半角冒号。</li>
 <li>中文日期示例「2026 年 12 月 20 日」，同年列表可省略年份。跨时区事件显示时区。时长使用「1 小时 20 分钟」，避免与开始时间混用。</li>
 <li>字符串按完整语句翻译。预留译文扩展空间，按钮先换行再纵向排列。文件名、长网址允许在容器内断行，禁止截断错误纠正方法。</li>
 </ul>
-<h2 id="动效与层级">动效与层级</h2>
+<h2 id="part-12">动效与层级</h2>
 <p>原生导航和宿主菜单优先使用系统过渡，避免再叠一次位移。按压应立即反馈，数据是否成功以后端结果为准。减少动效时关闭自定义位移、缩放和循环闪烁，提供文字或边界变化。动效时间由项目声明。</p>
-<p><strong>状态与中断</strong>　先定义状态起点、终点及操作结果，再选择实现。动画完成回调可用于清理视觉效果。保存结果、焦点恢复和状态通知由业务或导航状态驱动。快速重复操作、中途返回、改变窗口尺寸或切换减少动效设置时，界面必须收敛到最新有效状态，并释放不再使用的动画资源。选型和复验见<a href="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E6%96%B9%E6%B3%95.md">视觉设计方法</a>。</p>
+<p><strong>状态与中断</strong>　先定义状态起点、终点及操作结果，再选择实现。动画完成回调可用于清理视觉效果。保存结果、焦点恢复和状态通知由业务或导航状态驱动。快速重复操作、中途返回、改变窗口尺寸或切换减少动效设置时，界面必须收敛到最新有效状态，并释放不再使用的动画资源。选型和复验见<a href="./%E8%A7%86%E8%A7%89%E8%AE%BE%E8%AE%A1%E6%96%B9%E6%B3%95.html">视觉设计方法</a>。</p>
 <p>正文、固定操作区、非模态菜单、模态内容依次分层。浮层不得遮盖其触发器所需的反馈。模态打开时后台不可操作。关闭后恢复到入口；入口已删除则按相邻元素恢复。短时提示不能承载唯一的重试或撤销入口。</p>
-<h2 id="导航与命令">导航与命令</h2>
+<h2 id="part-13">导航与命令</h2>
 <ul>
-<li>有独立地址的目标使用链接，改变当前状态使用按钮，立即生效的二元设置使用开关。不同入口调用同一命令，复用权限、错误与撤销逻辑。<a href="./%E5%A4%96%E9%83%A8%E8%AE%BE%E8%AE%A1%E6%A1%88%E4%BE%8B.md">Joplin 与 VS Code 案例</a></li>
+<li>有独立地址的目标使用链接，改变当前状态使用按钮，立即生效的二元设置使用开关。不同入口调用同一命令，复用权限、错误与撤销逻辑。<a href="./%E5%A4%96%E9%83%A8%E8%AE%BE%E8%AE%A1%E6%A1%88%E4%BE%8B.html">Joplin 与 VS Code 案例</a></li>
 <li>页面导航表示位置，标签页切换同层内容，筛选改变结果集。每一类暴露各自的当前状态。导航顺序按常用路径决定，跨端不要求相同的标签数量。</li>
 <li>桌面端提供可发现的菜单和快捷方式，触控端提供无需悬停的等价操作。自定义标签条支持键盘移焦与激活；长按、拖放、右击不得成为唯一入口。</li>
 <li>窄窗下先关闭最上层临时界面。页面返回按产品声明的历史策略执行，退出前检查未保存内容。Web 保留浏览器后退和链接的原生操作。</li>
 </ul>
-<h2 id="组件行为">组件行为</h2>
-<table>
+<h2 id="part-14">组件行为</h2>
+<p><a href="./%E7%BB%84%E4%BB%B6%E9%80%89%E5%9E%8B.html">按任务选择组件</a> · <a href="./components.html">搜索组件源码</a></p>
+<p>先用系统或宿主控件跑通主流程。引入外观变体时保留同一个业务事件、可访问名称、焦点去向和失败恢复路径。</p>
+<div class="table"><table>
 <thead>
 <tr>
 <th>组件</th>
@@ -390,11 +361,11 @@ h2:focus{outline:none}
 <td>让焦点进入可操作区域，按层关闭</td>
 <td>模态内循环焦点，取消后恢复；不要嵌套多个确认框</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p><strong>输入校验</strong>　按必填、格式、范围、业务冲突依次检查。字段未完成输入时不抢焦点。提交失败定位首个错误，给出纠正方法。只读内容允许复制，禁用控件附近说明不可用原因。</p>
-<h2 id="列表与数据展示">列表与数据展示</h2>
+<h2 id="part-15">列表与数据展示</h2>
 <p>用稳定 ID 保存选择，不按行号保存。明确全量数、匹配数和已选数各自的范围。完成状态、当前详情、批量选择和键盘焦点必须能分别识别。</p>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>场景</th>
@@ -437,10 +408,10 @@ h2:focus{outline:none}
 <td>已知总量时给完成数和总数，否则给状态文字</td>
 <td>无数据、加载中、失败分别表达</td>
 </tr>
-</tbody></table>
-<p>数据表只在表格容器内横向滚动。窄窗转为列表时保留主字段、状态、单位和详情入口。批量操作与排序可参考<a href="./%E5%A4%96%E9%83%A8%E8%AE%BE%E8%AE%A1%E6%A1%88%E4%BE%8B.md">外部案例</a>。</p>
-<h2 id="反馈与恢复">反馈与恢复</h2>
-<table>
+</tbody></table></div>
+<p>数据表只在表格容器内横向滚动。窄窗转为列表时保留主字段、状态、单位和详情入口。批量操作与排序可参考<a href="./%E5%A4%96%E9%83%A8%E8%AE%BE%E8%AE%A1%E6%A1%88%E4%BE%8B.html">外部案例</a>。</p>
+<h2 id="part-16">反馈与恢复</h2>
+<div class="table"><table>
 <thead>
 <tr>
 <th>状态</th>
@@ -488,8 +459,8 @@ h2:focus{outline:none}
 <td>提供继续编辑与放弃修改</td>
 <td>Esc、返回或关闭确认框均不等于放弃</td>
 </tr>
-</tbody></table>
-<h2 id="无障碍与输入">无障碍与输入</h2>
+</tbody></table></div>
+<h2 id="part-17">无障碍与输入</h2>
 <ul>
 <li>每个操作都有可见名称或程序名称。程序状态覆盖当前、勾选、禁用、展开、忙碌及错误。辅助技术必须能获取与视觉等价的内容。</li>
 <li>交互顺序与阅读顺序一致。用 Tab、Shift+Tab、方向键、Enter、空格与 Esc 检查自绘控件。避免焦点陷阱、滚动裁切和仅靠颜色区分。</li>
@@ -497,14 +468,11 @@ h2:focus{outline:none}
 <li>文字放大至 Web 200% 或原生支持的辅助字号。验证窄窗、软键盘、屏幕旋转和混合输入。保留完整的纠正方法与关键操作。</li>
 <li>加载和成功使用非打断通知，阻断错误及时播报。自动扫描与实际听读分别留证。测试辅助技术时记录系统、工具、路径与听到的结果。</li>
 </ul>
-<h2 id="交付与维护">交付与维护</h2>
+<h2 id="part-18">交付与维护</h2>
 <p><strong>结果与反例</strong>　同一检查必须包含至少一个反例。只读模式要逐项尝试修改字段；翻页既要检查数据，也要检查最后一页的焦点；查询变化要检查旧结果能否意外提交。自动化记录写清楚运行引擎、样本、状态与测量范围。视觉基线与新截图分开保存，禁止用同一次运行生成的图片互相证明。</p>
-<p><strong>交付路径</strong>　从<a href="./index.html#review">工作台</a>下载带证据的评审记录。通用流程可通过<a href="./AI%E6%8E%A5%E5%85%A5.md">项目 Skill</a>复用。脚本只能检查可观察的属性。主观视觉选择、实际用户理解和系统播报保留为独立验证项。</p>
-<p>每个项目保存<a href="./%E9%A1%B9%E7%9B%AE%E6%8E%A5%E5%85%A5.md">接入表</a>。新增组件先查宿主和系统实现，再记录输入、状态、尺寸来源、焦点、错误处理与测试。自定义组件写明平台缺口。产品覆盖项留在产品内，不反向修改其他项目的主题。</p>
-<p>AI 开始工作时读取当前产品的接入表和组件资源，选择对应章节。首次缺少接入表时从已有源码和文档提取可验证项。不得从演示页面自行推断产品配色、栏目名称、示例数据或导航层数。交付时列出修改范围、复用项、例外及未覆盖环境。</p>
-<p><strong>版本迁移</strong>　v1.0 的固定视觉参数和示例断点移入<a href="./Web%E7%A4%BA%E4%BE%8B%E5%BA%93.md">独立 Web 示例库</a>。已有 Web 产品可以继续沿用，不要求重做。新项目先映射平台资源。改变通用规则适用范围升主版本，新增兼容组件升次版本，文字纠错升补丁版本。</p>
-<h2 id="验收">验收</h2>
-<table>
+<p>新增组件先查宿主和系统实现，再记录输入、状态、尺寸来源、焦点、错误处理与测试。自定义组件写明平台缺口。产品覆盖项留在产品内，不反向修改其他项目的主题。</p>
+<h2 id="part-19">验收</h2>
+<div class="table"><table>
 <thead>
 <tr>
 <th>检查</th>
@@ -542,44 +510,6 @@ h2:focus{outline:none}
 <td>实机或真实宿主检查返回、主题、快捷键、窗口与辅助技术</td>
 <td>记录实际环境和结果，未运行的项目标未测</td>
 </tr>
-</tbody></table>
-<p>验收状态使用通过、失败、未测、不适用。不适用需写原因。测试记录必须说明平台与样本范围。<a href="./%E9%AA%8C%E6%94%B6%E8%AE%B0%E5%BD%95.md">Web 示例报告</a>只覆盖对应示例。<a href="./%E8%B7%A8%E9%A1%B9%E7%9B%AE%E5%AE%A1%E6%9F%A5.md">本地项目审查</a>区分源码观察、隔离测量和待复验项。</p>
-</article></main><script>(function setup(){
- const heads=[...document.querySelectorAll('article h2')]
- const texts=heads.map(h=>{
-  h.tabIndex=-1
-  let s=h.textContent
-  for(let n=h.nextElementSibling;n&&n.tagName!=='H2';n=n.nextElementSibling)s+=' '+n.textContent
-  return s.toLowerCase()
- })
- const menus=[document.querySelector('nav'),document.querySelector('details')]
- for(const m of menus){
-  const input=m.querySelector('input'),out=m.querySelector('output'),links=[...m.querySelectorAll('a')]
-  function find(){
-   const q=input.value.trim().toLowerCase()
-   links.forEach((a,i)=>a.hidden=!texts[i].includes(q))
-   out.textContent=q?'匹配 '+links.filter(a=>!a.hidden).length+' 个章节':''
-  }
-  input.oninput=find
-  input.onkeydown=e=>{
-    if(e.key==='Escape'){input.value='';find()}
-    if(e.key==='Enter'&&!e.isComposing)links.find(a=>!a.hidden)?.click()
-  }
-  links.forEach((a,i)=>a.addEventListener('click',()=>{
-    if(m.tagName==='DETAILS')m.open=false
-    requestAnimationFrame(()=>heads[i].focus({preventScroll:true}))
-  }))
- }
- document.querySelectorAll('table').forEach(t=>{
-  const wrap=document.createElement('div')
-  wrap.className='table-wrap'
-  t.before(wrap);wrap.append(t)
-  wrap.tabIndex=0;wrap.setAttribute('role','region')
-  wrap.setAttribute('aria-label',t.querySelector('tr')?.innerText.trim().replace(/\s+/g,'、')+' 表格')
- })
- function update(){
-  const i=heads.findLastIndex(h=>h.getBoundingClientRect().top<110)
-  menus[0].querySelectorAll('a').forEach((a,n)=>n===i?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
- }
- addEventListener('scroll',update);update()
-})()</script></html>
+</tbody></table></div>
+<p>验收状态使用通过、失败、未测、不适用。不适用需写原因。测试记录必须说明平台与样本范围。</p>
+</article></main><script>if(matchMedia("(max-width:800px)").matches)document.querySelector("details").open=false</script></html>

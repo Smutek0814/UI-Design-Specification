@@ -5,7 +5,7 @@ with tempfile.TemporaryDirectory() as d:
     folder=Path(d)
     with zipfile.ZipFile(root/'docs/product-ui.zip') as package:
         assert set(package.namelist())=={
-            'product-ui/'+p for p in ['SKILL.md','LICENSE','NOTICE.md','references/core.md',
+            'product-ui/'+p for p in ['SKILL.md','LICENSE','NOTICE.md','references/core.md','references/components.md',
                                      'references/visual.md','references/behavior.md','scripts/inspect_ui.py']
         }
         for name in ['LICENSE','NOTICE.md']:
@@ -27,6 +27,6 @@ with tempfile.TemporaryDirectory() as d:
     small,wide=run(fixture,1)
     assert small=={'missing-title','missing-language','duplicate-id','unnamed-button','page-overflow','javascript-error'},small
     assert wide==small-{'page-overflow'}
-    for page in ['lab/reading.html','lab/signal.html','lab/panel.html','index.html']:
+    for page in ['index.html','视觉设计方法.html','组件选型.html','components.html']:
         assert run(root/'docs'/page,0)==[set(),set()]
 print('PASS skill · 3 distributions, offline links, 6 negative conditions, 4 clean pages x 2 widths')

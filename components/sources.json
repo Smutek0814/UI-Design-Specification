@@ -1,0 +1,18 @@
+{
+  "mochi": {
+    "repo": "feice11/mochi-compose",
+    "commit": "d26eb259807aa6c4154eec2c76f7cd193d2555c5"
+  },
+  "lucian": {
+    "repo": "Seokwoooo/lucian-uxui-prompt",
+    "commit": "8749838ddc0987a0f7356ba9e2968fe419e7e06a"
+  },
+  "miuix": {
+    "repo": "compose-miuix-ui/miuix",
+    "commit": "cef338e9f1f8f069f821711ecef6964a41279bc2"
+  },
+  "galaxy": {
+    "repo": "uiverse-io/galaxy",
+    "commit": "adbd2adde0a299a3956ea288fb444ec01891ca41"
+  }
+}

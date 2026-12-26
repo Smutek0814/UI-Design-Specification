@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "name": "ui-design-components",
+  "scripts": {
+    "build": "python -X utf8 tests/components.py && node tests/build.cjs",
+    "test": "python -X utf8 tests/verify.py"
+  },
+  "devDependencies": {
+    "marked": "15.0.12"
+  }
+}
