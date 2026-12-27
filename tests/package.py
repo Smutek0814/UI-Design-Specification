@@ -5,7 +5,7 @@ root = Path(__file__).resolve().parents[1]
 out = root / 'UI-Design-规范与组件库.zip'
 paths = [root / file for file in ['README.md','NOTICE.md','LICENSE','CONTRIBUTING.md','CHANGELOG.md']]
 paths += [root / file for file in ['package.json','package-lock.json']]
-for folder in ['docs','components','tests','.agents/skills/product-ui','.claude/skills/product-ui']:
+for folder in ['docs','demos','components','tests','.agents/skills/product-ui','.claude/skills/product-ui']:
     paths += sorted((root/folder).rglob('*'))
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as package:
     for path in paths:
@@ -22,4 +22,5 @@ with zipfile.ZipFile(out) as package:
     assert 'components/compose/gradle/wrapper/gradle-wrapper.jar' in package.namelist()
     assert not any(name.startswith('docs/') and not name.endswith('.md') for name in package.namelist())
     assert 'docs/组件选型.md' in package.namelist()
+    assert 'demos/index.html' in package.namelist()
     print(len(package.namelist()),out.stat().st_size)

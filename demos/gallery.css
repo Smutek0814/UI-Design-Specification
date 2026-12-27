@@ -1,0 +1,194 @@
+/* 色彩角色对应 components/tokens.json。 */
+:root {
+  --primary:#006d59; --on-primary:#fff; --page:#fff; --ink:#19262c;
+  --muted:#58636a; --soft:#eff3f6; --line:#19262c1c; --selected:#d8eee8;
+  font: 15px/1.45 "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  color:var(--ink);
+}
+* {box-sizing:border-box}
+[hidden] {display:none !important}
+body {margin:0; background:#edf1f6}
+button,input {font:inherit; color:inherit; border:none}
+button {background:none; padding:0; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; min-height:44px; min-width:44px; border-radius:7px}
+button:hover {background:#8497a31a}
+button:active {opacity:.75}
+:focus-visible {outline:3px solid var(--primary); outline-offset:-3px}
+img,svg {display:block}
+svg {width:21px; height:21px; stroke:currentColor; fill:none; stroke-linecap:round; stroke-linejoin:round}
+h1,h2,h3,p {margin:0}
+#platforms {display:flex; justify-content:center; padding:14px 0; font:600 clamp(12px,3vw,15px) Arial,sans-serif}
+#platforms a {text-decoration:none; color:#3e5057; display:grid; place-items:center; padding:0 clamp(9px,2vw,20px); height:44px; border-radius:24px}
+#platforms [aria-current=page] {background:#19262c; color:white}
+#stage {display:grid; place-items:center; padding:clamp(8px,3vw,48px); min-height:calc(100dvh - 72px)}
+main {background:var(--page); width:100%; min-width:0; position:relative; border-radius:12px; overflow:hidden; box-shadow:0 20px 50px #19304526,0 0 0 1px #15263a22}
+.desktop main {max-width:1160px; height:clamp(670px,80dvh,800px)}
+#library,#viewer {display:grid; height:100%; grid-template-rows:auto 1fr; grid-template-columns:210px minmax(0,1fr)}
+header,.bar,.title,#tools,.brand,.filters,.status,.status span,#strip {display:flex; align-items:center}
+header {grid-column:1/-1; gap:16px; padding:0 18px; background:var(--soft); position:relative}
+.desktop header {height:58px}
+.brand {font-weight:600; gap:10px}
+.brand svg {background:var(--primary); color:var(--on-primary); width:28px; height:28px; padding:4px; border-radius:7px}
+.caption {margin-left:auto; white-space:pre; word-spacing:14px}
+input {border-radius:6px; background:var(--page); border:1px solid var(--line); padding:0 12px 0 38px; min-height:44px; width:100%; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23727d87' stroke-width='2'%3E%3Cpath d='M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6'/%3E%3C/svg%3E"); background-size:18px; background-repeat:no-repeat; background-position:12px center}
+header input {position:absolute; left:50%; transform:translateX(-50%); width:36%; border-bottom-color:#9ba5ab}
+#sections {background:var(--soft); padding:12px 10px; overflow:auto}
+#sections button {width:100%; justify-content:start; gap:14px; padding:0 14px; position:relative}
+#sections [aria-current=page] {background:var(--selected); font-weight:600}
+#sections img {width:30px; height:30px; object-fit:cover; border-radius:5px}
+#sections small {margin-left:auto; color:var(--muted)}
+#sections h2 {margin:26px 14px 10px; font-size:.88rem; color:var(--muted)}
+section {padding:24px 30px; overflow:auto; scrollbar-width:thin}
+.title {justify-content:space-between}
+h1 {font-size:1.9rem; letter-spacing:-.035em}
+#tools [aria-pressed=true] {color:var(--primary); background:var(--selected)}
+.filters {gap:8px; margin-top:14px; flex-wrap:wrap}
+.filters button {font-size:.94rem; padding:0 17px; border:1px solid #899398; border-radius:24px}
+.filters [aria-pressed=true] {background:var(--primary); border-color:transparent; color:var(--on-primary)}
+#count {color:var(--muted); margin:18px 0 12px; font-size:.94rem}
+.tiles {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+.tiles button {position:relative; overflow:hidden; aspect-ratio:1.58; width:100%}
+.tiles img {width:100%; height:100%; object-fit:cover}
+.tiles button:focus-visible,#strip button:focus-visible {outline:3px solid white; box-shadow:inset 0 0 0 6px var(--primary)}
+.tiles button:focus-visible img,#strip button:focus-visible img {z-index:-1}
+.tiles svg,.feature {position:absolute; color:white; filter:drop-shadow(0 1px 3px #0008)}
+.tiles svg {right:10px; bottom:10px; fill:white}
+.meta {display:none}
+.list:not(.albums) {grid-template-columns:1fr}
+.list button[data-id] {aspect-ratio:auto; padding:6px; gap:16px; justify-content:start; border-bottom:1px solid var(--line)}
+.list img {width:82px; height:56px; border-radius:6px}
+.list .meta {display:grid; gap:3px; text-align:left}
+small {color:var(--muted)}
+.list svg {position:static; margin-left:auto; fill:#d72950; stroke:#d72950; filter:none}
+.list .feature {display:none}
+.albums button {display:grid; grid-template-columns:1fr auto; gap:7px; text-align:left; aspect-ratio:auto}
+.albums img {grid-column:1/-1; aspect-ratio:1.3; border-radius:12px}
+.empty {grid-column:1/-1; display:grid; justify-items:center; gap:12px; padding:48px 0}
+.empty svg {position:static; color:var(--muted); fill:none; filter:none; width:44px; height:44px}
+.empty button {aspect-ratio:auto; padding:0 14px; width:auto; background:var(--primary); color:var(--on-primary)}
+
+.windows #stage {background:linear-gradient(120deg,#dceaff,#abcaf3 55%,#bcbef6)}
+.windows #library {background:linear-gradient(125deg,#eef5fc,#e5edf7)}
+.windows header,.windows #sections {background:transparent}
+.windows section {background:#fbfcfe; border:1px solid var(--line); border-radius:10px 0 0}
+.windows #sections [aria-current=page] {background:#142e4710}
+.windows #sections [aria-current=page]::before {content:""; position:absolute; left:0; width:4px; height:20px; border-radius:4px; background:var(--primary)}
+.windows .filters button {border-radius:5px; border-color:var(--line); min-height:36px}
+.windows .filters [aria-pressed=true]::before {content:"✓"}
+.windows .title {position:relative}
+.windows .filters {margin-top:18px}
+.windows #count {margin:16px 0 10px}
+
+.macos {--page:#202124; --ink:#e6efec; --primary:#77e3be; --on-primary:#121919; --muted:#b8babe; --soft:#303135; --line:#ffffff23; --selected:#305449}
+.macos #stage {background:linear-gradient(145deg,#f4c3b3,#af96be 47%,#546d98)}
+.macos main {border-radius:16px; box-shadow:0 22px 48px #15092150,0 0 0 1px #0006}
+.lights {width:12px; height:12px; border-radius:50%; background:#ff605a; box-shadow:20px 0 #ffbd44,40px 0 #2ac940; margin:0 50px 0 4px}
+#viewer {grid-template-rows:auto minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr) auto; background:var(--page)}
+.bar {grid-column:1/-1; padding:6px 12px; border-bottom:1px solid var(--line); gap:6px}
+.bar strong {margin-right:auto}
+.bar [aria-expanded=true] {color:var(--primary); background:var(--selected)}
+#like[aria-pressed=true] svg {fill:#ef4668; stroke:#ef4668}
+.canvas {display:grid; place-items:center; grid-template-columns:48px minmax(0,1fr) 48px; background:#121315; color:white; min-height:0; grid-template-rows:100%}
+#photo {width:100%; height:100%; object-fit:contain}
+#details {width:240px; padding:24px 22px; overflow:auto; border-left:1px solid var(--line)}
+#details h2 {font-size:1rem}
+#details h3 {font-size:1.45rem; margin:30px 0 8px}
+#details p,dt {font-size:.94rem; color:var(--muted)}
+dl {display:grid; grid-template-columns:auto 1fr; gap:16px 8px; border-top:1px solid var(--line); margin-top:24px; padding-top:20px}
+dd {margin:0; text-align:right}
+#strip {grid-column:1/-1; padding:16px; overflow:auto; gap:8px; justify-content:safe center}
+#strip button {padding:3px; flex:none; border:2px solid transparent}
+#strip img {width:80px; height:54px; border-radius:4px; object-fit:cover}
+#strip [aria-current=true] {border-color:var(--primary)}
+.macos .bar {background:var(--soft); padding:8px 16px}
+.macos .bar::before {content:""; width:12px; height:12px; margin:0 58px 0 6px; background:#ff605a; border-radius:50%; box-shadow:20px 0 #ffbd44,40px 0 #2ac940}
+.macos .bar strong {position:absolute; left:50%; transform:translateX(-50%)}
+.macos #like {margin-left:auto}
+
+.mobile #stage {background:linear-gradient(135deg,#e7effa,#cbd8e9)}
+.mobile main {max-width:394px; height:min(844px,calc(100dvh - 104px)); border-radius:38px; box-shadow:0 0 0 6px #171a20,0 0 0 8px #858993,0 22px 54px #14254842}
+.mobile #library {grid-template-columns:100%; grid-template-rows:auto minmax(0,1fr) auto}
+.mobile header {background:transparent; padding:0}
+.status {width:100%; justify-content:space-between; padding:15px 26px 8px; font-weight:700; font-family:Arial,sans-serif}
+.status span {gap:6px}
+.status svg {width:16px; height:16px}
+.status svg:last-child {width:22px; height:22px}
+.mobile #sections {grid-row:3; display:flex; padding:6px 8px 18px; border-top:1px solid var(--line); overflow:visible}
+.mobile #sections button {flex-direction:column; font-size:12px; padding:0; gap:3px; background:transparent}
+.mobile #sections span {display:grid; place-items:center; height:34px; width:60px}
+.mobile #sections svg {width:24px; height:24px}
+.mobile section {padding:12px 18px}
+.mobile input {margin-top:12px; background:var(--soft)}
+.mobile .tiles {gap:4px}
+.mobile .tiles [data-id] {aspect-ratio:1; border-radius:4px}
+.mobile .tiles.list [data-id] {aspect-ratio:auto}
+.mobile .tiles:not(.list) svg {width:17px; height:17px; bottom:5px; right:5px}
+.mobile .albums {grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 14px}
+.mobile #strip img {width:50px; height:44px}
+.mobile #viewer {grid-template-columns:100%; grid-template-rows:auto minmax(0,1fr) auto auto}
+.mobile #details {width:100%; max-height:32dvh; padding:10px 20px}
+.mobile #details h2 {display:none}
+.mobile #details h3 {margin:0 0 4px}
+.mobile dl {padding-top:8px; margin:8px 0; gap:4px}
+.mobile .bar {padding:14px 10px 6px}
+.mobile .bar strong {margin:auto}
+.mobile #back {color:var(--primary)}
+.ios .status::after {content:""; position:absolute; left:50%; top:10px; transform:translateX(-50%); width:28%; height:30px; background:#101113; border-radius:24px}
+.ios h1 {font:bold 34px/1.25 "Microsoft YaHei UI",sans-serif}
+.ios #tools button {background:#f0f1f4; border-radius:50%; color:#0865ce}
+.ios #tools {gap:8px}
+.ios #sections {background:#f8f9fc}
+.ios #sections [aria-current=page] {color:#0865ce}
+.ios #sections [aria-current=page] svg {stroke-width:2.5}
+.ios #count {margin:4px 0 18px}
+.ios .featured:not(.list) button:first-child {grid-column:1/-1; aspect-ratio:1.29; border-radius:20px; margin-bottom:14px}
+.ios .featured:not(.list) button:first-child::after {content:""; position:absolute; inset:40% 0 0; background:linear-gradient(transparent,#000a)}
+.ios .feature {z-index:1; bottom:18px; left:20px; text-align:left; font-weight:600; font-size:14px}
+.ios .feature b {display:block; font-size:26px; margin-top:3px}
+.ios .featured:not(.list) button:first-child svg {z-index:1; width:26px; height:26px; bottom:20px; right:20px}
+
+.android {--page:#f5faf5; --soft:#e6f1eb; --selected:#b7efd9; --ink:#15241e}
+.android #stage {background:linear-gradient(145deg,#e2ede3,#b2cfc0)}
+.android main {border-radius:28px}
+.android .status::after {content:""; position:absolute; top:14px; left:calc(50% - 6px); width:12px; height:12px; background:#111; border-radius:50%}
+.android #sections [aria-current=page] span {border-radius:24px; background:var(--selected)}
+.android .title {margin-top:18px}
+.android h1 {font-size:2.15rem; font-weight:500}
+.android #count {margin:6px 0 22px}
+.android .filters button {padding:0 13px; border-radius:12px; min-height:48px}
+.android button {min-height:48px}
+.android .albums img {aspect-ratio:.86; border-radius:24px}
+.android .albums button {font-size:17px; font-weight:600; gap:10px}
+.android .albums small {font-weight:400; padding-right:5px}
+.android input {border-radius:30px; min-height:54px}
+
+@media (max-width:900px) {
+  .desktop #library {grid-template-columns:156px minmax(0,1fr)}
+  .desktop section {padding:16px}
+  .desktop #sections button {padding:0 6px; gap:8px}
+  .desktop .tiles {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .desktop .tiles.list:not(.albums) {grid-template-columns:1fr}
+  .desktop #details {width:190px; padding:12px}
+}
+@media (max-width:680px) {
+  #stage {padding:0; min-height:0}
+  main, .mobile main, .macos main {border-radius:0; box-shadow:none; height:calc(100dvh - 72px)}
+  .mobile .status,.caption,.lights,.macos .bar::before,.desktop #sections h2,.desktop #sections [data-album] {display:none}
+  .desktop #library {grid-template-columns:100%; grid-template-rows:auto auto minmax(0,1fr)}
+  .desktop #sections {display:flex; padding:4px; justify-content:space-evenly}
+  .desktop header {padding:0 10px; justify-content:space-between}
+  header input {position:static; transform:none; flex:1; max-width:56%}
+  .desktop #viewer {grid-template-columns:100%; grid-template-rows:auto minmax(0,1fr) auto auto}
+  .desktop #details {width:100%; max-height:30dvh}
+  .desktop #details h3 {margin:6px 0}
+  .desktop .filters button {padding:0 12px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #like[aria-pressed=true] svg {animation:beat .4s ease}
+  .tiles button {animation:appear .18s ease-out}
+  @keyframes beat {18% {transform:scale(.72)} 48% {transform:scale(1.24)} 70% {transform:scale(.94)}}
+  @keyframes appear {from {opacity:0; transform:scale(.96)}}
+}
+@media (forced-colors:active) {
+  [aria-current=page],[aria-pressed=true],[aria-current=true] {outline:2px solid Highlight}
+  .feature {background:Canvas; color:CanvasText}
+}

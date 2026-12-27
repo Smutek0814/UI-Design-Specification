@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>风光相册 · 跨平台页面示例</title>
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <nav aria-label="切换平台" id="platforms">
+    <a href="#windows">Windows</a>
+    <a href="#ios">iOS</a>
+    <a href="#android">Android</a>
+    <a href="#macos">macOS</a>
+  </nav>
+  <div id="stage">
+    <main>
+      <div id="library">
+        <header></header>
+        <nav aria-label="相册导航" id="sections"></nav>
+        <section aria-labelledby="heading">
+          <div class="title">
+            <h1 id="heading"></h1>
+            <div id="tools"></div>
+          </div>
+          <div class="filters" role="group" aria-label="按风景筛选"></div>
+          <p id="count" aria-live="polite"></p>
+          <div class="tiles"></div>
+        </section>
+      </div>
+      <div id="viewer" hidden>
+        <div class="bar">
+          <button id="back" aria-label="返回相册"></button>
+          <strong></strong>
+          <button id="like" aria-label="收藏"></button>
+          <button id="info" aria-label="照片信息" aria-controls="details"></button>
+        </div>
+        <div class="canvas">
+          <button id="prev" aria-label="上一张"></button>
+          <img id="photo" alt="">
+          <button id="next" aria-label="下一张"></button>
+        </div>
+        <aside id="details" hidden></aside>
+        <div id="strip" role="group" aria-label="照片缩略图"></div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
