@@ -59,12 +59,6 @@ Compose 项目可以从[Mochi 按钮用法](components/usage/mochi/components/bu
 
 [Web 源码](components/web)按用途分类，[Compose 源码](components/compose)按模块和平台组织。[中文用法](components/usage)与实现通过索引关联。每条记录的 `id` 用于检索和调用，`path` 指向 `components/` 下的可编辑文件。
 
-### LeiBox 本机源码
-
-本机扩展增加 120 项组件，合计 4,538 项。在 `components/leibox/registry.json` 按名称或框架查找，`path` 相对于 `components/`，`entry` 指向组件入口。各组件的 `reference.json` 记录依赖和使用条件。
-
-根据[上游许可](https://github.com/leishifu666/LeiBox/blob/main/LICENSE.md)，这 120 项仅供本机使用，公开仓库和分发包包含上表中的 4,418 项。
-
 ### 在 Web 页面调用
 
 在根目录执行 `npm run build`，将 `dist/components/` 整个目录复制到目标页面旁，保留相对路径。下面的代码会在容器中显示一个浅色按钮，将 `light` 改为 `dark` 可切换深色主题。

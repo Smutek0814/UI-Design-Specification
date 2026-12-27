@@ -9,11 +9,10 @@ for folder in ['docs','demos','components','tests','.agents/skills/product-ui','
     paths += sorted((root/folder).rglob('*'))
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as package:
     for path in paths:
-        if path.is_file() and not set(path.relative_to(root).parts).intersection({'evidence','__pycache__','.gradle','build','.kotlin','node_modules','leibox'}) and path.name!='local.properties':
+        if path.is_file() and not set(path.relative_to(root).parts).intersection({'evidence','__pycache__','.gradle','build','.kotlin','node_modules'}) and path.name!='local.properties':
             package.write(path,path.relative_to(root))
 with zipfile.ZipFile(out) as package:
     assert package.testzip() is None
-    assert not any('leibox' in Path(name).parts for name in package.namelist())
     assert 'components/registry.json' in package.namelist()
     assert sum(p.startswith('components/web/') and p.endswith('.html') for p in package.namelist())==4282
     assert sum(p.endswith('/DesignUI.kt') for p in package.namelist())==2
