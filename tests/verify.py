@@ -19,6 +19,26 @@ for row in catalog:
     assert (src/row['path']).is_file()
 generated=json.loads('['+(assets/'catalog.js').read_text(encoding='utf8').removeprefix('DesignUI.register(').rstrip()[:-1]+']')
 assert generated[1]==json.loads((src/'tokens.json').read_text())
+def luminance(color):
+    channels = [int(color[i:i+2], 16) / 255 for i in (1, 3, 5)]
+    linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+    return sum(c * weight for c, weight in zip(linear, (0.2126, 0.7152, 0.0722)))
+
+
+def check_pair(fg, bg, minimum):
+    low, high = sorted((luminance(theme[fg]), luminance(theme[bg])))
+    ratio = (high + 0.05) / (low + 0.05)
+    assert ratio >= minimum, (mode, fg, bg, ratio)
+
+
+for mode, theme in generated[1].items():
+    check_pair('onPrimary', 'primary', 4.5)
+    for background in ('page', 'surface', 'selected'):
+        for role in ('ink', 'secondary', 'error'):
+            check_pair(role, background, 4.5)
+        for role in ('boundary', 'focus'):
+            check_pair(role, background, 3)
+
 for chunk in set(item['chunk'] for item in generated[0]):
     block=json.loads((assets/chunk).read_text(encoding='utf8').removeprefix('DesignUI.define(').rstrip()[:-1])
     for row in generated[0]:

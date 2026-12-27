@@ -1,7 +1,7 @@
 /* 色彩角色对应 components/tokens.json。 */
 :root {
   --primary:#006d59; --on-primary:#fff; --page:#fff; --ink:#19262c;
-  --muted:#58636a; --soft:#eff3f6; --line:#19262c1c; --selected:#d8eee8;
+  --focus:#005caa; --boundary:#697978; --muted:#51616a; --soft:#f1f5f4; --line:#d7dfdc; --selected:#d8eee8;
   font: 15px/1.45 "Segoe UI", "Microsoft YaHei UI", sans-serif;
   color:var(--ink);
 }
@@ -12,7 +12,7 @@ button,input {font:inherit; color:inherit; border:none}
 button {background:none; padding:0; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; min-height:44px; min-width:44px; border-radius:7px}
 button:hover {background:#8497a31a}
 button:active {opacity:.75}
-:focus-visible {outline:3px solid var(--primary); outline-offset:-3px}
+:focus-visible {outline:3px solid var(--focus); outline-offset:-3px}
 img,svg {display:block}
 svg {width:21px; height:21px; stroke:currentColor; fill:none; stroke-linecap:round; stroke-linejoin:round}
 h1,h2,h3,p {margin:0}
@@ -29,7 +29,7 @@ header {grid-column:1/-1; gap:16px; padding:0 18px; background:var(--soft); posi
 .brand {font-weight:600; gap:10px}
 .brand svg {background:var(--primary); color:var(--on-primary); width:28px; height:28px; padding:4px; border-radius:7px}
 .caption {margin-left:auto; white-space:pre; word-spacing:14px}
-input {border-radius:6px; background:var(--page); border:1px solid var(--line); padding:0 12px 0 38px; min-height:44px; width:100%; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23727d87' stroke-width='2'%3E%3Cpath d='M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6'/%3E%3C/svg%3E"); background-size:18px; background-repeat:no-repeat; background-position:12px center}
+input {border-radius:6px; background:var(--page); border:1px solid var(--boundary); padding:0 12px 0 38px; min-height:44px; width:100%; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23727d87' stroke-width='2'%3E%3Cpath d='M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6'/%3E%3C/svg%3E"); background-size:18px; background-repeat:no-repeat; background-position:12px center}
 header input {position:absolute; left:50%; transform:translateX(-50%); width:36%; border-bottom-color:#9ba5ab}
 #sections {background:var(--soft); padding:12px 10px; overflow:auto}
 #sections button {width:100%; justify-content:start; gap:14px; padding:0 14px; position:relative}
@@ -43,12 +43,13 @@ h1 {font-size:1.9rem; letter-spacing:-.035em}
 #tools [aria-pressed=true] {color:var(--primary); background:var(--selected)}
 .filters {gap:8px; margin-top:14px; flex-wrap:wrap}
 .filters button {font-size:.94rem; padding:0 17px; border:1px solid #899398; border-radius:24px}
+.filters [aria-pressed=true]:focus-visible {outline-color:var(--on-primary)}
 .filters [aria-pressed=true] {background:var(--primary); border-color:transparent; color:var(--on-primary)}
 #count {color:var(--muted); margin:18px 0 12px; font-size:.94rem}
 .tiles {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
 .tiles button {position:relative; overflow:hidden; aspect-ratio:1.58; width:100%}
 .tiles img {width:100%; height:100%; object-fit:cover}
-.tiles button:focus-visible,#strip button:focus-visible {outline:3px solid white; box-shadow:0 0 0 3px var(--primary)}
+.tiles button:focus-visible,#strip button:focus-visible {outline:3px solid white; box-shadow:0 0 0 3px var(--focus)}
 .tiles svg,.feature {position:absolute; color:white; filter:drop-shadow(0 1px 3px #0008)}
 .tiles svg {right:10px; bottom:10px; fill:white}
 .meta {display:none}
@@ -78,7 +79,7 @@ small {color:var(--muted)}
 .windows #count {margin:16px 0 10px}
 .windows .tiles:not(.list,.albums) button[data-id] {aspect-ratio:1.7}
 
-.macos {--page:#202124; --ink:#e6efec; --primary:#77e3be; --on-primary:#121919; --muted:#b8babe; --soft:#303135; --line:#ffffff23; --selected:#305449}
+.macos {--page:#202124; --ink:#e6efec; --primary:#77e3be; --on-primary:#121919; --focus:#91caff; --boundary:#889c99; --muted:#b8babe; --soft:#303135; --line:#ffffff23; --selected:#305449}
 .macos #stage {background:linear-gradient(145deg,#f4c3b3,#af96be 47%,#546d98)}
 .macos main {border-radius:16px; box-shadow:0 22px 48px #15092150,0 0 0 1px #0006}
 .lights {width:12px; height:12px; border-radius:50%; background:#ff605a; box-shadow:20px 0 #ffbd44,40px 0 #2ac940; margin:0 50px 0 4px}

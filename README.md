@@ -1,10 +1,17 @@
 # 个人 UI 设计规范与组件库
 
-这套规范把界面设计、组件实现和验收放在一起。可以从一项操作查起，选好控件，核对状态和边界条件，再把源码接入 Web 或 Kotlin Compose 项目。
+一组照片可以排成画册，也可以排成文件列表。浏览时要看清山峰的光线，清理文件时要分清哪一张占了更多空间。先定读者要看什么，再选布局、字形和控件。
 
-**设计规范**　[通用规则](docs/个人UI设计规范.md) · [视觉方法](docs/视觉设计方法.md) · [设计案例](docs/外部设计案例.md) · [组件选型](docs/组件选型.md)
+![相册编排样张。左侧主图保留山峰，右侧两幅近景共用边线，图注排在照片下方](demos/previews/composition.png)
 
-**组件源码**　[Web](components/web) · [Compose](components/compose) · [中文用法](components/usage) · [组件索引](components/registry.json) · [设计变量](components/tokens.json)
+| 设计阶段 | 从这里开始 | 交付物 |
+| --- | --- | --- |
+| 定方向 | [通用规范](docs/个人UI设计规范.md) | 目标任务、首屏顺序、平台差异与恢复路径 |
+| 排版打样 | [视觉设计方法](docs/视觉设计方法.md) | 同一份内容的两种构图、字号与间距、浅深样张 |
+| 选控件 | [组件选型](docs/组件选型.md) | 系统控件、状态表与可运行的交互 |
+| 核对依据 | [厂商规范与案例](docs/外部设计案例.md) | 采用哪条建议、适用边界、如何复验 |
+
+[Web 源码](components/web) · [Compose 源码](components/compose) · [中文用法](components/usage) · [组件索引](components/registry.json) · [设计变量](components/tokens.json)
 
 ## 四个平台的页面 Demo
 
@@ -31,20 +38,19 @@
 
 四个页面均为 Web 交互原型，使用 AI 生成的风光图。筛选与收藏分别改编自 [Lucian 292](components/web/sections/lucian-292-filter-and-reflow-gallery.html) 和 [Lucian 022](components/web/selection/lucian-022-heart-burst-like.html)，浅深色取自[设计变量](components/tokens.json)。[查看页面实现](demos/gallery.js) · [对照平台与宿主规则](docs/个人UI设计规范.md#平台与宿主)
 
+## 检查同一个控件的两种主题
+
+![照片备份设置的浅色与深色样张，首行同时显示开启与键盘焦点，第二行关闭](demos/previews/themes.png)
+
+看第一行的滑块和外圈。滑块位置说明设置是否生效，外圈说明下次按空格会改变哪一项。对照[设置行代码和主题配对](docs/组件选型.md)，再看[图片裁切与字号试排](docs/视觉设计方法.md)。
+
 ## 从一次保存操作开始
+
+常规保存优先复用系统按钮。下面的玻璃按钮用于拆解加载与完成反馈，接入时由产品选择外观。
 
 保存草稿时，用户可能在上一次请求返回前继续输入。先读[保存草稿的状态表](docs/组件选型.md)，再对照 [Web 按钮源码](components/web/buttons/lucian-001-liquid-glass-button.html)，把计时器替换为真实请求。请求成功时只确认提交时的版本，保留之后的编辑。
 
 Compose 项目可以从[Mochi 按钮用法](components/usage/mochi/components/button.md)或[Miuix 按钮用法](components/usage/miuix/basic/button.md)开始，按宿主选择实现。
-
-## 设计规范
-
-| 想解决的问题 | 读哪一篇 |
-| --- | --- |
-| 同一个操作在手机和桌面上如何表现？弹窗关闭后焦点去哪？ | [通用规范](docs/个人UI设计规范.md)涵盖平台约定、布局、交互、异常恢复、无障碍与验收。 |
-| 首屏该突出什么？密集内容怎么排？ | [视觉设计方法](docs/视觉设计方法.md)介绍构图、间距、中英混排、色彩、材质与动效。 |
-| 什么时候用分栏、菜单或快捷键？ | [外部设计案例](docs/外部设计案例.md)按问题整理参考依据、采用条件和验证步骤。 |
-| 怎样根据任务选按钮、开关、滑块或对话框？ | [组件选型与适配](docs/组件选型.md)列出组件入口、用法与需要优先验证的边界。 |
 
 ## 组件库
 

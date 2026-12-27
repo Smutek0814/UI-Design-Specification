@@ -8,5 +8,6 @@ for folder in (".agents", ".claude"):
         (skill / notice).write_bytes(Path(notice).read_bytes())
     for name, reference in [("个人UI设计规范","core"),("视觉设计方法","visual"),("组件选型","components")]:
         text = (docs / (name+".md")).read_text(encoding="utf-8-sig")
+        text = re.sub(r"!\[([^\]]+)\]\(\..*?\)", r"样张说明：\1", text)
         text = re.sub(r"\[([^\]]+)\]\(\..*?\)",r"\1",text)
         (skill / "references" / (reference+".md")).write_text(text,encoding="utf8",newline="\n")
