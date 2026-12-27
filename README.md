@@ -1,110 +1,65 @@
 # 个人 UI 设计规范与组件库
 
-一组照片可以排成画册，也可以排成文件列表。浏览时要看清山峰的光线，清理文件时要分清哪一张占了更多空间。先定读者要看什么，再选布局、字形和控件。
+从一项操作开始，选控件、接数据，再到不同屏幕上检查使用结果。这里收录 4,282 个 Web 片段和 136 条 Compose 用法与分类说明。
 
-![相册编排样张。左侧主图保留山峰，右侧两幅近景共用边线，图注排在照片下方](demos/previews/composition.png)
+[个人 UI 设计规范](docs/个人UI设计规范.md) · [视觉设计方法](docs/视觉设计方法.md) · [外部设计案例](docs/外部设计案例.md) · [组件选型与接入](docs/组件选型.md)
 
-| 设计阶段 | 从这里开始 | 交付物 |
-| --- | --- | --- |
-| 定方向 | [通用规范](docs/个人UI设计规范.md) | 目标任务、首屏顺序、平台差异与恢复路径 |
-| 排版打样 | [视觉设计方法](docs/视觉设计方法.md) | 同一份内容的两种构图、字号与间距、浅深样张 |
-| 选控件 | [组件选型](docs/组件选型.md) | 系统控件、状态表与可运行的交互 |
-| 核对依据 | [厂商规范与案例](docs/外部设计案例.md) | 采用哪条建议、适用边界、如何复验 |
+## 四个库的交互实录
 
-[Web 源码](components/web) · [Compose 源码](components/compose) · [中文用法](components/usage) · [组件索引](components/registry.json) · [设计变量](components/tokens.json)
-
-## 四个平台的页面 Demo
-
-同一组风光照片，四种浏览方式。下载仓库后，用浏览器打开 [demos/index.html](demos/index.html)，在顶部切换平台。可以搜索“雪峰”、打开照片、点亮爱心，再到「个人收藏」查看结果。收藏在本次页面内跨平台共享，刷新后恢复示例数据。
-
-### Windows · 图库
-
-左侧切换相册，顶部搜索，筛选后可以在网格和列表之间切换。打开照片后，用左右方向键翻页，按 Esc 返回。
-
-![Windows 浅色图库，左侧相册导航，右侧按山野、水岸和草木筛选九张照片](demos/previews/windows.webp)
-
-### iOS 与 Android · 从照片或相册进入
-
-| iOS · 图库 | Android · 相册 |
+| Galaxy · 分块加载 | Lucian · 收藏反馈 |
 | :---: | :---: |
-| ![iOS 图库，今日精选大图下方是照片网格，底部为标签栏](demos/previews/ios.webp) | ![Android 相册，双列封面显示相册名称和照片数，底部导航突出当前页](demos/previews/android.webp) |
-| 点开「今日精选」查看大图，也可以从下方缩略图进入。 | 选择相册后浏览组内照片，底部导航可直接切换到收藏。 |
+| ![四个蓝色方块依次伸展，表现等待过程](demos/previews/galaxy.gif) | ![心形填色、粒子散开，计数增加，再取消收藏](demos/previews/lucian.gif) |
+| 用宽度变化表现未知时长的等待。[查看 CSS](components/web/loaders/galaxy-3086-a-nshuman-fluffy-fox-90.html) | 按下后心形与计数同步变化。[查看按钮实现](components/web/selection/lucian-022-heart-burst-like.html) |
+| **Mochi · 弹性开关** | **Miuix · 三态复选框** |
+| ![Mochi 滑块从关闭滑向开启，再回到关闭](demos/previews/mochi.gif) | ![Miuix 复选框依次展示未选、部分选中、全选和清空](demos/previews/miuix.gif) |
+| 滑块切换时带有弹性过渡。[查看开关用法](components/usage/mochi/components/switch.md) | 横线表示部分选中，勾号表示全选。[查看复选框用法](components/usage/miuix/basic/checkbox.md) |
 
-### macOS · 照片详情
+上排由 Edge 渲染 Web 片段，下排用 Compose Desktop 驱动原生组件的状态变化。动图循环播放，点击表格中的链接可以查看实现。
 
-深色画布突出当前照片，底部胶片条用于切换照片。右上角的信息按钮可以收起或展开侧栏，查看相册、格式与尺寸。
+## 选用与接入
 
-![macOS 深色照片查看器，中央显示雪峰，右侧为照片信息，底部是缩略图](demos/previews/macos.webp)
+**[浏览全部 4,418 条记录](components/usage/catalog/README.md)**　按类别查找对应的用法、样式依赖和验证要点，也可以用 ID 在[组件索引](components/registry.json)中定位源文件。
 
-四个页面均为 Web 交互原型，使用 AI 生成的风光图。筛选与收藏分别改编自 [Lucian 292](components/web/sections/lucian-292-filter-and-reflow-gallery.html) 和 [Lucian 022](components/web/selection/lucian-022-heart-burst-like.html)，浅深色取自[设计变量](components/tokens.json)。[查看页面实现](demos/gallery.js) · [对照平台与宿主规则](docs/个人UI设计规范.md#平台与宿主)
+| 组件库 | 条目 | 从哪里开始 |
+|---|---:|---|
+| Galaxy | 3,802 | [加载](components/usage/catalog/loaders.md)、[按钮](components/usage/catalog/buttons.md)、[纹理](components/usage/catalog/patterns.md) |
+| Lucian | 480 | [图表](components/usage/catalog/charts.md)、[选择](components/usage/catalog/selection.md)、[导航](components/usage/catalog/navigation.md) |
+| Mochi | 60 | [通用控件、编辑与桌面窗口](components/usage/catalog/mochi.md) |
+| Miuix | 76 | [基础控件、偏好设置与材质](components/usage/catalog/miuix.md) |
 
-## 检查同一个控件的两种主题
-
-![照片备份设置的浅色与深色样张，首行同时显示开启与键盘焦点，第二行关闭](demos/previews/themes.png)
-
-看第一行的滑块和外圈。滑块位置说明设置是否生效，外圈说明下次按空格会改变哪一项。对照[设置行代码和主题配对](docs/组件选型.md)，再看[图片裁切与字号试排](docs/视觉设计方法.md)。
-
-## 从一次保存操作开始
-
-常规保存优先复用系统按钮。下面的玻璃按钮用于拆解加载与完成反馈，接入时由产品选择外观。
-
-保存草稿时，用户可能在上一次请求返回前继续输入。先读[保存草稿的状态表](docs/组件选型.md)，再对照 [Web 按钮源码](components/web/buttons/lucian-001-liquid-glass-button.html)，把计时器替换为真实请求。请求成功时只确认提交时的版本，保留之后的编辑。
-
-Compose 项目可以从[Mochi 按钮用法](components/usage/mochi/components/button.md)或[Miuix 按钮用法](components/usage/miuix/basic/button.md)开始，按宿主选择实现。
-
-## 组件库
-
-[组件清单](components/registry.json)共 **4,418 条索引**。其中 4,282 条指向 Web 片段，136 条指向 Compose 中文用法与分类总览。同一控件可以有多种外观和交互示例。
-
-| 来源 | 索引条目 | 主要内容 |
-| --- | ---: | --- |
-| Galaxy | 3,802 | 按钮、卡片、加载效果、选择控件、表单与背景纹理 |
-| Lucian | 480 | 图表、导航、输入反馈、页面区块与交互动效 |
-| Mochi Compose | 60 | 按钮、选择器、列表详情、图表和桌面窗口 |
-| Miuix | 76 | 基础控件、扩展组件、偏好设置和玻璃材质 |
-
-[Web 源码](components/web)按用途分类，[Compose 源码](components/compose)按模块和平台组织。[中文用法](components/usage)与实现通过索引关联。每条记录的 `id` 用于检索和调用，`path` 指向 `components/` 下的可编辑文件。
-
-### 在 Web 页面调用
-
-在根目录执行 `npm run build`，将 `dist/components/` 整个目录复制到目标页面旁，保留相对路径。下面的代码会在容器中显示一个浅色按钮，将 `light` 改为 `dark` 可切换深色主题。
+Web 项目在仓库根目录执行 `npm run build`，把 `dist/components/` 放到页面旁边。
 
 ```html
-<div id="save" style="height: 360px"></div>
+<div id="preview" style="height:300px"></div>
 <script src="components/index.js"></script>
 <script>
-  DesignUI.mount(document.getElementById('save'), 'lucian-001', { theme: 'light' })
+  DesignUI.mount(document.querySelector('#preview'), 'lucian-022')
 </script>
 ```
 
-等待 `DesignUI.ready` 完成后，调用 `DesignUI.list()` 查询 ID 和平台。挂载和读取组件的实现见 [Web 入口](components/web/index.js)。
+Compose 项目在 [Gradle 工程](components/compose/README.md)中选择一套主题入口，再按[接入示例](docs/组件选型.md)给开关或复选框传入业务状态和回调。
 
-在产品里绑定业务事件时，使用 `await DesignUI.read(id)` 读取原始片段和配套 CSS，在宿主中接入数据与回调。 `mount` 使用独立的 iframe，依赖外部图片或字体的组件需要产品提供对应资源。
+## 四端相册 Demo
 
-### 在 Compose 中调用
+下载仓库后打开 [demos/index.html](demos/index.html)。在图库中搜索「雪峰」，进入详情切换收藏，再换一个平台查看「个人收藏」。四种布局在页面内共享收藏，刷新后恢复示例数据。
 
-按[本地依赖接入说明](components/compose/README.md)选择 Mochi 或 Miuix。两套实现分别解析 Kotlin 插件版本，共用 `design.ui.DesignTheme` 和 `design.ui.DesignButton`。同一编译目标选用一套实现，其他控件沿用各模块的包名和参数。
+### Windows · 按内容查找
 
-```kotlin
-import androidx.compose.runtime.Composable
-import design.ui.DesignButton
-import design.ui.DesignTheme
+导航确定相册，顶部输入框搜索，筛选条切换风景类别。网格下方显示名称与分组，列表模式适合逐条核对。
 
-@Composable
-fun SaveAction(onSave: () -> Unit, label: @Composable () -> Unit) {
-    DesignTheme {
-        DesignButton(onClick = onSave) { label() }
-    }
-}
-```
+![Windows 的相册导航与三列照片网格](demos/previews/windows.webp)
 
-Windows 下在项目根目录运行以下命令，编译 Mochi 和 Miuix 的桌面核心模块。首次构建需要联网下载 Gradle 与依赖。项目为 Gradle 设置了 4 GB 堆和最多两个工作线程。
+| iOS · 先看一张作品 | Android · 先选一组照片 |
+| :---: | :---: |
+| ![iOS 精选照片和下方图注及缩略图](demos/previews/ios.webp) | ![Android 宽幅相册封面和分组入口](demos/previews/android.webp) |
 
-```powershell
-.\components\compose\gradlew.bat -p components/compose compileComponents
-```
+### macOS · 对照细节
 
-[中文用法](components/usage)按库和控件分类。原生界面需要在对应的 Compose 应用中运行。桌面编译已通过，移动端真机、系统读屏与原生交互仍待验证。
+左右键逐张切换，信息按钮展开或收起检查器，Esc 回到图库。
+
+![macOS 深色查看器、右侧检查器与胶片条](demos/previews/macos.webp)
+
+四端相册均为 Web 原型，风光图为 AI 生成素材。筛选与收藏分别改编自 [Lucian 292](components/web/sections/lucian-292-filter-and-reflow-gallery.html) 和 [Lucian 022](components/web/selection/lucian-022-heart-burst-like.html)。[页面实现](demos/gallery.js) · [平台规则](docs/个人UI设计规范.md)
 
 ## 修改规范和组件
 

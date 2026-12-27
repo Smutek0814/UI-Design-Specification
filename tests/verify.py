@@ -63,7 +63,11 @@ for file in (src/'compose').rglob('DesignUI.kt'):
             assert any(name in path.read_text(encoding='utf8') for path in folder.glob('*.kt')),line
 print(len(catalog),'个源码索引与组件模块一致')
 assert all(path.suffix=='.md' for path in docs.rglob('*') if path.is_file())
-for doc in [*docs.parent.glob('*.md'), *docs.glob('*.md'), src/'compose/README.md']:
+guides = list((src / "usage" / "catalog").glob("*.md"))
+guide_text = "\n".join(path.read_text(encoding="utf8") for path in guides)
+paths = re.findall(r"\]\(\.\./\.\./((?:web|usage)/[^)]+\.(?:md|html))\)", guide_text)
+assert sorted(paths) == sorted(row["path"] for row in catalog)
+for doc in [*guides, *docs.parent.glob('*.md'), *docs.glob('*.md'), src/'compose/README.md']:
     for link in re.findall(r'\]\(([^)]+)\)',doc.read_text(encoding='utf8')):
         url=urlsplit(link)
         if not url.scheme and url.path:

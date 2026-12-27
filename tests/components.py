@@ -4,6 +4,7 @@ from collections import defaultdict
 import json
 import re
 import shutil
+from usage import build_usage
 
 root = Path(__file__).resolve().parents[1]
 src = root / 'components'
@@ -126,6 +127,8 @@ def payload(row):
             file=src/'prompts'/(row['id']+suffix)
             files[file.relative_to(src).as_posix()]=read(file)
     return files
+
+build_usage(src, rows, write)
 
 buckets=defaultdict(dict)
 for row in rows:

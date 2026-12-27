@@ -1,0 +1,113 @@
+# 纹理
+
+[分类目录](README.md) · [接入步骤](../../../docs/组件选型.md)
+
+用作局部装饰背景，禁止拦截输入。强制颜色下移除，复测前景。
+
+先加载构建目录的 index.js，host 为有尺寸的容器。挂载时自动加载表中样式。直接移植源码时先引入对应 CSS，再绑定业务行为。Lucian 试用步骤取自原始说明，Galaxy 根据标记和状态样式列出试用动作。动态生成的内容及业务回调请查看源码。
+
+| 源码 | 挂载示例 | 样式依赖 | 标记与脚本 | 试用步骤 |
+|---|---|---|---|---|
+| [Curly robin 90](../../web/patterns/galaxy-2558-16alves02-curly-robin-90.html) | `DesignUI.mount(host, 'galaxy-2558')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Tender cougar 31](../../web/patterns/galaxy-2559-16alves02-tender-cougar-31.html) | `DesignUI.mount(host, 'galaxy-2559')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Rotten catfish 64](../../web/patterns/galaxy-2560-amruthgowda91200-rotten-catfish-64.html) | `DesignUI.mount(host, 'galaxy-2560')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Selfish moose 79](../../web/patterns/galaxy-2561-arnavk-09-selfish-moose-79.html) | `DesignUI.mount(host, 'galaxy-2561')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Slippery sheep 50](../../web/patterns/galaxy-2562-aspenbranch-slippery-sheep-50.html) | `DesignUI.mount(host, 'galaxy-2562')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Thin bulldog 22](../../web/patterns/galaxy-2563-aspenbranch-thin-bulldog-22.html) | `DesignUI.mount(host, 'galaxy-2563')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Bad baboon 47](../../web/patterns/galaxy-2564-badlywrittenstylesheet-bad-baboon-47.html) | `DesignUI.mount(host, 'galaxy-2564')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Fluffy bear 71](../../web/patterns/galaxy-2565-badlywrittenstylesheet-fluffy-bear-71.html) | `DesignUI.mount(host, 'galaxy-2565')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Smooth parrot 55](../../web/patterns/galaxy-2566-cybercom682-smooth-parrot-55.html) | `DesignUI.mount(host, 'galaxy-2566')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Spicy ladybug 25](../../web/patterns/galaxy-2567-deri-kurniawan-spicy-ladybug-25.html) | `DesignUI.mount(host, 'galaxy-2567')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Modern skunk 55](../../web/patterns/galaxy-2568-efrain2112-modern-skunk-55.html) | `DesignUI.mount(host, 'galaxy-2568')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Nice mole 58](../../web/patterns/galaxy-2569-efrain2112-nice-mole-58.html) | `DesignUI.mount(host, 'galaxy-2569')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Purple mole 50](../../web/patterns/galaxy-2570-efrain2112-purple-mole-50.html) | `DesignUI.mount(host, 'galaxy-2570')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Ugly squid 22](../../web/patterns/galaxy-2571-harryheywood04-ugly-squid-22.html) | `DesignUI.mount(host, 'galaxy-2571')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Cowardly rat 28](../../web/patterns/galaxy-2572-javierrocadev-cowardly-rat-28.html) | `DesignUI.mount(host, 'galaxy-2572')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Polite fox 37](../../web/patterns/galaxy-2573-javierrocadev-polite-fox-37.html) | `DesignUI.mount(host, 'galaxy-2573')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Thin moth 33](../../web/patterns/galaxy-2574-javierrocadev-thin-moth-33.html) | `DesignUI.mount(host, 'galaxy-2574')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Wicked bullfrog 50](../../web/patterns/galaxy-2575-javierrocadev-wicked-bullfrog-50.html) | `DesignUI.mount(host, 'galaxy-2575')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Foolish swan 57](../../web/patterns/galaxy-2576-juanes200122-foolish-swan-57.html) | `DesignUI.mount(host, 'galaxy-2576')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Tame wasp 3](../../web/patterns/galaxy-2577-juanes200122-tame-wasp-3.html) | `DesignUI.mount(host, 'galaxy-2577')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Fuzzy duck 40](../../web/patterns/galaxy-2578-mikeandrewdesigner-fuzzy-duck-40.html) | `DesignUI.mount(host, 'galaxy-2578')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Rare cow 19](../../web/patterns/galaxy-2579-priyanshugupta28-rare-cow-19.html) | `DesignUI.mount(host, 'galaxy-2579')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Cuddly shrimp 75](../../web/patterns/galaxy-2580-ratinax-cuddly-shrimp-75.html) | `DesignUI.mount(host, 'galaxy-2580')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Moody eel 40](../../web/patterns/galaxy-2581-ratinax-moody-eel-40.html) | `DesignUI.mount(host, 'galaxy-2581')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Nervous mouse 8](../../web/patterns/galaxy-2582-ratinax-nervous-mouse-8.html) | `DesignUI.mount(host, 'galaxy-2582')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [New fish 98](../../web/patterns/galaxy-2583-ratinax-new-fish-98.html) | `DesignUI.mount(host, 'galaxy-2583')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Weak yak 80](../../web/patterns/galaxy-2584-ratinax-weak-yak-80.html) | `DesignUI.mount(host, 'galaxy-2584')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Wicked dodo 27](../../web/patterns/galaxy-2585-ratinax-wicked-dodo-27.html) | `DesignUI.mount(host, 'galaxy-2585')` | 片段自带 | 查看结构 | 观察动画 |
+| [Dry frog 14](../../web/patterns/galaxy-2586-smookydev-dry-frog-14.html) | `DesignUI.mount(host, 'galaxy-2586')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Fresh cow 100](../../web/patterns/galaxy-2587-smookydev-fresh-cow-100.html) | `DesignUI.mount(host, 'galaxy-2587')` | 片段自带 | 查看结构 | 观察动画 |
+| [Dangerous walrus 7](../../web/patterns/galaxy-2588-souravbandyopadhyay-dangerous-walrus-7.html) | `DesignUI.mount(host, 'galaxy-2588')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Foolish mole 21](../../web/patterns/galaxy-2589-souravbandyopadhyay-foolish-mole-21.html) | `DesignUI.mount(host, 'galaxy-2589')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Kind snake 27](../../web/patterns/galaxy-2590-yaya12085-kind-snake-27.html) | `DesignUI.mount(host, 'galaxy-2590')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Perfect skunk 19](../../web/patterns/galaxy-2591-yaya12085-perfect-skunk-19.html) | `DesignUI.mount(host, 'galaxy-2591')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Fluffy dolphin 60](../../web/patterns/galaxy-2592-aadium-fluffy-dolphin-60.html) | `DesignUI.mount(host, 'galaxy-2592')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Hard swan 77](../../web/patterns/galaxy-2593-aadium-hard-swan-77.html) | `DesignUI.mount(host, 'galaxy-2593')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Mighty rattlesnake 30](../../web/patterns/galaxy-2594-aadium-mighty-rattlesnake-30.html) | `DesignUI.mount(host, 'galaxy-2594')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Soft panda 93](../../web/patterns/galaxy-2595-aadium-soft-panda-93.html) | `DesignUI.mount(host, 'galaxy-2595')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Curvy earwig 79](../../web/patterns/galaxy-2596-adamgiebl-curvy-earwig-79.html) | `DesignUI.mount(host, 'galaxy-2596')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Sweet termite 95](../../web/patterns/galaxy-2597-adilsarfraz02-sweet-termite-95.html) | `DesignUI.mount(host, 'galaxy-2597')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Blue kangaroo 55](../../web/patterns/galaxy-2598-alexruix-blue-kangaroo-55.html) | `DesignUI.mount(host, 'galaxy-2598')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Splendid quail 83](../../web/patterns/galaxy-2599-artvelog-splendid-quail-83.html) | `DesignUI.mount(host, 'galaxy-2599')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Wicked tiger 22](../../web/patterns/galaxy-2600-ayman-ashine-wicked-tiger-22.html) | `DesignUI.mount(host, 'galaxy-2600')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Strong mayfly 90](../../web/patterns/galaxy-2601-bocikond-strong-mayfly-90.html) | `DesignUI.mount(host, 'galaxy-2601')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Strange firefox 86](../../web/patterns/galaxy-2602-catraco-strange-firefox-86.html) | `DesignUI.mount(host, 'galaxy-2602')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Average rat 98](../../web/patterns/galaxy-2603-csemszepp-average-rat-98.html) | `DesignUI.mount(host, 'galaxy-2603')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Brown bulldog 93](../../web/patterns/galaxy-2604-csemszepp-brown-bulldog-93.html) | `DesignUI.mount(host, 'galaxy-2604')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Evil catfish 13](../../web/patterns/galaxy-2605-csemszepp-evil-catfish-13.html) | `DesignUI.mount(host, 'galaxy-2605')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Fat panther 54](../../web/patterns/galaxy-2606-csemszepp-fat-panther-54.html) | `DesignUI.mount(host, 'galaxy-2606')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Fresh bobcat 35](../../web/patterns/galaxy-2607-csemszepp-fresh-bobcat-35.html) | `DesignUI.mount(host, 'galaxy-2607')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Fuzzy eel 41](../../web/patterns/galaxy-2608-csemszepp-fuzzy-eel-41.html) | `DesignUI.mount(host, 'galaxy-2608')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Happy rattlesnake 25](../../web/patterns/galaxy-2609-csemszepp-happy-rattlesnake-25.html) | `DesignUI.mount(host, 'galaxy-2609')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Kind frog 70](../../web/patterns/galaxy-2610-csemszepp-kind-frog-70.html) | `DesignUI.mount(host, 'galaxy-2610')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Lovely monkey 46](../../web/patterns/galaxy-2611-csemszepp-lovely-monkey-46.html) | `DesignUI.mount(host, 'galaxy-2611')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Modern zebra 66](../../web/patterns/galaxy-2612-csemszepp-modern-zebra-66.html) | `DesignUI.mount(host, 'galaxy-2612')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Nasty snake 68](../../web/patterns/galaxy-2613-csemszepp-nasty-snake-68.html) | `DesignUI.mount(host, 'galaxy-2613')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Neat parrot 45](../../web/patterns/galaxy-2614-csemszepp-neat-parrot-45.html) | `DesignUI.mount(host, 'galaxy-2614')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Old hound 37](../../web/patterns/galaxy-2615-csemszepp-old-hound-37.html) | `DesignUI.mount(host, 'galaxy-2615')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Orange bird 11](../../web/patterns/galaxy-2616-csemszepp-orange-bird-11.html) | `DesignUI.mount(host, 'galaxy-2616')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Pink puma 38](../../web/patterns/galaxy-2617-csemszepp-pink-puma-38.html) | `DesignUI.mount(host, 'galaxy-2617')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Serious cobra 89](../../web/patterns/galaxy-2618-csemszepp-serious-cobra-89.html) | `DesignUI.mount(host, 'galaxy-2618')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Silent cow 55](../../web/patterns/galaxy-2619-csemszepp-silent-cow-55.html) | `DesignUI.mount(host, 'galaxy-2619')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Slimy dragonfly 4](../../web/patterns/galaxy-2620-csemszepp-slimy-dragonfly-4.html) | `DesignUI.mount(host, 'galaxy-2620')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Smart ladybug 43](../../web/patterns/galaxy-2621-csemszepp-smart-ladybug-43.html) | `DesignUI.mount(host, 'galaxy-2621')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Sour crab 65](../../web/patterns/galaxy-2622-csemszepp-sour-crab-65.html) | `DesignUI.mount(host, 'galaxy-2622')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Stupid insect 76](../../web/patterns/galaxy-2623-csemszepp-stupid-insect-76.html) | `DesignUI.mount(host, 'galaxy-2623')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Ugly bear 28](../../web/patterns/galaxy-2624-csemszepp-ugly-bear-28.html) | `DesignUI.mount(host, 'galaxy-2624')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Brown cheetah 84](../../web/patterns/galaxy-2625-elijahgummer-brown-cheetah-84.html) | `DesignUI.mount(host, 'galaxy-2625')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Hungry bullfrog 10](../../web/patterns/galaxy-2626-elijahgummer-hungry-bullfrog-10.html) | `DesignUI.mount(host, 'galaxy-2626')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Mean emu 70](../../web/patterns/galaxy-2627-elijahgummer-mean-emu-70.html) | `DesignUI.mount(host, 'galaxy-2627')` | 片段自带 | 查看结构 | 观察动画 |
+| [Big shrimp 86](../../web/patterns/galaxy-2628-escannord-big-shrimp-86.html) | `DesignUI.mount(host, 'galaxy-2628')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Hard rabbit 4](../../web/patterns/galaxy-2629-escannord-hard-rabbit-4.html) | `DesignUI.mount(host, 'galaxy-2629')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Heavy fish 82](../../web/patterns/galaxy-2630-escannord-heavy-fish-82.html) | `DesignUI.mount(host, 'galaxy-2630')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Little parrot 76](../../web/patterns/galaxy-2631-escannord-little-parrot-76.html) | `DesignUI.mount(host, 'galaxy-2631')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Pretty eagle 45](../../web/patterns/galaxy-2632-escannord-pretty-eagle-45.html) | `DesignUI.mount(host, 'galaxy-2632')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Tricky moth 87](../../web/patterns/galaxy-2633-escannord-tricky-moth-87.html) | `DesignUI.mount(host, 'galaxy-2633')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Ancient bulldog 55](../../web/patterns/galaxy-2634-isweat-exe-ancient-bulldog-55.html) | `DesignUI.mount(host, 'galaxy-2634')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Afraid sheep 52](../../web/patterns/galaxy-2635-jeremyssocial-afraid-sheep-52.html) | `DesignUI.mount(host, 'galaxy-2635')` | 片段自带 | 查看结构 | 观察动画 |
+| [Short warthog 33](../../web/patterns/galaxy-2636-kennyotsu-short-warthog-33.html) | `DesignUI.mount(host, 'galaxy-2636')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Terrible sloth 75](../../web/patterns/galaxy-2637-kennyotsu-terrible-sloth-75.html) | `DesignUI.mount(host, 'galaxy-2637')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Spotty shrimp 35](../../web/patterns/galaxy-2638-lautyyt-spotty-shrimp-35.html) | `DesignUI.mount(host, 'galaxy-2638')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Rude cobra 0](../../web/patterns/galaxy-2639-liuyingmei-rude-cobra-0.html) | `DesignUI.mount(host, 'galaxy-2639')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Grumpy lizard 36](../../web/patterns/galaxy-2640-mrcool7-grumpy-lizard-36.html) | `DesignUI.mount(host, 'galaxy-2640')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Perfect fox 0](../../web/patterns/galaxy-2641-milegelu-perfect-fox-0.html) | `DesignUI.mount(host, 'galaxy-2641')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Grumpy baboon 32](../../web/patterns/galaxy-2642-mobinkakei-grumpy-baboon-32.html) | `DesignUI.mount(host, 'galaxy-2642')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Loud parrot 63](../../web/patterns/galaxy-2643-mobinkakei-loud-parrot-63.html) | `DesignUI.mount(host, 'galaxy-2643')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Tidy cheetah 71](../../web/patterns/galaxy-2644-mobinkakei-tidy-cheetah-71.html) | `DesignUI.mount(host, 'galaxy-2644')` | 片段自带 | 查看结构 | 观察动画 |
+| [Black emu 83](../../web/patterns/galaxy-2645-themrsami-black-emu-83.html) | `DesignUI.mount(host, 'galaxy-2645')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Curly robin 70](../../web/patterns/galaxy-2646-themrsami-curly-robin-70.html) | `DesignUI.mount(host, 'galaxy-2646')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Dull moose 46](../../web/patterns/galaxy-2647-themrsami-dull-moose-46.html) | `DesignUI.mount(host, 'galaxy-2647')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Honest chicken 11](../../web/patterns/galaxy-2648-themrsami-honest-chicken-11.html) | `DesignUI.mount(host, 'galaxy-2648')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Hot fly 3](../../web/patterns/galaxy-2649-themrsami-hot-fly-3.html) | `DesignUI.mount(host, 'galaxy-2649')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Odd liger 51](../../web/patterns/galaxy-2650-themrsami-odd-liger-51.html) | `DesignUI.mount(host, 'galaxy-2650')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Old snail 13](../../web/patterns/galaxy-2651-themrsami-old-snail-13.html) | `DesignUI.mount(host, 'galaxy-2651')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Yellow grasshopper 97](../../web/patterns/galaxy-2652-themrsami-yellow-grasshopper-97.html) | `DesignUI.mount(host, 'galaxy-2652')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Jolly parrot 30](../../web/patterns/galaxy-2653-uiverse-astronaut-jolly-parrot-30.html) | `DesignUI.mount(host, 'galaxy-2653')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Mean eel 73](../../web/patterns/galaxy-2654-uiverse-astronaut-mean-eel-73.html) | `DesignUI.mount(host, 'galaxy-2654')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Soft fox 100](../../web/patterns/galaxy-2655-uiverse-astronaut-soft-fox-100.html) | `DesignUI.mount(host, 'galaxy-2655')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Splendid goat 87](../../web/patterns/galaxy-2656-uiverse-astronaut-splendid-goat-87.html) | `DesignUI.mount(host, 'galaxy-2656')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Stale chicken 35](../../web/patterns/galaxy-2657-uiverse-astronaut-stale-chicken-35.html) | `DesignUI.mount(host, 'galaxy-2657')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Tall vampirebat 56](../../web/patterns/galaxy-2658-uiverse-astronaut-tall-vampirebat-56.html) | `DesignUI.mount(host, 'galaxy-2658')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Grumpy owl 55](../../web/patterns/galaxy-2659-vikas7754-grumpy-owl-55.html) | `DesignUI.mount(host, 'galaxy-2659')` | 片段自带 | 查看结构 | 核对静态布局与内容 |
+| [Tough dog 52](../../web/patterns/galaxy-2660-vnuny-tough-dog-52.html) | `DesignUI.mount(host, 'galaxy-2660')` | 片段自带 | 查看结构 | 核对静态布局与内容 |

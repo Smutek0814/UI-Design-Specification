@@ -16,28 +16,28 @@ button:active {opacity:.75}
 img,svg {display:block}
 svg {width:21px; height:21px; stroke:currentColor; fill:none; stroke-linecap:round; stroke-linejoin:round}
 h1,h2,h3,p {margin:0}
-#platforms {display:flex; justify-content:center; padding:14px 0; font:600 clamp(12px,3vw,15px) Arial,sans-serif}
-#platforms a {text-decoration:none; color:#3e5057; display:grid; place-items:center; padding:0 clamp(9px,2vw,20px); height:44px; border-radius:24px}
-#platforms [aria-current=page] {background:#19262c; color:white}
-#stage {display:grid; place-items:center; padding:clamp(8px,3vw,48px); min-height:calc(100dvh - 72px)}
-main {background:var(--page); width:100%; min-width:0; position:relative; border-radius:12px; overflow:hidden; box-shadow:0 20px 50px #19304526,0 0 0 1px #15263a22}
-.desktop main {max-width:1160px; height:clamp(670px,80dvh,800px)}
-#library,#viewer {display:grid; height:100%; grid-template-rows:auto 1fr; grid-template-columns:210px minmax(0,1fr)}
+#platforms {display:flex; justify-content:center; gap:clamp(4px,2vw,32px); padding:14px 0; background:var(--page); border-bottom:1px solid var(--line)}
+#platforms a {display:grid; place-items:center; min-height:44px; padding:0 clamp(6px,1.6vw,18px); color:var(--muted); text-decoration:none; font:600 clamp(13px,3vw,15px) "Segoe UI",sans-serif; border-bottom:3px solid transparent}
+#platforms [aria-current=page] {color:var(--ink); border-color:var(--primary)}
+#stage {display:grid; place-items:center; min-height:calc(100dvh - 73px); background:var(--soft)}
+main {background:var(--page); width:100%; min-width:0; position:relative; overflow:hidden}
+.desktop main {max-width:1600px; height:calc(100dvh - 73px)}
+#library,#viewer {display:grid; height:100%; grid-template-rows:auto 1fr; grid-template-columns:220px minmax(0,1fr)}
 header,.bar,.title,#tools,.brand,.filters,.status,.status span,#strip {display:flex; align-items:center}
 header {grid-column:1/-1; gap:16px; padding:0 18px; background:var(--soft); position:relative}
-.desktop header {height:58px}
+.desktop header {height:68px}
 .brand {font-weight:600; gap:10px}
 .brand svg {background:var(--primary); color:var(--on-primary); width:28px; height:28px; padding:4px; border-radius:7px}
 .caption {margin-left:auto; white-space:pre; word-spacing:14px}
 input {border-radius:6px; background:var(--page); border:1px solid var(--boundary); padding:0 12px 0 38px; min-height:44px; width:100%; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23727d87' stroke-width='2'%3E%3Cpath d='M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6'/%3E%3C/svg%3E"); background-size:18px; background-repeat:no-repeat; background-position:12px center}
-header input {position:absolute; left:50%; transform:translateX(-50%); width:36%; border-bottom-color:#9ba5ab}
+header input {position:absolute; left:50%; transform:translateX(-50%); width:36%; border-bottom-color:var(--boundary)}
 #sections {background:var(--soft); padding:12px 10px; overflow:auto}
 #sections button {width:100%; justify-content:start; gap:14px; padding:0 14px; position:relative}
 #sections [aria-current=page] {background:var(--selected); font-weight:600}
 #sections img {width:30px; height:30px; object-fit:cover; border-radius:5px}
 #sections small {margin-left:auto; color:var(--muted)}
 #sections h2 {margin:26px 14px 10px; font-size:.88rem; color:var(--muted)}
-section {padding:24px 30px; overflow:auto; scrollbar-width:thin}
+section {padding:30px clamp(22px,3vw,52px); overflow:auto; scrollbar-width:thin}
 .title {justify-content:space-between}
 h1 {font-size:1.9rem; letter-spacing:-.035em}
 #tools [aria-pressed=true] {color:var(--primary); background:var(--selected)}
@@ -66,22 +66,30 @@ small {color:var(--muted)}
 .empty svg {position:static; color:var(--muted); fill:none; filter:none; width:44px; height:44px}
 .empty button {aspect-ratio:auto; padding:0 14px; width:auto; background:var(--primary); color:var(--on-primary)}
 
-.windows #stage {background:linear-gradient(120deg,#dceaff,#abcaf3 55%,#bcbef6)}
-.windows #library {background:linear-gradient(125deg,#eef5fc,#e5edf7)}
-.windows header,.windows #sections {background:transparent}
-.windows section {background:#fbfcfe; border:1px solid var(--line); border-radius:10px 0 0}
-.windows #sections [aria-current=page] {background:#142e4710}
-.windows #sections [aria-current=page]::before {content:""; position:absolute; left:0; width:4px; height:20px; border-radius:4px; background:var(--primary)}
-.windows .filters button {border-radius:5px; border-color:var(--line); min-height:36px}
-.windows .filters [aria-pressed=true]::before {content:"✓"}
-.windows .title {position:relative}
-.windows .filters {margin-top:18px}
-.windows #count {margin:16px 0 10px}
-.windows .tiles:not(.list,.albums) button[data-id] {aspect-ratio:1.7}
+.windows header {background:var(--page); border-bottom:1px solid var(--line)}
+.windows #sections {padding-top:26px}
+.windows #sections [aria-current=page] {background:var(--selected)}
+.windows #sections [aria-current=page]::before {content:""; position:absolute; left:0; width:3px; height:20px; background:var(--primary)}
+.windows .filters {border-bottom:1px solid var(--line); gap:22px}
+.windows .filters button {padding:0 4px; border:0; border-radius:0; background:none; color:var(--muted); border-bottom:3px solid transparent}
+.windows .filters [aria-pressed=true] {color:var(--primary); border-color:currentColor; font-weight:650}
+.windows .filters button:focus-visible {outline-color:var(--focus)}
+.windows .tiles:not(.list,.albums) {gap:24px 16px}
+.windows .tiles:not(.list,.albums) button[data-id] {display:block; aspect-ratio:auto; border-radius:0; text-align:left}
+.windows .tiles:not(.list,.albums) img {aspect-ratio:1.75; height:auto; border-radius:4px}
+.windows .tiles:not(.list,.albums) .meta {display:flex; justify-content:space-between; align-items:baseline; padding:9px 2px 2px; font-weight:600}
+.windows .meta small {font-weight:400}
+.windows .tiles:not(.list) svg {bottom:auto; top:12px}
+.windows .tiles:not(.list,.albums) button:focus-visible {outline-color:var(--focus); box-shadow:none}
+.macos {--page:#1b1c1e; --ink:#f2f3f4; --primary:#77e3be; --on-primary:#121919; --focus:#91caff; --boundary:#889c99; --muted:#bec4c5; --soft:#232426; --line:#393b3d; --selected:#305449}
+.macos #details {width:clamp(240px,22vw,340px); padding:36px 26px}
+.macos #details h3 {font:600 28px/1.45 "Noto Serif SC",serif; margin:36px 0 12px}
+.macos #details p {line-height:1.8}
+.macos #strip {gap:4px; padding-block:20px}
+.macos #strip button:not([aria-current=true]) {opacity:.72}
+.macos #strip button:hover {opacity:1}
+.macos .canvas {background:#101113}
 
-.macos {--page:#202124; --ink:#e6efec; --primary:#77e3be; --on-primary:#121919; --focus:#91caff; --boundary:#889c99; --muted:#b8babe; --soft:#303135; --line:#ffffff23; --selected:#305449}
-.macos #stage {background:linear-gradient(145deg,#f4c3b3,#af96be 47%,#546d98)}
-.macos main {border-radius:16px; box-shadow:0 22px 48px #15092150,0 0 0 1px #0006}
 .lights {width:12px; height:12px; border-radius:50%; background:#ff605a; box-shadow:20px 0 #ffbd44,40px 0 #2ac940; margin:0 50px 0 4px}
 #viewer {grid-template-rows:auto minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr) auto; background:var(--page)}
 .bar {grid-column:1/-1; padding:6px 12px; border-bottom:1px solid var(--line); gap:6px}
@@ -105,8 +113,8 @@ dd {margin:0; text-align:right}
 .macos .bar strong {position:absolute; left:50%; transform:translateX(-50%)}
 .macos #like {margin-left:auto}
 
-.mobile #stage {background:linear-gradient(135deg,#e7effa,#cbd8e9)}
-.mobile main {max-width:394px; height:min(844px,calc(100dvh - 104px)); border-radius:38px; box-shadow:0 0 0 6px #171a20,0 0 0 8px #858993,0 22px 54px #14254842}
+.mobile #stage {padding:24px; background:#e8ece9}
+.mobile main {max-width:410px; height:min(880px,calc(100dvh - 121px)); border-radius:26px; box-shadow:0 8px 36px #172f2814}
 .mobile #library {grid-template-columns:100%; grid-template-rows:auto minmax(0,1fr) auto}
 .mobile header {background:transparent; padding:0}
 .status {width:100%; justify-content:space-between; padding:15px 26px 8px; font-weight:700; font-family:Arial,sans-serif}
@@ -133,35 +141,41 @@ dd {margin:0; text-align:right}
 .mobile .bar {padding:14px 10px 6px}
 .mobile .bar strong {margin:auto}
 .mobile #back {color:var(--primary)}
-.ios .status::after {content:""; position:absolute; left:50%; top:10px; transform:translateX(-50%); width:28%; height:30px; background:#101113; border-radius:24px}
-.ios h1 {font:bold 34px/1.25 "Microsoft YaHei UI",sans-serif}
-.ios #tools button {background:#f0f1f4; border-radius:50%; color:#0865ce}
-.ios #tools {gap:8px}
-.ios #sections {background:#f8f9fc}
-.ios #sections [aria-current=page] {color:#0865ce}
+.ios {--primary:#1759a6; --soft:#f3f5f7}
+.ios h1 {font:700 32px/1.3 "Microsoft YaHei UI",sans-serif}
+.ios #tools button,.ios #sections [aria-current=page] {color:var(--primary)}
+.ios #sections {background:var(--page)}
 .ios #sections [aria-current=page] svg {stroke-width:2.5}
 .ios #count {margin:4px 0 18px}
-.ios .featured:not(.list) {grid-template-columns:repeat(4,minmax(0,1fr))}
-.ios .featured:not(.list) button:first-child {grid-column:1/-1; aspect-ratio:1.13; border-radius:20px; margin-bottom:14px}
-.ios .featured:not(.list) button:first-child::after {content:""; position:absolute; inset:40% 0 0; background:linear-gradient(transparent,#000a)}
-.ios .feature {z-index:1; bottom:18px; left:20px; text-align:left; font-weight:600; font-size:14px}
-.ios .feature b {display:block; font-size:26px; margin-top:3px}
-.ios .featured:not(.list) button:first-child svg {z-index:1; width:26px; height:26px; bottom:20px; right:20px}
-
-.android {--page:#f5faf5; --soft:#e6f1eb; --selected:#b7efd9; --ink:#15241e}
-.android #stage {background:linear-gradient(145deg,#e2ede3,#b2cfc0)}
-.android main {border-radius:28px}
-.android .status::after {content:""; position:absolute; top:14px; left:calc(50% - 6px); width:12px; height:12px; background:#111; border-radius:50%}
+.ios .featured:not(.list) {grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px}
+.ios .featured:not(.list) button:first-child {grid-column:1/-1; display:block; aspect-ratio:auto; border-radius:0; margin-bottom:12px}
+.ios .featured:not(.list) button:first-child img {aspect-ratio:1.24; height:auto; border-radius:12px; object-position:center 30%}
+.ios .feature {position:static; display:flex; align-items:center; justify-content:space-between; flex-direction:row-reverse; padding:10px 2px; font-size:14px; color:var(--muted); filter:none}
+.ios .feature b {color:var(--ink); font:650 22px/1.5 "Noto Serif SC",serif}
+.ios .featured:not(.list) button:first-child svg {width:23px; height:23px; bottom:72px; right:16px}
+.android {--page:#fafbf6; --soft:#eff2e9; --selected:#cdebdc; --ink:#15241e}
 .android #sections [aria-current=page] span {border-radius:24px; background:var(--selected)}
-.android .title {margin-top:18px}
-.android h1 {font-size:2.15rem; font-weight:500}
+.android .title {margin-top:10px}
+.android h1 {font-size:2rem; font-weight:550}
 .android #count {margin:6px 0 22px}
-.android .filters button {padding:0 13px; border-radius:12px; min-height:48px}
+.android .filters button {padding:0 12px; border-radius:12px}
 .android button {min-height:48px}
-.android .albums img {aspect-ratio:.86; border-radius:24px}
-.android .albums button {font-size:17px; font-weight:600; gap:10px}
+.android .albums {gap:24px 14px}
+.android .albums img {aspect-ratio:1.42; border-radius:14px}
+.android .albums button:first-child {grid-column:1/-1}
+.android .albums button:last-child:nth-child(even) {grid-column:1/-1}
+.android .albums button:last-child:nth-child(even) img {aspect-ratio:3.65}
+.android .albums button:first-child img {aspect-ratio:2.22; object-position:center 22%}
+.android .albums button {font-size:16px; font-weight:600; gap:8px}
 .android .albums small {font-weight:400; padding-right:5px}
-.android input {border-radius:30px; min-height:54px}
+.android input {border-radius:28px; min-height:54px}
+.mobile #sections button {flex:1}
+@media (max-width:520px) {
+  .windows .tiles:not(.list,.albums) .meta {display:grid; gap:2px}
+  .windows .filters {gap:12px}
+  .desktop #sections button {font-size:13px; gap:4px}
+  .desktop .brand svg {display:none}
+}
 
 @media (max-width:900px) {
   .desktop #library {grid-template-columns:156px minmax(0,1fr)}
@@ -173,20 +187,20 @@ dd {margin:0; text-align:right}
 }
 @media (max-width:680px) {
   .desktop #stage {padding:0; min-height:0}
-  .desktop main {border-radius:0; box-shadow:none; height:calc(100dvh - 72px)}
+  .desktop main {border-radius:0; box-shadow:none; height:calc(100dvh - 73px)}
   .caption,.lights,.macos .bar::before,.desktop #sections h2,.desktop #sections [data-album] {display:none}
   .desktop #library {grid-template-columns:100%; grid-template-rows:auto auto minmax(0,1fr)}
   .desktop #sections {display:flex; padding:4px; justify-content:space-evenly}
   .desktop header {padding:0 10px; justify-content:space-between}
   header input {position:static; transform:none; flex:1; max-width:56%}
   .desktop #viewer {grid-template-columns:100%; grid-template-rows:auto minmax(0,1fr) auto auto}
-  .desktop #details {width:100%; max-height:30dvh}
+  .desktop #details,.macos #details {width:100%; max-height:30dvh}
   .desktop #details h3 {margin:6px 0}
-  .desktop .filters button {padding:0 12px}
+  .desktop .filters button {padding:0 4px}
 }
 @media (max-width:440px) {
   .mobile #stage {padding:0; min-height:0}
-  .mobile main {border-radius:0; box-shadow:none; height:calc(100dvh - 72px)}
+  .mobile main {border-radius:0; box-shadow:none; height:calc(100dvh - 73px)}
   .mobile .status {display:none}
 }
 @media (prefers-reduced-motion:no-preference) {

@@ -206,7 +206,7 @@ function displayPhoto(id) {
   $('#photo').alt = p.alt
   $('#like').setAttribute('aria-pressed', favorites.has(id))
   $('.bar strong').textContent = p.title
-  $('#details').innerHTML = `<h2>照片信息</h2><h3>${p.title}</h3><p>${p.alt}</p>
+  $('#details').innerHTML = `<h2>照片信息　${results.indexOf(p)+1} / ${results.length}</h2><h3>${p.title}</h3><p>${p.alt}</p>
     <dl><dt>相册</dt><dd>${p.album}</dd><dt>格式</dt><dd>WebP</dd>
     <dt>尺寸</dt><dd id="size"></dd></dl>`
   $('#photo').onload = event => {

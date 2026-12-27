@@ -1,195 +1,161 @@
-# 组件选型与适配
+# 组件选型与接入
 
-## 产品里先用哪一种
+从全部组件接入清单查分类。Web 每条记录附带挂载代码、样式依赖和源文件。Compose 每条记录指向对应 Kotlin 用法或分类说明。用 registry.json 中的 id 做稳定引用，禁止依赖数组顺序、文件序号或展示名。
 
-按控件承担的责任选实现。库中有大量视觉实验，目录和搜索顺序不代表推荐顺序。先把下面的普通版本接入真实状态，再判断额外效果解决了什么问题。
+## 先确定谁持有状态
 
-| 任务 | 默认实现 | 需要变化的条件 | 应当删掉的效果 |
+| 意图 | 首选组件 | 传入 | 传出与失败处理 |
 |---|---|---|---|
-| 保存草稿 | 带「保存草稿」文字的系统按钮，旁边留出结果位置 | 有多个保存目标时增加菜单，保留默认动作的直达入口 | 跟随光标偏移、模拟成功的定时器、成功后长期发光 |
-| 切换自动备份 | 设置行加系统开关，标签与热区关联 | 一批设置要统一保存时改用复选框并显示保存入口 | 弹跳导致开关位置不确定，整行与开关各触发一次 |
-| 选择照片 | 缩略图与可见的勾选控件，工具栏显示数量 | 单选进入详情与批量选择分开，保留退出选择的路径 | 选中时整格缩放、相邻图换位、边框挤压图片 |
-| 搜索文件 | 有名称的搜索字段，保留清除按钮和查询文本 | 候选项可用方向键选择时补全组合框的键盘与读屏行为 | 聚焦时输入框突然变宽，输入时占位符循环打字 |
-| 核对数据 | 原生表格与表头，行内链接打开详情 | 需要单元格编辑与方向键移动时再用交互网格 | 每格套卡片，所有状态都填成高饱和胶囊 |
-| 查看进度 | 有总量显示完成数，无总量显示当前步骤 | 多文件可以逐项重试时增加任务列表 | 虚构百分比、全屏循环光扫、用动效代替结果 |
+| 执行一次 | 文本按钮，紧凑工具栏可用有名称的图标按钮 | 标签、可用性、忙碌 | 单次命令，重复触发合并，失败允许重试 |
+| 持续生效 | 开关 | 当前确认值、可用性 | 新值，失败回滚并说明原因 |
+| 一批设置一起确认 | 复选框组 | 已选 ID 集合 | 草稿集合，保存后提交，取消还原 |
+| 互斥选择 | 少量用单选组，多项用选择器 | 可选 ID、当前 ID | 只提交有效项，选项更新后检查原值 |
+| 连续调节 | 滑块加数字输入 | 当前位置、上下限、步长、单位 | 拖动时预览，结束时提交，取消复原 |
+| 搜索与录入 | 有标签的输入框 | 文本、约束、说明、错误 | 区分输入和提交，选字期间不发命令 |
+| 切换位置 | 链接、导航栏或侧栏 | 路由、当前目的地 | 更新历史，返回时恢复来源 |
+| 查看上下文操作 | 菜单或非模态浮层 | 锚点、命令、可用性 | 执行或取消，关闭恢复焦点 |
+| 确认重要后果 | 对话框或独立确认页 | 对象、范围、后果 | 安全退出，执行中避免二次提交 |
+| 查找与比较 | 列表、表格、图表 | 记录、排序、范围、单位 | 选择按 ID 保存，缺测留空并说明 |
+| 表达过程 | 进度条、局部加载、状态文字 | 任务 ID、进度或阶段 | 成功、失败或取消立即停止，过期响应丢弃 |
+| 解释与纠错 | 字段说明、行内错误、通知 | 目标、原因、可执行的下一步 | 错误与目标关联，操作后更新，必要信息持续可见 |
 
-### 一个可直接试排的设置行
+原生控件与已有组件能满足需求时先复用。需要自绘时，先写下替代入口、焦点顺序、读屏含义和退化形式。第三方片段允许只取结构或某个过渡。原始样式和演示数据均需经过产品适配。
 
-样张使用开关，这里用适合统一提交的复选框演示相同的文字布局。将以下代码放到使用设计变量的 Web 容器内。保留原生复选框的键盘和表单语义。标签覆盖整行，说明单独关联。这个片段只处理本地勾选，持久化由业务接管。
+## Web 从零挂载
 
-```html
-<label class="backup-row">
-  <span>
-    <strong id="backup-name">自动备份</strong>
-    <span id="backup-help">连接无线网络时上传原图</span>
-  </span>
-  <input type="checkbox" checked aria-labelledby="backup-name"
-         aria-describedby="backup-help">
-</label>
-<style>
-  .backup-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-block: 1rem;
-    color: var(--ui-ink);
-    background: var(--ui-page);
-    border-block-start: 1px solid var(--ui-line);
-    overflow-wrap: anywhere;
-  }
-  .backup-row span span {
-    display: block;
-    margin-block-start: .25rem;
-    color: var(--ui-secondary);
-    font-size: .875rem;
-  }
-  .backup-row input {
-    flex: none;
-    inline-size: 1.25rem;
-    block-size: 1.25rem;
-    margin: .5rem;
-    accent-color: var(--ui-primary);
-  }
-  .backup-row input:focus-visible {
-    outline: 2px solid var(--ui-focus);
-    outline-offset: 3px;
-  }
-</style>
-```
-
-### 浅深主题的接线与复验
-
-Web 的 `DesignUI.mount` 在内嵌文档根元素上按键名生成 `--ui-*`。直接复制片段时，由宿主在局部根节点提供同名变量。Compose 的生成入口只映射主色、主色前景、页面和正文。其余角色先映射到各端已有主题资源。第三方片段的固定色要逐项检查。
-
-| 变量 | 浅色 / 深色 | 配对与限制 |
-|---|---|---|
-| `page`、`surface` | #FFFFFF / #121919，#F1F5F4 / #1E2B2B | 页面与分区。相邻颜色接近，重要输入另有边界 |
-| `ink`、`secondary` | #19262C / #E6EFEC，#51616A / #AFBFBC | 标题、正文和说明在实际底色上分别达到 4.5∶1 |
-| `primary`、`onPrimary` | #006D59 / #77E3BE，#FFFFFF / #121919 | 成对替换，主动作标签与底色达到 4.5∶1 |
-| `boundary`、`line` | #697978 / #889C99，#D7DFDC / #384747 | 前者标出必要控件边界，目标 3∶1。后者只用于分隔 |
-| `selected`、`focus` | #D8EEE8 / #193F37，#005CAA / #91CAFF | 选中底配文字和勾选。焦点环与控件间留出背景间隙 |
-| `error` | #AE3026 / #FFB4AA | 在页面和面板显示可读的错误文字，补上修复路径 |
-
-| 组合状态 | 必须同时看见 | 试一次反向操作 |
-|---|---|---|
-| 悬停另一行，原行已选 | 持久勾选与短暂悬停 | 移出后仍能说出选中了什么 |
-| 键盘聚焦已选行 | 焦点外圈、选中底和勾选 | Tab 只移动焦点，空格才改变选择 |
-| 输入出错且聚焦 | 字段边界、说明、焦点外圈 | 修正后移除错误，保留输入位置 |
-| 保存中又编辑 | 已提交版本与新草稿的差异 | 旧响应返回时，新内容仍显示待保存 |
-| 强制颜色或减少透明度 | 系统文字、真实轮廓和状态标记 | 移除背景图与阴影后，键盘仍可定位 |
-
-
-## 从实验片段提取交互
-
-下表链接用来查看单项效果。先决定是否需要该效果，再取其中可复用的行为。用于生产前逐项核对最右列。
-
-| 用户意图 | 组件入口 | 接入后先验证 |
-|---|---|---|
-| 执行动作 | 按钮 | 指针按下后移出再释放应取消。键盘激活只提交一次，等待期间维持宽度并报告忙碌。 |
-| 改变设置 | 开关 | 标签写设置对象。异步失败恢复上次确认值，另行显示原因。需要统一提交时改用复选框。 |
-| 选择范围 | 滑块 | 同时提供精确输入，读出上下限、单位和步长。键盘到达边界时保留焦点。 |
-| 查找与填写 | 输入框 | 空值、输入中、无结果、网络失败各有文案。拼音选字时保留 Enter，提交失败保留原文。 |
-| 暂时打断 | 对话框 | 标题明确操作对象。退出返回触发点，触发点已删除时移到相邻记录。 |
-| 等待结果 | 加载反馈 | 已知总量显示进度，未知时说明正在做什么。减少动效时换成文字。超时可取消或重试。 |
-| 比较数据 | 图表 | 趋势用折线，离散比较用条，精确读数给表格。缺失值留空并标明原因，键盘能取得悬浮提示里的数据。 |
-| 展开解释 | 提示 | 焦点与悬停都可显示，Esc 可关闭。手机用显式入口，必需信息放在正文。 |
-
-## 按钮的提交反馈
-
-接入后分别用指针和键盘连续触发保存，确认加载期间只发出一次请求。对照按钮实现，找到计时器、完成状态和播报区域，再把计时器换成真实的保存请求。
-
-## 项目内直接使用
-
-在项目根目录执行 `npm run build`。将 `dist/components/` 复制到目标页面旁边，保留内部文件结构。为挂载容器设置高度，再用组件索引中的 ID 调用。
+在仓库根目录执行 `npm run build`。将整个 `dist/components/` 复制到页面旁，保留 catalog.js、modules、样式模块与许可文件的相对位置。以下页面可直接在本地打开。
 
 ```html
-<div id="target" style="height:360px"></div>
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>收藏反馈</title>
+<div id="preview" style="height:300px"></div>
 <script src="components/index.js"></script>
 <script>
-  DesignUI.mount(document.querySelector('#target'), 'lucian-001', {theme:'light'})
+  const host = document.querySelector('#preview')
+  DesignUI.mount(host, 'lucian-022', {theme: 'light'}).catch(() => {
+    host.textContent = '组件加载失败，请检查构建目录。'
+  })
 </script>
+</html>
 ```
 
-- 按钮与反馈 的独立作用域隔开全局样式。把业务提交、失败和撤销交给实际产品处理。
-- Compose 按钮 的用法按模块整理。可从接入说明查看本地模块依赖。选择一个适配实现导入相同接口，其他控件仍能直接引用现有包。
+清单里每行的挂载表达式都能替换上面的调用。小型示例容器至少预留 240 px，整页、滚动和布局类按目标视口给高度。在窄窗重新测量固定宽度片段，检查内部滚动与焦点裁切。
+
+| 公共入口 | 返回与边界 |
+|---|---|
+| `await DesignUI.ready` | 等待清单注册。加载失败检查脚本地址与同目录 catalog.js |
+| `DesignUI.list()` | 返回记录副本，按 source、group、platform、tags 过滤 |
+| `await DesignUI.read(id)` | 返回路径到源码的映射，支持两种平台，未知 ID 抛错 |
+| `DesignUI.documentFor(id, files, options)` | 生成 Web 预览文档，主题为 light 或 dark |
+| `await DesignUI.mount(host, id, options)` | 在容器中替换为隔离 iframe。并发时最后一次请求生效，过期调用返回 null |
+
+### 迁入实际产品
+
+```js
+async function inspectComponent(id) {
+  await DesignUI.ready
+  const item = DesignUI.list().find(row => row.id === id)
+  if (!item) throw new Error('组件不存在')
+  const files = await DesignUI.read(id)
+  return {item, source: files[item.path], style: files['theme.css'] ?? ''}
+}
+```
+
+1. **取源码。** 用上面的函数找出结构、样式和脚本。在自己的模块中拆分三者。预览 iframe 限制网络、外部字体、表单提交和跨文档访问，业务事件放在宿主组件中实现。
+2. **装样式。** Galaxy 的 base 为空时使用片段自带样式，为 utilities 时加工具样式。Lucian 使用基础主题，保留 ux 根类和变量。将通用选择器、动画名和资源 ID 限定在实例内。多次渲染不能共享同一表单 ID。
+3. **接数据。** 把计数、倒计时、随机成功、示例链接换成真实输入和事件。调用方持有数据。内部只维护悬停、焦点和过渡。卸载时停止计时器、动画帧、观察器和外部监听。
+4. **接主题。** 内嵌文档使用 `--ui-` 加变量键名。直接移植时在局部根节点提供同名变量，逐项替换固定色。深色、强制颜色、减少动效和字体放大分别复测。
+5. **接异常。** 每个交互至少走正常、取消、失败、恢复四条路径。外部图片缺失时保留名称与位置。断网不能让用户误以为已保存。
+
+### 两个 Web 示例
+
+**Galaxy 分块加载**　使用 galaxy-3086 表达时长未知的小任务。原始片段只画循环。由内容区域设置 aria-busy，旁边用 role="status" 报告当前阶段。动画本身对读屏隐藏。请求结束或离屏即停止，减少动效时保留文字。
+
+**Lucian 收藏反馈**　原始按钮内置计数与粒子。将按钮的 aria-pressed、图形与数值绑定到同一条记录。一次触发仅提交一次，失败恢复旧值。快速切到另一条记录后，旧请求只能更新原记录。相册实现演示页面内收藏，刷新恢复样本。
+
+## Compose 从工程接入
+
+完整工程说明 · Mochi 用法 · Miuix 用法
+
+先确定目标平台和源码集。使用仓库内的两个独立构建时，同一编译目标只引入一种 design.ui 入口，两套库包含同名主题和按钮。以下假设业务目录与 components 同级。
 
 ```kotlin
-import design.ui.DesignTheme
-import design.ui.DesignButton
-import androidx.compose.runtime.Composable
-
-@Composable
-fun SaveAction(onSave: () -> Unit, label: @Composable () -> Unit) {
-    DesignTheme(dark = false) {
-        DesignButton(onClick = onSave) { label() }
+// settings.gradle.kts
+includeBuild("../components/compose/mochi") {
+    dependencySubstitution {
+        substitute(module("design.ui:controls")).using(project(":mochi-compose"))
     }
 }
 ```
 
-## 设计变量如何接入组件
+```kotlin
+// build.gradle.kts
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation("design.ui:controls:local")
+        }
+    }
+}
+```
 
-先选宿主已有实现。Web 片段依赖的样式限定在组件根节点内，Compose 在主题层映射资源。业务层持有输入值、选中 ID、请求结果和重试行为。视觉层只读这些状态。
+选择 Miuix 时，将目录改为 `../components/compose/miuix`，项目路径改为 `:miuix-ui`。可选模块在同一个 dependencySubstitution 中增加各自的替代坐标，并在对应 sourceSet 声明依赖。仅桌面实现放 desktopMain。版本目录、编译插件与目标平台以各模块构建脚本为准。
 
-| 基础值 | 语义角色 | 组件使用位置 |
+| 需要的能力 | 模块 | 接入前检查 |
 |---|---|---|
-| 浅深主题各自的强调色 | action.primary | button.background、switch.checked |
-| 对应的可读前景 | text.onAction | button.label、switch.thumb |
-| 独立的焦点色 | focus.ring | input.focus、button.focus |
-| 平台间距资源 | space.inline | button.iconGap、field.prefixGap |
+| Mochi 通用控件 | mochi-compose | 主题、字体、事件回调、系统宿主替换 |
+| Mochi Markdown、Material 适配、图标 | mochi-markdown、mochi-material3、mochi-icons | 按具体用法添加可选依赖，检查目标源码集 |
+| Miuix 基础控件 | miuix-ui | 主题、窗口或 Overlay 宿主、返回行为 |
+| Miuix 偏好设置 | miuix-preference | 行与尾部控件共享一次变更，避免双触发 |
+| Miuix 玻璃组件 | miuix-glass | 确认背景来源和实底回退，检查滚动性能 |
 
-同一状态在浅色、深色、高对比下分别指定取值。先改语义角色，只有个别组件确有差异时再加局部变量。主题切换保留输入、选中项和焦点。项目在 `components/tokens.json` 维护浅深主题。构建时写入 Web 变量和 Compose 主题。组件里的独立配色需逐项映射到语义角色。
+### Mochi 开关
 
-## 示例流程 · 保存草稿
+```kotlin
+import androidx.compose.runtime.Composable
+import design.ui.DesignTheme
+import ui.feice.mochi.basic.MochiSwitch
 
-| 状态 | 界面 | 用户可以做什么 |
-|---|---|---|
-| 未修改 | 显示上次保存时间 | 编辑正文 |
-| 已修改 | 显示“保存草稿” | 提交或撤销编辑 |
-| 保存中 | 保留按钮位置，标记忙碌并播报“正在保存” | 继续编辑。请求只携带提交时的快照 |
-| 写入成功 | 只标记已确认的版本 | 若期间又有输入，继续显示“有未保存的更改” |
-| 结果未知 | 显示“正在确认保存结果” | 查询状态，保留本地草稿 |
-| 写入失败 | 在原位显示原因和重试入口 | 修改后重试，焦点留在操作区 |
+@Composable
+fun BackupSwitch(dark: Boolean, checked: Boolean, busy: Boolean, change: (Boolean) -> Unit) {
+    DesignTheme(dark = dark) {
+        MochiSwitch(checked = checked, enabled = !busy, onCheckedChange = change)
+    }
+}
+```
 
-浏览交互示例。把演示中的计时器换成真实请求。模拟连续提交、断网、返回、响应乱序，逐一核对记录与按钮文字。
+在界面根部提供一次主题。调用方读取设置并持有 checked，持久化期间传入 busy。整行点击时将控件和可见标签合并为一个有名称的可操作目标。具体参数见开关示例。
 
-## 视觉取舍
+### Miuix 三态复选框
 
-- 阅读页先确定正文字宽和字形。目录退到侧栏，窄屏折叠为可返回的目录。工具页优先给内容留连续空间，筛选和批量操作靠近列表。营销页的主图要能展示实际产品结果。
-- 同一内容只保留一个标题和一个主入口。先用留白、对齐和字重表达归属。去掉边框后仍能分组，就省去那层卡片。装饰编号只用于有顺序的步骤。
-- 品牌图形从产品对象提取轮廓。把图标放到实际工具栏尺寸检查明暗背景、笔画和重心。插画、横幅与界面文字分别布局，缩窄时保留关键对象和主操作。
-- 玻璃材质用于需要显示下层空间关系的浮动工具。滚动到最亮、最暗、最复杂的背景逐一检查文字。降低透明度、强制颜色或模糊不可用时，切换实色表面和清晰边界。
-- 组件按容器可用宽度重排。用最长译文和放大文字决定换行点。窄屏先移动次操作，再把多栏转成单栏。切换时不得重建输入节点或丢失光标。
-- 进入和退出围绕同一来源。位移动画可中断，连续触发从当前位置反向。减少动效时直接显示结果，保留必要的状态提示。移除持续吸引注意力的装饰动画。
+```kotlin
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.state.ToggleableState
+import top.yukonga.miuix.kmp.basic.Checkbox
 
-## 不同任务怎样选风格
+@Composable
+fun SelectAll(visible: Set<Long>, selected: Set<Long>, update: (Set<Long>) -> Unit) {
+    val count = visible.count { it in selected }
+    val state = when (count) {
+        0 -> ToggleableState.Off
+        visible.size -> ToggleableState.On
+        else -> ToggleableState.Indeterminate
+    }
+    Checkbox(state = state, enabled = visible.isNotEmpty(), onClick = {
+        update(if (state == ToggleableState.On) selected - visible else selected + visible)
+    })
+}
+```
 
-| 场景 | 排版、色彩与密度 | 何时放弃这个方案 |
-|---|---|---|
-| 长文和文档 | 正文保持均匀行距，小标题沿同一轴线。链接带下划线，窄窗目录折叠 | 读者反复横向移动，或放大后找不到当前章节 |
-| 频繁录入 | 标签、错误和单位靠近字段，布局随容器由双列转单列，主动作在输入顺序末尾 | 视觉列顺序与键盘焦点错位，或软键盘遮住错误 |
-| 比较大量记录 | 数字用等宽数字字形，单位放表头，筛选条件可见。选中状态有形状标记 | 用户需要反复打开详情才能比较主要字段 |
-| 创作与媒体 | 保持画布中性，选中轮廓与素材颜色独立，前景工具可收起 | 工具层遮住选区，或调色后界面与素材混淆 |
-| 新功能介绍 | 一张展示结果的主图搭配一句任务说明，保留试用入口和退出路径 | 图片裁切后丢失操作对象，或说明挡住已有任务 |
+在 Miuix 主题下调用。半选由当前可见集合推导。点击半选补齐本页，点击全选只清空本页。隐藏项单独计数，操作前显示范围。基础复选框 · 偏好设置行
 
-## 数据、排版与图标
+两个生成的 DesignTheme 入口映射 primary、onPrimary、page、ink。其他主题角色按各库资源配置。在仓库根目录运行 `npm run build` 后，从 components/compose 运行 `./gradlew compileComponents`，Windows 使用 `.\gradlew.bat compileComponents`。此任务验证桌面编译。各移动平台和宿主需分别运行。
 
-- 数值、百分比和货币使用相同精度规则。排序按原值，展示四舍五入时保留精确值的访问路径。折线图缺测处断线，条形图标出基线。窄屏用直接标注或明细表替换遮挡数据的长图例。
-- 先搭一对标题和正文字体。以中文、英文、数字、货币、标点连排验收基线。字体加载失败要能用系统回退完整显示。同一行的中英文按共同基线对齐。
-- 在可点击图标与装饰图形之间明确语义。按钮保留名称，图标从读屏树隐藏。选中和未选中共享外接框，增加笔画或填充时保持视觉重心。
-- 首屏图片提前给出长宽比。骨架与最终内容保持同一排版，提交时就地更新结果。大列表只挂载窗口附近内容，移出窗口的焦点项需保留到焦点转移。
-- 在浅深主题分别给选中、悬停、按下、键盘焦点和错误绘制样例。组合态允许同时出现。错误用文字说明，选中用勾选表达，外圈留给焦点。
+## 交付一条新记录
 
-## 规则来源与冲突
+条目登记 id、source、platform、group、title、tags、path、base 和 description。路径相对 components，ID 唯一且长期稳定。Web 附带依赖与状态说明，Compose 用法注明模块、导入、参数、回调和适用平台。保留来源与许可，更新来源清单。
 
-同内容技能按一份处理。无障碍、真实操作结果、平台输入约定优先。风格建议只在产品有对应需求时采用。
-
-| 技能 | 落到规范中的做法 |
-|---|---|
-| product-ui、apple-design | 跨端核对任务结果，原生导航和返回遵循宿主，区分观测与推断 |
-| design、brand、banner-design | 标志缩小复验、品牌语气、跨比例裁切与焦点安全区 |
-| design-system、ui-designer | 基础值映射到语义再到控件，成对维护前景与底色 |
-| frontend-design、frontend-design-studio、huashu-design | 用真实内容试排，缩略检查首要对象，成对比较关键状态 |
-| oil-ui、ui-ux-pro-max | 依据页面任务调整密度，检查表单、图表、导航与异常恢复 |
-| responsive-design、frontend-spec | 容器断点、流式字号、语义结构和本地化换行 |
-| liquid-glass、ui-styling | 先选交互语义，再配材质与主题，保留关闭路径和系统降级 |
+构建自动刷新分类清单。直接修改生成表格会在下次构建时被覆盖。新增类别先补充 tests/usage.py 中的选型和验收规则。检查两个实例并排、空值、最长文本、焦点叠加选中、禁用、网络失败、反复挂载和卸载。按实际复现记录测试范围。
