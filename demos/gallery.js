@@ -91,7 +91,7 @@ function start() {
   $('#prev').innerHTML = icon('left')
   $('#next').innerHTML = icon('right')
   selectSection(platform === 'android' ? 'albums' : 'photos')
-  if (platform === 'macos') openPhoto(0)
+  if (platform === 'macos') openPhoto(0, false)
 }
 
 function albumButtons() {
@@ -171,7 +171,7 @@ function render() {
 for (const parent of [sections, tiles]) {
   parent.onclick = event => {
     const button = event.target.closest('button')
-    if (!button) return
+    if (!button || button.closest('.empty')) return
     const {id, section, album} = button.dataset
     if (id !== undefined) openPhoto(Number(id))
     else {
@@ -188,15 +188,15 @@ filters.onclick = event => {
   render()
 }
 
-function openPhoto(id) {
-  opener = document.activeElement
+function openPhoto(id, focus = true) {
+  opener = tiles.querySelector(`[data-id="${id}"]`)
   library.hidden = true
   viewer.hidden = false
   showDetails(platform === 'macos')
   $('#strip').innerHTML = results.map(p =>
     `<button aria-label="${p.title}" data-id="${p.id}"><img src="${p.src}" alt=""></button>`).join('')
   displayPhoto(id)
-  $('#back').focus({preventScroll:true})
+  if (focus) $('#back').focus({preventScroll:true})
 }
 
 function displayPhoto(id) {
@@ -208,7 +208,11 @@ function displayPhoto(id) {
   $('.bar strong').textContent = p.title
   $('#details').innerHTML = `<h2>照片信息</h2><h3>${p.title}</h3><p>${p.alt}</p>
     <dl><dt>相册</dt><dd>${p.album}</dd><dt>格式</dt><dd>WebP</dd>
-    <dt>尺寸</dt><dd>504 × 333</dd></dl>`
+    <dt>尺寸</dt><dd id="size"></dd></dl>`
+  $('#photo').onload = event => {
+    const {naturalWidth, naturalHeight} = event.target
+    $('#size').textContent = naturalWidth + ' × ' + naturalHeight
+  }
   for (const tile of $('#strip').children) tile.setAttribute('aria-current', Number(tile.dataset.id) === id)
   $('#strip [aria-current=true]').scrollIntoView({block:'nearest', inline:'nearest'})
   $('#prev').disabled = $('#next').disabled = results.length < 2
@@ -237,7 +241,7 @@ $('#back').onclick = () => {
   viewer.hidden = true
   library.hidden = false
   render()
-  const target = tiles.querySelector(`[data-id="${opener.dataset.id ?? current}"]`) ||
+  const target = tiles.querySelector(`[data-id="${opener.dataset.id}"]`) ||
     tiles.querySelector('button') || $('#sort')
   target.focus()
 }

@@ -6,6 +6,31 @@
 
 **组件源码**　[Web](components/web) · [Compose](components/compose) · [中文用法](components/usage) · [组件索引](components/registry.json) · [设计变量](components/tokens.json)
 
+## 四个平台的页面 Demo
+
+同一组风光照片，四种浏览方式。下载仓库后，用浏览器打开 [demos/index.html](demos/index.html)，在顶部切换平台。可以搜索“雪峰”、打开照片、点亮爱心，再到「个人收藏」查看结果。收藏在本次页面内跨平台共享，刷新后恢复示例数据。
+
+### Windows · 图库
+
+左侧切换相册，顶部搜索，筛选后可以在网格和列表之间切换。打开照片后，用左右方向键翻页，按 Esc 返回。
+
+![Windows 浅色图库，左侧相册导航，右侧按山野、水岸和草木筛选九张照片](demos/previews/windows.webp)
+
+### iOS 与 Android · 从照片或相册进入
+
+| iOS · 图库 | Android · 相册 |
+| :---: | :---: |
+| ![iOS 图库，今日精选大图下方是照片网格，底部为标签栏](demos/previews/ios.webp) | ![Android 相册，双列封面显示相册名称和照片数，底部导航突出当前页](demos/previews/android.webp) |
+| 点开「今日精选」查看大图，也可以从下方缩略图进入。 | 选择相册后浏览组内照片，底部导航可直接切换到收藏。 |
+
+### macOS · 照片详情
+
+深色画布突出当前照片，底部胶片条用于切换照片。右上角的信息按钮可以收起或展开侧栏，查看相册、格式与尺寸。
+
+![macOS 深色照片查看器，中央显示雪峰，右侧为照片信息，底部是缩略图](demos/previews/macos.webp)
+
+四个页面均为 Web 交互原型，使用 AI 生成的风光图。筛选与收藏分别改编自 [Lucian 292](components/web/sections/lucian-292-filter-and-reflow-gallery.html) 和 [Lucian 022](components/web/selection/lucian-022-heart-burst-like.html)，浅深色取自[设计变量](components/tokens.json)。[查看页面实现](demos/gallery.js) · [对照平台与宿主规则](docs/个人UI设计规范.md#平台与宿主)
+
 ## 从一次保存操作开始
 
 保存草稿时，用户可能在上一次请求返回前继续输入。先读[保存草稿的状态表](docs/组件选型.md)，再对照 [Web 按钮源码](components/web/buttons/lucian-001-liquid-glass-button.html)，把计时器替换为真实请求。请求成功时只确认提交时的版本，保留之后的编辑。
