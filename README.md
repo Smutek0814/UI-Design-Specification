@@ -1,16 +1,16 @@
 # 个人 UI 设计规范与组件库
 
-这套规范把界面设计、组件实现和验收放在一起。可以从一项操作查起，选好控件，试用交互，再把对应源码接入 Web 或 Kotlin Compose 项目。
+这套规范把界面设计、组件实现和验收放在一起。可以从一项操作查起，选好控件，核对状态和边界条件，再把源码接入 Web 或 Kotlin Compose 项目。
 
-**在线阅读**　[设计规范](docs/个人UI设计规范.md) · [视觉方法](docs/视觉设计方法.md) · [设计案例](docs/外部设计案例.md) · [组件选型](docs/组件选型.md)
+**设计规范**　[通用规则](docs/个人UI设计规范.md) · [视觉方法](docs/视觉设计方法.md) · [设计案例](docs/外部设计案例.md) · [组件选型](docs/组件选型.md)
 
-**离线使用**　下载并解压项目，或克隆仓库。双击 `docs/index.html` 阅读规范，双击 `docs/components.html` 搜索和预览组件。仓库已包含构建好的页面，浏览时无需安装开发工具。
+**组件源码**　[Web](components/web) · [Compose](components/compose) · [中文用法](components/usage) · [组件索引](components/registry.json) · [设计变量](components/tokens.json)
 
 ## 从一次保存操作开始
 
-以“保存草稿”为例，打开组件库，搜索 `lucian-001`，可以看到按钮如何从可点击切换到加载和完成状态。在“源码”中可复制 HTML、样式、调用代码或独立预览页。想查看原生实现，搜索 `mochi-components-button` 或 `miuix-basic-button`，再从源码菜单打开对应的 Kotlin 文件。
+保存草稿时，用户可能在上一次请求返回前继续输入。先读[保存草稿的状态表](docs/组件选型.md)，再对照 [Web 按钮源码](components/web/buttons/lucian-001-liquid-glass-button.html)，把计时器替换为真实请求。请求成功时只确认提交时的版本，保留之后的编辑。
 
-接入产品时，把示例计时器换成实际保存请求。试着在保存期间继续编辑，再让上一次请求返回。界面应只确认已经写入的版本，并保留后续修改。[组件选型](docs/组件选型.md)里的“保存草稿”示例列出了每一步的反馈与恢复方式。
+Compose 项目可以从[Mochi 按钮用法](components/usage/mochi/components/button.md)或[Miuix 按钮用法](components/usage/miuix/basic/button.md)开始，按宿主选择实现。
 
 ## 设计规范
 
@@ -34,9 +34,15 @@
 
 [Web 源码](components/web)按用途分类，[Compose 源码](components/compose)按模块和平台组织。[中文用法](components/usage)与实现通过索引关联。每条记录的 `id` 用于检索和调用，`path` 指向 `components/` 下的可编辑文件。
 
+### LeiBox 本机源码
+
+本机扩展增加 120 项组件，合计 4,538 项。在 `components/leibox/registry.json` 按名称或框架查找，`path` 相对于 `components/`，`entry` 指向组件入口。各组件的 `reference.json` 记录依赖和使用条件。
+
+根据[上游许可](https://github.com/leishifu666/LeiBox/blob/main/LICENSE.md)，这 120 项仅供本机使用，公开仓库和分发包包含上表中的 4,418 项。
+
 ### 在 Web 页面调用
 
-把 [docs/components](docs/components) 整个目录复制到目标 HTML 文件旁边，保留目录内的相对路径。下面的代码会在容器中显示一个浅色按钮，将 `light` 改为 `dark` 可切换深色主题。
+在根目录执行 `npm run build`，将 `dist/components/` 整个目录复制到目标页面旁，保留相对路径。下面的代码会在容器中显示一个浅色按钮，将 `light` 改为 `dark` 可切换深色主题。
 
 ```html
 <div id="save" style="height: 360px"></div>
@@ -46,9 +52,9 @@
 </script>
 ```
 
-等待 `DesignUI.ready` 完成后，调用 `DesignUI.list()` 查询 ID 和平台。`await DesignUI.read(id)` 返回文件路径与源码的映射。预览与业务接入共用 [Web 入口](components/web/index.js)。
+等待 `DesignUI.ready` 完成后，调用 `DesignUI.list()` 查询 ID 和平台。挂载和读取组件的实现见 [Web 入口](components/web/index.js)。
 
-`mount` 在隔离的 iframe 中运行示例，限制外部请求、表单提交和跨窗口操作。依赖远程字体或图片的示例可能缺少资源。要绑定业务事件，可从源码菜单取得原始片段和配套 CSS，在产品内接入数据与回调。
+在产品里绑定业务事件时，使用 `await DesignUI.read(id)` 读取原始片段和配套 CSS，在宿主中接入数据与回调。 `mount` 使用独立的 iframe，依赖外部图片或字体的组件需要产品提供对应资源。
 
 ### 在 Compose 中调用
 
@@ -73,7 +79,7 @@ Windows 下在项目根目录运行以下命令，编译 Mochi 和 Miuix 的桌�
 .\components\compose\gradlew.bat -p components/compose compileComponents
 ```
 
-组件页提供 Compose 用法与 Kotlin 源码。原生界面需要在对应的 Compose 应用中运行。桌面编译已通过，移动端真机、系统读屏与原生交互仍待验证。
+[中文用法](components/usage)按库和控件分类。原生界面需要在对应的 Compose 应用中运行。桌面编译已通过，移动端真机、系统读屏与原生交互仍待验证。
 
 ## 修改规范和组件
 
@@ -85,30 +91,26 @@ Windows 下在项目根目录运行以下命令，编译 Mochi 和 Miuix 的桌�
 | 浅深主题的主色、前景、背景和焦点色 | [components/tokens.json](components/tokens.json) |
 | 组件 ID、分类、关键词和源码位置 | [components/registry.json](components/registry.json) |
 
-修改设计变量后，构建脚本会更新 Web 预览和两个 Compose 模块的 `DesignUI.kt`。新增组件时请登记唯一 ID，并按[贡献说明](CONTRIBUTING.md)记录来源、依赖与边界条件。
+修改设计变量后，构建脚本会更新 Web 组件样式和两个 Compose 模块的 `DesignUI.kt`。新增组件时请登记唯一 ID，并按[贡献说明](CONTRIBUTING.md)记录来源、依赖与边界条件。
 
 ## 使用项目技能
 
-将 [product-ui.zip](docs/product-ui.zip) 内的 `product-ui` 目录解压到目标仓库的 `.agents/skills/` 或 `.claude/skills/`。技能包含通用规范、视觉方法、组件选型、交互验证与静态页面检查脚本。[查看技能入口](.agents/skills/product-ui/SKILL.md)
+将 [product-ui](.agents/skills/product-ui) 目录复制到目标仓库的 `.agents/skills/` 或 `.claude/skills/`。技能包含通用规范、视觉方法、组件选型、交互验证与静态页面检查脚本。[查看技能入口](.agents/skills/product-ui/SKILL.md)
 
 ## 本地维护
 
-页面构建需要 Python 和 Node.js。浏览器检查另需 Python Playwright、本机 Edge 和 Chrome。以下命令都在项目根目录执行。
+只阅读规范或查看源码时，可直接打开 Markdown 和对应的组件目录。构建需要 Python 和 npm。浏览器测试还需安装 Python Playwright 和 Edge。
 
 ```sh
-npm ci
-npm run build
-python -X utf8 tests/sync.py
 npm test
+python -X utf8 tests/sync.py
 python -X utf8 tests/skill_checks.py
 ```
 
-- `npm run build` 从组件源码生成离线模块、主题入口和规范页面。修改生成文件时，请回到上表中的源文件编辑。
-- `tests/sync.py` 同步两份项目技能并生成独立技能包。
-- `npm test` 核对索引、源码与离线模块，检查本地链接、窗口宽度、键盘选择和部分示例交互。交互测试采用抽样方式。
-- `tests/skill_checks.py` 检验技能目录、压缩包内容和页面检查脚本的通过与失败用例。
-
-需要分发时，执行 `python -X utf8 tests/package.py` 在根目录生成 `UI-Design-规范与组件库.zip`。该文件包含规范、组件源码、构建脚本和离线页面，已从 Git 跟踪范围排除。
+- `npm run build` 生成 `dist/components/` 下的可调用模块，并同步两个 Compose 主题入口。
+- `npm test` 先构建，再核对索引、源码、规范链接，抽查组件挂载、主题与交互。
+- `tests/sync.py` 将规范同步到两份项目技能。`tests/skill_checks.py` 检查内容一致性和验收脚本。
+- `python -X utf8 tests/package.py` 按需打包规范、组件源码、项目技能和构建脚本。
 
 ## 来源与许可
 

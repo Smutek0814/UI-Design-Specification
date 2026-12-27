@@ -35,7 +35,7 @@ kotlin {
 
 ### 维护
 
-- 统一颜色改 [tokens.json](../tokens.json)，回到项目根目录执行 `npm run build`。构建脚本会更新两份入口和离线示例。
+- 统一颜色改 [tokens.json](../tokens.json)，回到项目根目录执行 `npm run build`。构建脚本会更新两个模块的主题入口。
 - 调整控件行为时直接编辑相应模块的 Kotlin 文件。多平台共用部分放在 commonMain，平台差异在各目标的源码集中实现。
 - 调用其他模块前，先查当前模块的 `build.gradle.kts` 和目标平台。主题、按钮以外的原生 API 保留各自的包名和签名。
 - 本项目移除了演示应用、商店发布入口、演示基线生成依赖。Windows 原生扩展需另备工具链。依赖下载、Android 编译和本地 SDK 仍由 Gradle 管理。

@@ -1,21 +1,16 @@
 from pathlib import Path
-import tempfile, subprocess, sys, json, zipfile, re
+import tempfile, subprocess, sys, json, re
 root=Path(__file__).resolve().parents[1]
 with tempfile.TemporaryDirectory() as d:
     folder=Path(d)
-    with zipfile.ZipFile(root/'docs/product-ui.zip') as package:
-        assert set(package.namelist())=={
-            'product-ui/'+p for p in ['SKILL.md','LICENSE','NOTICE.md','references/core.md','references/components.md',
-                                     'references/visual.md','references/behavior.md','scripts/inspect_ui.py']
-        }
-        for name in ['LICENSE','NOTICE.md']:
-            assert package.read('product-ui/'+name)==(root/name).read_bytes()
-        for file in package.namelist():
-            assert not Path(file).is_absolute() and '..' not in Path(file).parts and file.startswith('product-ui/')
-            for flavor in ['.agents','.claude']:
-                assert (root/flavor/'skills'/file).read_bytes()==package.read(file)
-        package.extractall(folder)
-    skill=folder/'product-ui'
+    skill=root/'.agents/skills/product-ui'
+    other=root/'.claude/skills/product-ui'
+    def contents(folder):
+        return {p.relative_to(folder):p.read_bytes() for p in folder.rglob('*')
+                if p.is_file() and '__pycache__' not in p.parts}
+    assert contents(skill)==contents(other)
+    for name in ['LICENSE','NOTICE.md']:
+        assert (skill/name).read_bytes()==(root/name).read_bytes()
     for link in re.findall(r'\]\(([^)]+)\)',(skill/'SKILL.md').read_text(encoding='utf8')):
         assert (skill/link).is_file(),link
     fixture=folder/'broken.html'
@@ -27,6 +22,7 @@ with tempfile.TemporaryDirectory() as d:
     small,wide=run(fixture,1)
     assert small=={'missing-title','missing-language','duplicate-id','unnamed-button','page-overflow','javascript-error'},small
     assert wide==small-{'page-overflow'}
-    for page in ['index.html','视觉设计方法.html','组件选型.html','components.html']:
-        assert run(root/'docs'/page,0)==[set(),set()]
-print('PASS skill · 3 distributions, offline links, 6 negative conditions, 4 clean pages x 2 widths')
+    valid=folder/'valid.html'
+    valid.write_text('<!doctype html><html lang="zh"><title>保存</title><body><button>保存</button></body></html>',encoding='utf8')
+    assert run(valid,0)==[set(),set()]
+print('PASS skill · 2 copies, links, positive and negative fixtures')

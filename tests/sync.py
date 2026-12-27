@@ -1,6 +1,5 @@
 from pathlib import Path
 import re
-import zipfile
 
 docs = Path("docs")
 for folder in (".agents", ".claude"):
@@ -11,7 +10,3 @@ for folder in (".agents", ".claude"):
         text = (docs / (name+".md")).read_text(encoding="utf-8-sig")
         text = re.sub(r"\[([^\]]+)\]\(\..*?\)",r"\1",text)
         (skill / "references" / (reference+".md")).write_text(text,encoding="utf8",newline="\n")
-with zipfile.ZipFile(docs/"product-ui.zip","w",8) as package:
-    for path in sorted(Path(".agents/skills/product-ui").rglob("*")):
-        if path.is_file() and "__pycache__" not in path.parts:
-            package.write(path,path.relative_to(".agents/skills"))

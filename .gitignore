@@ -25,3 +25,7 @@ Thumbs.db
 /UI-Design-v*.zip
 docs/evidence/candidate-*.png
 docs/evidence/wide-review.png
+/dist/
+
+# 本机专用组件
+/components/leibox/

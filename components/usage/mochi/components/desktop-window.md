@@ -51,7 +51,7 @@ fun main() = application {
     var railIndex by remember { mutableIntStateOf(0) }
     val subStack = remember { mutableStateListOf<String>() }
     val railItems = persistentListOf(
-        MochiTabItem("工作台") { tint -> MochiLucideIcon("house", null, tint = tint) },
+        MochiTabItem("首页") { tint -> MochiLucideIcon("house", null, tint = tint) },
         MochiTabItem("资源库") { tint -> MochiLucideIcon("folder", null, tint = tint) },
     )
     val breadcrumbs = remember(railIndex, subStack.size) {
@@ -127,7 +127,7 @@ fun main() = application {
 
 ## 桌面一体式顶栏导航（MochiDesktopTopBar）
 
-`MochiDesktopTopBar` 将页面层级导航与窗口控制融合进单条顶栏，适合带有多级子页跳转与常驻侧栏的桌面工具、启动器与工作台应用：
+`MochiDesktopTopBar` 将页面层级导航与窗口控制融合进单条顶栏，适合带有多级子页跳转与常驻侧栏的桌面工具和文件管理应用：
 
 - **返回按钮**：可以返回时自动出现在左上角。进入较深的页面后，可以设置 `canNavigateHome = true` 显示直接回到首页的按钮。
 - **层级面包屑与模糊标题**：传入 `breadcrumbs` 时自动渲染祖先层级与当前页标题，切换层级时通过 `MochiBlurText` 执行高斯模糊交叉淡入；传入 `onBreadcrumbClick` 后祖先节点可点击直达对应层级，且自动排除在系统拖拽命中区外。

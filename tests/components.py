@@ -1,4 +1,4 @@
-"""从项目组件源码构建离线文档和公共 Web 接口。"""
+"""从组件源码和设计变量生成 Web 模块与 Compose 主题入口。"""
 from pathlib import Path
 from collections import defaultdict
 import json
@@ -7,8 +7,8 @@ import shutil
 
 root = Path(__file__).resolve().parents[1]
 src = root / 'components'
-out = root / 'docs/components'
-out.mkdir(exist_ok=True)
+out = root / 'dist/components'
+out.mkdir(parents=True, exist_ok=True)
 chunks = out / 'modules'
 chunks.mkdir(exist_ok=True)
 tokens = json.loads((src/'tokens.json').read_text(encoding='utf8'))
