@@ -7,7 +7,7 @@
 }
 * {box-sizing:border-box}
 [hidden] {display:none !important}
-body {margin:0; background:#edf1f6}
+body {margin:0; background:#edf1f6; color:var(--ink)}
 button,input {font:inherit; color:inherit; border:none}
 button {background:none; padding:0; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; min-height:44px; min-width:44px; border-radius:7px}
 button:hover {background:#8497a31a}
@@ -48,8 +48,7 @@ h1 {font-size:1.9rem; letter-spacing:-.035em}
 .tiles {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
 .tiles button {position:relative; overflow:hidden; aspect-ratio:1.58; width:100%}
 .tiles img {width:100%; height:100%; object-fit:cover}
-.tiles button:focus-visible,#strip button:focus-visible {outline:3px solid white; box-shadow:inset 0 0 0 6px var(--primary)}
-.tiles button:focus-visible img,#strip button:focus-visible img {z-index:-1}
+.tiles button:focus-visible,#strip button:focus-visible {outline:3px solid white; box-shadow:0 0 0 3px var(--primary)}
 .tiles svg,.feature {position:absolute; color:white; filter:drop-shadow(0 1px 3px #0008)}
 .tiles svg {right:10px; bottom:10px; fill:white}
 .meta {display:none}
@@ -77,6 +76,7 @@ small {color:var(--muted)}
 .windows .title {position:relative}
 .windows .filters {margin-top:18px}
 .windows #count {margin:16px 0 10px}
+.windows .tiles:not(.list,.albums) button[data-id] {aspect-ratio:1.7}
 
 .macos {--page:#202124; --ink:#e6efec; --primary:#77e3be; --on-primary:#121919; --muted:#b8babe; --soft:#303135; --line:#ffffff23; --selected:#305449}
 .macos #stage {background:linear-gradient(145deg,#f4c3b3,#af96be 47%,#546d98)}
@@ -140,7 +140,8 @@ dd {margin:0; text-align:right}
 .ios #sections [aria-current=page] {color:#0865ce}
 .ios #sections [aria-current=page] svg {stroke-width:2.5}
 .ios #count {margin:4px 0 18px}
-.ios .featured:not(.list) button:first-child {grid-column:1/-1; aspect-ratio:1.29; border-radius:20px; margin-bottom:14px}
+.ios .featured:not(.list) {grid-template-columns:repeat(4,minmax(0,1fr))}
+.ios .featured:not(.list) button:first-child {grid-column:1/-1; aspect-ratio:1.13; border-radius:20px; margin-bottom:14px}
 .ios .featured:not(.list) button:first-child::after {content:""; position:absolute; inset:40% 0 0; background:linear-gradient(transparent,#000a)}
 .ios .feature {z-index:1; bottom:18px; left:20px; text-align:left; font-weight:600; font-size:14px}
 .ios .feature b {display:block; font-size:26px; margin-top:3px}
@@ -170,9 +171,9 @@ dd {margin:0; text-align:right}
   .desktop #details {width:190px; padding:12px}
 }
 @media (max-width:680px) {
-  #stage {padding:0; min-height:0}
-  main, .mobile main, .macos main {border-radius:0; box-shadow:none; height:calc(100dvh - 72px)}
-  .mobile .status,.caption,.lights,.macos .bar::before,.desktop #sections h2,.desktop #sections [data-album] {display:none}
+  .desktop #stage {padding:0; min-height:0}
+  .desktop main {border-radius:0; box-shadow:none; height:calc(100dvh - 72px)}
+  .caption,.lights,.macos .bar::before,.desktop #sections h2,.desktop #sections [data-album] {display:none}
   .desktop #library {grid-template-columns:100%; grid-template-rows:auto auto minmax(0,1fr)}
   .desktop #sections {display:flex; padding:4px; justify-content:space-evenly}
   .desktop header {padding:0 10px; justify-content:space-between}
@@ -181,6 +182,11 @@ dd {margin:0; text-align:right}
   .desktop #details {width:100%; max-height:30dvh}
   .desktop #details h3 {margin:6px 0}
   .desktop .filters button {padding:0 12px}
+}
+@media (max-width:440px) {
+  .mobile #stage {padding:0; min-height:0}
+  .mobile main {border-radius:0; box-shadow:none; height:calc(100dvh - 72px)}
+  .mobile .status {display:none}
 }
 @media (prefers-reduced-motion:no-preference) {
   #like[aria-pressed=true] svg {animation:beat .4s ease}

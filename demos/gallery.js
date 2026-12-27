@@ -141,7 +141,8 @@ function render() {
   if (showAlbums) {
     tiles.innerHTML = albumButtons()
     if (platform === 'android' && favorites.size) {
-      const cover = photos[favorites.values().next().value]
+      const cover = photos[[...favorites].at(-1)]
+      $('#count').textContent = '4 个相册'
       tiles.insertAdjacentHTML('beforeend', `<button data-section="heart"><img src="${cover.src}" alt="">
         <span>个人收藏</span><small>${favorites.size}</small></button>`)
     }
