@@ -73,6 +73,20 @@ for doc in [*guides, *docs.parent.glob('*.md'), *docs.glob('*.md'), src/'compose
         if not url.scheme and url.path:
             assert (doc.parent/unquote(url.path)).exists(),(doc.name,link)
 
+# 检查原生入口、组件依赖和随包媒体。
+demo = docs.parent / 'demos'
+android = (demo / 'android/src/main/java/gallery/field/PlayerActivity.kt').read_text(encoding='utf8')
+apple = (demo / 'apple/Sources/FieldNotes.swift').read_text(encoding='utf8')
+windows = (demo / 'windows/MainWindow.xaml.cs').read_text(encoding='utf8')
+assert 'WindowBottomSheet(' in android and 'Slider(' in android and 'MediaPlayer()' in android
+assert 'AVAudioPlayer(contentsOf:' in apple and 'MPVolumeView' in apple
+assert 'MediaPlayer' in windows and 'Wpf.Ui.Controls.FluentWindow' in windows
+for n in range(3):
+    for ext in ('mp3', 'jpg'):
+        assert (demo / 'media' / f'{n}.{ext}').stat().st_size > 0
+for preview in ('android', 'windows'):
+    assert (demo / 'previews' / f'{preview}.webp').is_file()
+
 with TemporaryDirectory() as temp, sync_playwright() as tool:
     browser=tool.chromium.launch(channel='msedge')
     page=browser.new_page()

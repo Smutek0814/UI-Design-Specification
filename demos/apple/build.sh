@@ -13,13 +13,13 @@ xcodebuild -project FieldNotes.xcodeproj -scheme "$target" -destination "$destin
 cd build
 if [[ "$target" == FieldNotes ]]; then
   mkdir -p Payload
-  ditto Products/Release-iphoneos/FieldNotes.app Payload/FieldNotes.app
+  ditto Build/Products/Release-iphoneos/FieldNotes.app Payload/FieldNotes.app
   test -x Payload/FieldNotes.app/FieldNotes
-  test "$(find Payload/FieldNotes.app/photos -name '*.webp' | wc -l)" -eq 9
-  lipo -verify_arch arm64 Payload/FieldNotes.app/FieldNotes
+  test "$(find Payload/FieldNotes.app/media -name '*.mp3' | wc -l)" -eq 3
+  lipo Payload/FieldNotes.app/FieldNotes -verify_arch arm64
   plutil -lint Payload/FieldNotes.app/Info.plist
   ditto -c -k --keepParent Payload FieldNotes.ipa
 else
-  codesign --force --deep --sign - Products/Release/FieldNotesMac.app
-  ditto -c -k --keepParent Products/Release/FieldNotesMac.app FieldNotesMac.zip
+  codesign --force --deep --sign - Build/Products/Release/FieldNotesMac.app
+  ditto -c -k --keepParent Build/Products/Release/FieldNotesMac.app FieldNotesMac.zip
 fi

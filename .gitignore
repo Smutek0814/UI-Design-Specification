@@ -26,3 +26,9 @@ Thumbs.db
 docs/evidence/candidate-*.png
 docs/evidence/wide-review.png
 /dist/
+
+demos/windows/bin/
+demos/windows/obj/
+demos/apple/*.xcodeproj/
+
+*.hprof

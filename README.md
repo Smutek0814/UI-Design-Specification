@@ -39,27 +39,23 @@ Web 项目在仓库根目录执行 `npm run build`，把 `dist/components/` 放�
 
 Compose 项目在 [Gradle 工程](components/compose/README.md)中选择一套主题入口，再按[接入示例](docs/组件选型.md)给开关或复选框传入业务状态和回调。
 
-## 四端相册 Demo
+## 余音 · 四端原生播放器
 
-下载仓库后打开 [demos/index.html](demos/index.html)。在图库中搜索「雪峰」，进入详情切换收藏，再换一个平台查看「个人收藏」。四种布局在页面内共享收藏，刷新后恢复示例数据。
+三首 AI 生成的试听曲，三张独立封面。选择曲目后背景随封面换色，拖动进度条可以从指定位置继续听。素材随应用打包，支持离线播放。
 
-### Windows · 按内容查找
-
-导航确定相册，顶部输入框搜索，筛选条切换风景类别。网格下方显示名称与分组，列表模式适合逐条核对。
-
-![Windows 的相册导航与三列照片网格](demos/previews/windows.webp)
-
-| iOS · 先看一张作品 | Android · 先选一组照片 |
+| Android · 模拟器截图 | Windows · WPF 窗口截图 |
 | :---: | :---: |
-| ![iOS 精选照片和下方图注及缩略图](demos/previews/ios.webp) | ![Android 宽幅相册封面和分组入口](demos/previews/android.webp) |
+| <img src="demos/previews/android.webp" width="310" alt="Android 播放界面，落日人像封面与暖橙色播放控制"> | <img src="demos/previews/windows.webp" width="760" alt="Windows 桌面播放器，左侧封面，右侧进度、控制与队列"> |
+| 点右上角的队列图标换歌。 | 右侧直接选择曲目，进度条支持点击定位和拖动。 |
 
-### macOS · 对照细节
+| 平台 | 工程入口 | 实际使用的控件与播放引擎 |
+|---|---|---|
+| Android | [Kotlin 源码](demos/android/src/main/java/gallery/field/PlayerActivity.kt) | 仓库内 Miuix 的 Slider、IconButton、Symbol、WindowBottomSheet、Text，Android MediaPlayer |
+| iOS | [SwiftUI 播放器](demos/apple/Sources/FieldNotes.swift) | SwiftUI Slider、SF Symbols、SwiftUI 队列面板、MPVolumeView 与 AVAudioPlayer |
+| macOS | [SwiftUI 分栏窗口](demos/apple/Sources/FieldNotes.swift) | NavigationSplitView、List、Slider 与 AVAudioPlayer |
+| Windows | [WPF 窗口](demos/windows/MainWindow.xaml) | WPF UI 的 FluentWindow、TitleBar、Button，WPF Slider 与 MediaPlayer |
 
-左右键逐张切换，信息按钮展开或收起检查器，Esc 回到图库。
-
-![macOS 深色查看器、右侧检查器与胶片条](demos/previews/macos.webp)
-
-四端相册均为 Web 原型，风光图为 AI 生成素材。筛选与收藏分别改编自 [Lucian 292](components/web/sections/lucian-292-filter-and-reflow-gallery.html) 和 [Lucian 022](components/web/selection/lucian-022-heart-burst-like.html)。[页面实现](demos/gallery.js) · [平台规则](docs/个人UI设计规范.md)
+[四端运行与构建](demos/README.md) · [封面与音频](demos/media) · [Android 本地组件依赖](demos/android/settings.gradle.kts) · [Apple 构建流程](.github/workflows/gallery-apple.yml)
 
 ## 修改规范和组件
 

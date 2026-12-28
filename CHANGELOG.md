@@ -2,6 +2,10 @@
 
 ## 当前版本
 
+余音播放器替换四端浏览器相册。Android 通过 Gradle 复合构建使用仓库内的 Miuix 控件与图标。iOS 和 macOS 共用 SwiftUI 播放状态与音频，Windows 使用 .NET WPF 和 WPF UI。三张封面和三首试听音频随程序打包。预览图来自 Android 模拟器和实际 WPF 窗口。
+
+## 上一次规范重写
+
 重写通用规范、视觉方法、外部案例与组件选型。构建按索引生成 26 个 Web 分类和两份 Compose 清单。相册更新四种布局，README 加入 Galaxy、Lucian、Mochi、Miuix 的组件动图。
 
 ## 主题与构图样张
