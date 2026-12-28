@@ -1,0 +1,31 @@
+name: Native Apple gallery
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'demos/apple/**'
+      - 'demos/photos/**'
+      - '.github/workflows/gallery-apple.yml'
+permissions:
+  contents: read
+jobs:
+  gallery:
+    runs-on: macos-26
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: FieldNotes
+            file: FieldNotes.ipa
+          - target: FieldNotesMac
+            file: FieldNotesMac.zip
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: bash demos/apple/build.sh ${{ matrix.target }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: demos/apple/build/${{ matrix.file }}
+          if-no-files-found: error
