@@ -1,16 +1,16 @@
-name: Native Apple gallery
+name: Native Apple player
 on:
   workflow_dispatch:
   push:
     paths:
       - 'demos/apple/**'
-      - 'demos/photos/**'
+      - 'demos/media/**'
       - '.github/workflows/gallery-apple.yml'
 permissions:
   contents: read
 jobs:
   gallery:
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 15
     strategy:
       fail-fast: false

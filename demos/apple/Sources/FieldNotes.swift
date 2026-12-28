@@ -1,236 +1,274 @@
 import SwiftUI
-import ImageIO
+import AVFoundation
+import Combine
+#if os(iOS)
+import MediaPlayer
+#endif
 
-struct Shot: Identifiable, Hashable {
+struct Track: Identifiable {
     let id: Int
     let title: String
-    let album: String
+    let genre: String
+    let tint: Color
+    let cover: Image
 
-    static let all = [
-        Shot(id: 0, title: "雪峰初照", album: "山野"),
-        Shot(id: 1, title: "潮汐", album: "水岸"),
-        Shot(id: 2, title: "夏日山丘", album: "草木"),
-        Shot(id: 3, title: "沙脊", album: "山野"),
-        Shot(id: 4, title: "林间雾", album: "草木"),
-        Shot(id: 5, title: "静水", album: "水岸"),
-        Shot(id: 6, title: "风中花田", album: "草木"),
-        Shot(id: 7, title: "山下小屋", album: "山野"),
-        Shot(id: 8, title: "落日余晖", album: "水岸")
+    init(_ id: Int, _ title: String, _ genre: String, _ tint: Color) {
+        self.id = id
+        self.title = title
+        self.genre = genre
+        self.tint = tint
+        let url = Bundle.main.url(forResource: String(id), withExtension: "jpg", subdirectory: "media")!
+        #if os(iOS)
+        cover = Image(uiImage: UIImage(contentsOfFile: url.path)!)
+        #else
+        cover = Image(nsImage: NSImage(contentsOf: url)!)
+        #endif
+    }
+}
+
+@MainActor final class Deck: NSObject, ObservableObject, AVAudioPlayerDelegate {
+    let tracks = [
+        Track(0, "落日回声", "电子 · Afterglow", Color(red: 0.76, green: 0.23, blue: 0.09)),
+        Track(1, "蓝色潮汐", "梦幻流行 · Tides", Color(red: 0.06, green: 0.30, blue: 0.61)),
+        Track(2, "风吹过花园", "爵士 · Magnolia", Color(red: 0.32, green: 0.43, blue: 0.13))
     ]
+    @Published var index = 0
+    @Published var playing = false
+    @Published var position = 0.0
+    @Published var duration = 0.0
+    @Published var dragging = false
+    @Published var liked = Set<Int>()
+    @Published var error = false
+    private var audio: AVAudioPlayer?
+    var track: Track { tracks[index] }
 
-    var image: CGImage? {
-        guard let file = Bundle.main.url(forResource: String(id), withExtension: "webp", subdirectory: "photos"),
-              let source = CGImageSourceCreateWithURL(file as CFURL, nil) else { return nil }
-        return CGImageSourceCreateImageAtIndex(source, 0, nil)
+    override init() {
+        super.init()
+        load(0, autoplay: false)
+    }
+
+    func load(_ next: Int, autoplay: Bool = true) {
+        audio?.stop()
+        audio = nil
+        playing = false
+        position = 0
+        duration = 0
+        dragging = false
+        index = (next + tracks.count) % tracks.count
+        guard let url = Bundle.main.url(forResource: String(index), withExtension: "mp3", subdirectory: "media"),
+              let player = try? AVAudioPlayer(contentsOf: url) else {
+            error = true
+            return
+        }
+        audio = player
+        player.delegate = self
+        player.prepareToPlay()
+        duration = player.duration
+        error = false
+        if autoplay { toggle() }
+    }
+
+    func toggle() {
+        guard let audio else { return }
+        if audio.isPlaying { audio.pause() } else { error = !audio.play() }
+        playing = audio.isPlaying
+    }
+
+    func refresh() {
+        guard let audio, !dragging else { return }
+        position = audio.currentTime
+        playing = audio.isPlaying
+    }
+
+    nonisolated func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        Task { @MainActor in
+            guard player === self.audio else { return }
+            if flag { self.load(self.index + 1) }
+            else { self.playing = false; self.error = true }
+        }
+    }
+
+    func seek(_ editing: Bool) {
+        if !editing { audio?.currentTime = position }
+        dragging = editing
     }
 }
 
-@MainActor final class Library: ObservableObject {
-    @Published var favorites = Set([0, 4, 8])
-    let images = Shot.all.map { $0.image }
-}
-
-struct Picture: View {
-    @EnvironmentObject var library: Library
-    let shot: Shot
-    var fit = false
+struct Queue: View {
+    @ObservedObject var deck: Deck
+    var close: () -> Void
 
     var body: some View {
-        if let image = library.images[shot.id] {
-            Image(decorative: image, scale: 1)
-                .resizable()
-                .aspectRatio(contentMode: fit ? .fit : .fill)
-                .accessibilityLabel(shot.title)
-        } else {
-            ContentUnavailableView("照片加载失败", systemImage: "photo")
+        List(deck.tracks) { item in
+            Button {
+                deck.load(item.id)
+                close()
+            } label: {
+                HStack(spacing: 14) {
+                    item.cover.resizable().frame(width: 52, height: 52).clipShape(RoundedRectangle(cornerRadius: 7))
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(item.title).font(.headline)
+                        Text(item.genre).font(.subheadline).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    if item.id == deck.index {
+                        Image(systemName: "waveform").accessibilityLabel("当前曲目")
+                    }
+                }
+                .contentShape(Rectangle())
+                .padding(.vertical, 5)
+            }.buttonStyle(.plain)
         }
     }
 }
 
-struct Favorite: View {
-    @EnvironmentObject var library: Library
-    let shot: Shot
+struct Player: View {
+    @ObservedObject var deck: Deck
+    @State private var showQueue = false
+    @Environment(\.accessibilityReduceMotion) private var reduced
+    private let timer = Timer.publish(every: 0.2, on: .main, in: .common).autoconnect()
+
+    func time(_ value: Double) -> String {
+        let seconds = max(0, Int(value.rounded()))
+        return String(format: "%d:%02d", seconds / 60, seconds % 60)
+    }
+
+    var controls: some View {
+        VStack(spacing: 18) {
+            HStack {
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(deck.track.title).font(.title.bold())
+                    Text(deck.track.genre).font(.body).opacity(0.83)
+                }
+                Spacer()
+                Button {
+                    if !deck.liked.insert(deck.index).inserted { deck.liked.remove(deck.index) }
+                } label: {
+                    Image(systemName: deck.liked.contains(deck.index) ? "heart.fill" : "heart")
+                        .font(.title2).frame(width: 46, height: 46)
+                }.accessibilityLabel(deck.liked.contains(deck.index) ? "取消收藏" : "收藏")
+            }
+            VStack(spacing: 2) {
+                Slider(value: $deck.position, in: 0...max(0.1, deck.duration), onEditingChanged: deck.seek)
+                    .tint(.white)
+                    .accessibilityLabel("播放进度")
+                    .accessibilityValue(time(deck.position))
+                HStack {
+                    Text(time(deck.position))
+                    Spacer()
+                    Text("−" + time(deck.duration - deck.position))
+                }.font(.footnote.monospacedDigit()).opacity(0.85)
+            }
+            HStack {
+                Button { deck.load(deck.index - 1) } label: {
+                    Image(systemName: "backward.fill").frame(width: 52, height: 52)
+                }.accessibilityLabel("上一首")
+                Spacer()
+                Button { deck.toggle() } label: {
+                    Image(systemName: deck.playing ? "pause.fill" : "play.fill")
+                        .font(.largeTitle).frame(width: 78, height: 78)
+                        .foregroundStyle(.black).background(.white, in: Circle())
+                }.accessibilityLabel(deck.playing ? "暂停" : "播放")
+                .keyboardShortcut(.space, modifiers: [])
+                Spacer()
+                Button { deck.load(deck.index + 1) } label: {
+                    Image(systemName: "forward.fill").frame(width: 52, height: 52)
+                }.accessibilityLabel("下一首")
+            }.font(.title).padding(.horizontal, 18)
+            if deck.error { Button("重新加载音频") { deck.load(deck.index) } }
+        }
+    }
 
     var body: some View {
-        let liked = library.favorites.contains(shot.id)
-        Button {
-            if liked { library.favorites.remove(shot.id) }
-            else { library.favorites.insert(shot.id) }
-        } label: {
-            Image(systemName: liked ? "heart.fill" : "heart")
-                .foregroundStyle(liked ? Color.pink : Color.primary)
-                .frame(minWidth: 44, minHeight: 44)
+        GeometryReader { proxy in
+            let wide = proxy.size.width > proxy.size.height
+            ScrollView {
+                VStack(spacing: 12) {
+                    #if os(iOS)
+                    HStack {
+                        Image(systemName: "waveform")
+                        Text("正在播放").font(.headline)
+                        Spacer()
+                        Button { showQueue = true } label: {
+                            Image(systemName: "list.bullet").font(.title3).frame(width: 44, height: 44)
+                        }.accessibilityLabel("播放队列")
+                    }
+                    #endif
+                    Spacer(minLength: 8)
+                    let layout = wide ? AnyLayout(HStackLayout(spacing: 44)) : AnyLayout(VStackLayout(spacing: 38))
+                    layout {
+                        deck.track.cover.resizable().scaledToFit()
+                            .frame(maxWidth: wide ? proxy.size.width * 0.42 : min(510, proxy.size.height * 0.49))
+                            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .shadow(color: .black.opacity(0.32), radius: 24, y: 14)
+                            .id(deck.index)
+                            .accessibilityLabel(deck.track.title)
+                        controls.frame(maxWidth: 510)
+                    }
+                    Spacer(minLength: 24)
+                    #if os(iOS)
+                    HStack {
+                        Image(systemName: "speaker.fill")
+                        VolumeControl().frame(height: 44)
+                        Image(systemName: "speaker.wave.3.fill")
+                    }.font(.footnote)
+                    #endif
+                }
+                .padding(.horizontal, wide ? 36 : 28)
+                .padding(.vertical, 12)
+                .frame(maxWidth: .infinity, minHeight: proxy.size.height)
+            }
         }
-        .accessibilityLabel(liked ? "取消收藏" : "收藏")
+        .foregroundStyle(.white)
         .buttonStyle(.plain)
+        .background {
+            LinearGradient(colors: [deck.track.tint, deck.track.tint.opacity(0.47), .black],
+                           startPoint: .topLeading, endPoint: .bottomTrailing)
+                .background(Color.black)
+                .ignoresSafeArea()
+        }
+        .animation(reduced ? nil : .easeInOut(duration: 0.35), value: deck.index)
+        .onReceive(timer) { _ in deck.refresh() }
+        #if os(iOS)
+        .sheet(isPresented: $showQueue) {
+            NavigationStack {
+                Queue(deck: deck) { showQueue = false }
+                    .navigationTitle("播放队列")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar { Button("完成") { showQueue = false } }
+            }.presentationDetents([.medium, .large])
+        }
+        #endif
     }
 }
 
 #if os(iOS)
-struct CollectionView: View {
-    @EnvironmentObject var library: Library
-    var title: String
-    var items: [Shot]
-    var featured = false
-    @State private var path: [Shot] = []
-    @State private var album = "全部"
-
-    var body: some View {
-        let visible = items.filter { album == "全部" || $0.album == album }
-        NavigationStack(path: $path) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    if featured, let cover = items.first {
-                        Button { path.append(cover) } label: {
-                            Color.clear.aspectRatio(1.08, contentMode: .fit)
-                                .overlay { Picture(shot: cover) }
-                                .overlay {
-                                    LinearGradient(colors: [.clear, .black.opacity(0.78)],
-                                                   startPoint: .center, endPoint: .bottom)
-                                }
-                                .overlay(alignment: .bottomLeading) {
-                                    VStack(alignment: .leading, spacing: 5) {
-                                        Text("今日精选").font(.subheadline.weight(.semibold))
-                                        Text(cover.title).font(.largeTitle.bold())
-                                    }.foregroundStyle(.white).padding(22)
-                                }
-                                .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-                        }
-                        .buttonStyle(.plain)
-                        .overlay(alignment: .topTrailing) {
-                            Favorite(shot: cover).background(.regularMaterial, in: Circle()).padding(14)
-                        }
-                        Text("浏览照片").font(.title2.bold()).padding(.top, 6)
-                        Picker("按相册筛选", selection: $album) {
-                            ForEach(["全部", "山野", "水岸", "草木"], id: \.self) { Text($0) }
-                        }.pickerStyle(.segmented)
-                    }
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 98), spacing: 3)], spacing: 3) {
-                        ForEach(visible) { shot in
-                            Button { path.append(shot) } label: {
-                                Color.clear.aspectRatio(1, contentMode: .fit)
-                                    .overlay { Picture(shot: shot) }
-                                    .clipped()
-                                    .overlay(alignment: .bottomTrailing) {
-                                        if library.favorites.contains(shot.id) {
-                                            Image(systemName: "heart.fill").foregroundStyle(.white)
-                                                .shadow(radius: 3).padding(7)
-                                        }
-                                    }
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel(shot.title)
-                        }
-                    }
-                    .clipShape(RoundedRectangle(cornerRadius: 15))
-                }
-                .padding(.horizontal, 18)
-                .padding(.vertical, 12)
-            }
-            .overlay {
-                if items.isEmpty {
-                    ContentUnavailableView("暂无照片", systemImage: "photo.on.rectangle")
-                }
-            }
-            .navigationTitle(title)
-            .navigationDestination(for: Shot.self) { shot in
-                Picture(shot: shot, fit: true)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Color.black)
-                    .navigationTitle(shot.title)
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbar { Favorite(shot: shot) }
-                    .toolbar(.hidden, for: .tabBar)
-            }
-        }
-    }
-}
-
-struct Browser: View {
-    @EnvironmentObject var library: Library
-    @State private var query = ""
-
-    var body: some View {
-        let matches = Shot.all.filter { query.isEmpty || ($0.title + $0.album).contains(query) }
-        TabView {
-            CollectionView(title: "图库", items: Shot.all, featured: true)
-                .tabItem { Label("图库", systemImage: "photo.stack") }
-            CollectionView(title: "个人收藏", items: Shot.all.filter { library.favorites.contains($0.id) })
-                .tabItem { Label("收藏", systemImage: "heart") }
-            CollectionView(title: "搜索", items: matches)
-                .searchable(text: $query, prompt: "照片或相册")
-                .tabItem { Label("搜索", systemImage: "magnifyingglass") }
-        }
-    }
-}
-#else
-struct Browser: View {
-    @EnvironmentObject var library: Library
-    @State private var selected: Shot? = Shot.all.first
-    @State private var query = ""
-    @State private var showInfo = true
-    @State private var onlyFavorites = false
-
-    var body: some View {
-        let visible = Shot.all.filter {
-            (!onlyFavorites || library.favorites.contains($0.id)) &&
-            (query.isEmpty || ($0.title + $0.album).contains(query))
-        }
-        NavigationSplitView {
-            List(visible, selection: $selected) { shot in
-                HStack(spacing: 12) {
-                    Picture(shot: shot).frame(width: 64, height: 50)
-                        .clipShape(RoundedRectangle(cornerRadius: 6))
-                    VStack(alignment: .leading) {
-                        Text(shot.title).font(.headline)
-                        Text(shot.album).foregroundStyle(.secondary)
-                    }
-                }.tag(shot)
-            }
-            .navigationTitle("图库")
-            .navigationSplitViewColumnWidth(min: 210, ideal: 250)
-            .searchable(text: $query)
-            .safeAreaInset(edge: .bottom) {
-                Toggle("只看收藏", isOn: $onlyFavorites).padding()
-            }
-        } detail: {
-            if let shot = selected, visible.contains(shot) {
-                Picture(shot: shot, fit: true)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Color.black)
-                    .navigationTitle(shot.title)
-                    .toolbar {
-                        Favorite(shot: shot)
-                        Button("照片信息", systemImage: "info.circle") { showInfo.toggle() }
-                    }
-                    .inspector(isPresented: $showInfo) {
-                        VStack(alignment: .leading, spacing: 14) {
-                            Text(shot.title).font(.title.bold())
-                            LabeledContent("相册", value: shot.album)
-                            if let image = library.images[shot.id] {
-                                LabeledContent("原图", value: "\(image.width) × \(image.height)")
-                            }
-                            Spacer()
-                        }.padding(22)
-                    }
-            } else {
-                ContentUnavailableView("选择一张照片", systemImage: "photo")
-            }
-        }
-        .onChange(of: visible) { _, next in
-            if let selected, next.contains(selected) { return }
-            selected = next.first
-        }
-        .frame(minWidth: 820, minHeight: 520)
-    }
+struct VolumeControl: UIViewRepresentable {
+    func makeUIView(context: Context) -> MPVolumeView { MPVolumeView() }
+    func updateUIView(_ view: MPVolumeView, context: Context) {}
 }
 #endif
 
 @main
 struct FieldNotes: App {
-    @StateObject private var library = Library()
-
     var body: some Scene {
-        WindowGroup { Browser().environmentObject(library) }
+        WindowGroup { Root() }
+    }
+}
+
+struct Root: View {
+    @StateObject private var deck = Deck()
+
+    var body: some View {
+        #if os(iOS)
+        Player(deck: deck)
+        #else
+        NavigationSplitView {
+            Queue(deck: deck) {}
+                .navigationTitle("播放队列")
+                .navigationSplitViewColumnWidth(min: 228, ideal: 260)
+        } detail: { Player(deck: deck) }
+        .frame(minWidth: 710, minHeight: 560)
+        #endif
     }
 }
