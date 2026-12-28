@@ -16,7 +16,7 @@ if [[ "$target" == FieldNotes ]]; then
   ditto Build/Products/Release-iphoneos/FieldNotes.app Payload/FieldNotes.app
   test -x Payload/FieldNotes.app/FieldNotes
   test "$(find Payload/FieldNotes.app/photos -name '*.webp' | wc -l)" -eq 9
-  lipo -verify_arch arm64 Payload/FieldNotes.app/FieldNotes
+  lipo Payload/FieldNotes.app/FieldNotes -verify_arch arm64
   plutil -lint Payload/FieldNotes.app/Info.plist
   ditto -c -k --keepParent Payload FieldNotes.ipa
 else
