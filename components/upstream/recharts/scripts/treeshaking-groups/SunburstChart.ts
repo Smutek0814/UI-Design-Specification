@@ -1,0 +1,18 @@
+export const expectedInBundle = [
+  'DefaultZIndexes',
+  'getNiceTickValues',
+  'getRelativeCoordinate',
+  'Global',
+  'Label',
+  'LabelList',
+  'Layer',
+  'Sector',
+  'SunburstChart',
+  'Surface',
+  'Text',
+  'useChartHeight',
+  'useChartWidth',
+  'useChartLayout',
+  'useRechartsTheme',
+  'ZIndexLayer',
+] as const;

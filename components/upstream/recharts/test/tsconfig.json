@@ -1,0 +1,16 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "esModuleInterop": true,
+    "noEmit": true,
+    "tsBuildInfoFile": "../node_modules/.cache/tsbuildinfo/test.tsbuildinfo",
+    "target": "es2023",
+    "types": ["node", "vitest/globals", "vite/client"],
+    "paths": {
+      "recharts": ["../src/index.ts"]
+    },
+    /* Disable noUncheckedIndexedAccess in tests - fixing all array access would be a large undertaking */
+    "noUncheckedIndexedAccess": false
+  },
+  "include": ["./**/*", "../types.d.ts", "./helper/toBeRechartsScale.ts", "./helper/expectFunctionReturning.ts"]
+}

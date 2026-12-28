@@ -4,6 +4,12 @@
 
 [个人 UI 设计规范](docs/个人UI设计规范.md) · [视觉设计方法](docs/视觉设计方法.md) · [外部设计案例](docs/外部设计案例.md) · [组件选型与接入](docs/组件选型.md)
 
+## 直接使用源码
+
+[页面与组件规划](docs/页面与组件规划.md) · [选型、许可与验收](docs/资源与验收.md) · [上游源码目录](components/upstream) · [固定提交清单](components/upstream/manifest.json)
+
+按任务选用 shadcn/ui、Tailwind CSS、Radix UI、Lucide、Fontsource、Magic UI、Motion、Floating UI、Embla Carousel、Sonner、dnd kit 和 Recharts。axe-core 随库提供。13 份快照共 46,962 个文件，独立于原有片段索引。克隆后执行 `python tests/upstream.py` 核对内容。
+
 ## 四个库的交互实录
 
 | Galaxy · 分块加载 | Lucian · 收藏反馈 |
@@ -39,23 +45,9 @@ Web 项目在仓库根目录执行 `npm run build`，把 `dist/components/` 放�
 
 Compose 项目在 [Gradle 工程](components/compose/README.md)中选择一套主题入口，再按[接入示例](docs/组件选型.md)给开关或复选框传入业务状态和回调。
 
-## 余音 · 四端原生播放器
+## 页面计划
 
-三首 AI 生成的试听曲，三张独立封面。选择曲目后背景随封面换色，拖动进度条可以从指定位置继续听。素材随应用打包，支持离线播放。
-
-| Android · 模拟器截图 | Windows · WPF 窗口截图 |
-| :---: | :---: |
-| <img src="demos/previews/android.webp" width="310" alt="Android 播放界面，落日人像封面与暖橙色播放控制"> | <img src="demos/previews/windows.webp" width="760" alt="Windows 桌面播放器，左侧封面，右侧进度、控制与队列"> |
-| 点右上角的队列图标换歌。 | 右侧直接选择曲目，进度条支持点击定位和拖动。 |
-
-| 平台 | 工程入口 | 实际使用的控件与播放引擎 |
-|---|---|---|
-| Android | [Kotlin 源码](demos/android/src/main/java/gallery/field/PlayerActivity.kt) | 仓库内 Miuix 的 Slider、IconButton、Symbol、WindowBottomSheet、Text，Android MediaPlayer |
-| iOS | [SwiftUI 播放器](demos/apple/Sources/FieldNotes.swift) | SwiftUI Slider、SF Symbols、SwiftUI 队列面板、MPVolumeView 与 AVAudioPlayer |
-| macOS | [SwiftUI 分栏窗口](demos/apple/Sources/FieldNotes.swift) | NavigationSplitView、List、Slider 与 AVAudioPlayer |
-| Windows | [WPF 窗口](demos/windows/MainWindow.xaml) | WPF UI 的 FluentWindow、TitleBar、Button，WPF Slider 与 MediaPlayer |
-
-[四端运行与构建](demos/README.md) · [封面与音频](demos/media) · [Android 本地组件依赖](demos/android/settings.gradle.kts) · [Apple 构建流程](.github/workflows/gallery-apple.yml)
+Windows 浏览器承载科幻展厅，Android 和 iOS 用本地账本验证同一组收支数据。平台入口、交互和验收数值见[页面与组件规划](docs/页面与组件规划.md)。当前示例的运行说明见 [demos](demos/README.md)。
 
 ## 修改规范和组件
 

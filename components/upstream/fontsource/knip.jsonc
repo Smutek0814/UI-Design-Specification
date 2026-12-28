@@ -1,0 +1,58 @@
+{
+	"$schema": "https://unpkg.com/knip@6/schema.json",
+	"treatConfigHintsAsErrors": true,
+	"workspaces": {
+		// The pnpm ci compatibility alias invokes the system task runner.
+		".": { "ignoreBinaries": ["mise"] },
+		"api": {
+			// The Docker build resolves this server and isolated tests at runtime.
+			"entry": [
+				"cloudflare.config.ts",
+				"worker/src/index.ts",
+				"container/server.ts",
+				"container/**/*.test.ts"
+			]
+		},
+		"packages/api": {
+			"entry": ["tests/*.test.ts"],
+			"ignoreIssues": { "src/generated/**": ["exports", "types"] }
+		},
+		"packages/cli": {
+			// The submission chunk imports unicode-set; Sass resolves the pkg: specifier at runtime.
+			"ignoreDependencies": ["@ayuhito/unicode-set", "@fontsource-utils/scss"]
+		},
+		"packages/core": {
+			"entry": ["src/index.{ts,tsx}", "tests/**/*.test.ts"]
+		},
+		"packages/publish": {
+			// Package verification and the previous font-files confirmation adapter.
+			"entry": ["src/verify.ts", "src/package-tree.ts"]
+		},
+		"packages/scss": {
+			// Sass resolves these test fixtures from runtime pkg: specifiers.
+			"ignoreDependencies": [
+				"@fontsource-variable/recursive",
+				"@fontsource/carlito"
+			]
+		},
+		"website": {
+			// Vitest output contains illustrative font imports, not application dependencies.
+			"ignore": ["app/components/font-page/__snapshots__/family-use-*.css"],
+			// Vite config reads a workspace-relative stylesheet, so retain its static import graph.
+			"entry": [
+				"cloudflare.config.ts",
+				".storybook/cloudflare.config.ts",
+				"workers/app.ts",
+				"vite.config.ts",
+				"docs/**/*.mdx",
+				// The generated API directory imports EndpointLink after lint runs.
+				"app/components/docs/EndpointLink.tsx",
+				"app/**/*.test.{ts,tsx}",
+				// Routes are registered dynamically by React Router's flatRoutes helper.
+				"app/routes/**/*.{ts,tsx}"
+			],
+			"vite": { "config": [] },
+			"react-router": { "config": ["react-router.config.ts"] }
+		}
+	}
+}

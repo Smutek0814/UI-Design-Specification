@@ -1,0 +1,47 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`stages and verifies only independently confirmed scopes from the sealed release > confirmed overlay 1`] = `
+[
+  "FONTLIST.json",
+  "fonts",
+  "fonts/google",
+  "fonts/google/variable",
+  "fonts/google/variable/recursive",
+  "fonts/google/variable/recursive/LICENSE",
+  "fonts/google/variable/recursive/README.md",
+  "fonts/google/variable/recursive/index.css",
+  "fonts/google/variable/recursive/index.d.css.ts",
+  "fonts/google/variable/recursive/package.json",
+  "fonts/google/variable/recursive/scss",
+  "fonts/google/variable/recursive/scss/metadata.scss",
+  "fonts/google/variable/recursive/wght.css",
+  "metadata",
+  "metadata/artifacts",
+  "metadata/artifacts/variable",
+  "metadata/artifacts/variable/recursive.json",
+  "metadata/published.json",
+]
+`;
+
+exports[`stages and verifies only independently confirmed scopes from the sealed release > release 1`] = `
+{
+  "archives": [
+    "static",
+    "static/fontsource-recursive-6.0.0.tgz",
+    "variable",
+    "variable/fontsource-variable-recursive-6.0.0.tgz",
+  ],
+  "selection": [
+    {
+      "destination": "fonts/google/static/recursive",
+      "name": "@fontsource/recursive",
+      "version": "6.0.0",
+    },
+    {
+      "destination": "fonts/google/variable/recursive",
+      "name": "@fontsource-variable/recursive",
+      "version": "6.0.0",
+    },
+  ],
+}
+`;

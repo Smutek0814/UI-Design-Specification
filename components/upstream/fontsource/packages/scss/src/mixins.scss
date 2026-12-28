@@ -1,0 +1,133 @@
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:meta';
+@use 'sass:string';
+
+@use 'legacy';
+@use 'selection';
+
+$metadata: null !default;
+$directory: null !default;
+$family: null !default;
+$display: null !default;
+$formats: null !default;
+$subsets: null !default;
+$weights: null !default;
+$styles: null !default;
+$axes: null !default;
+
+// Both mixins accept the same options. A block adds descriptors to each rule.
+@mixin faces($metadata: $metadata, $options...) {
+	@include generator($metadata, $options...) using ($face) {
+		/* #{map.get($face, variant)} */
+		@font-face {
+			font-family: map.get($face, font-family);
+			font-style: map.get($face, font-style);
+			font-display: map.get($face, font-display);
+			font-weight: map.get($face, font-weight);
+			font-stretch: map.get($face, font-stretch);
+			unicode-range: map.get($face, unicode-range);
+			src: map.get($face, src);
+			@content;
+		}
+	}
+}
+
+// The callback receives the resolved options and one face at a time.
+@mixin generator(
+	$metadata: $metadata,
+	$directory: $directory,
+	$family: $family,
+	$display: $display,
+	$formats: $formats,
+	$subsets: $subsets,
+	$weights: $weights,
+	$styles: $styles,
+	$axes: $axes
+) {
+	@if meta.type-of($metadata) != map {
+		@error '$metadata is a required variable and must be a map for the Fontsource mixin.';
+	}
+
+	$legacy: not map.has-key($metadata, entrypoints);
+	$variable: map.get($metadata, variable) or map.get($metadata, axes);
+	$use-index: not $weights and not $styles and not $axes;
+
+	$scope: '@fontsource';
+	$name: map.get($metadata, family);
+	$bundle: null;
+	$default-weight: map.get($metadata, defaults, weight);
+	@if $variable {
+		$scope: '@fontsource-variable';
+		@if string.slice($name, -9) != ' Variable' {
+			$name: $name + ' Variable';
+		}
+		$bundle: selection.axis($metadata, $axes);
+		// A variable file covers a range rather than discrete weights.
+		@if $weights == all {
+			$weights: map.get($metadata, weights);
+		}
+	} @else {
+		@if $axes {
+			@error 'Static fonts do not have variable axes.';
+		}
+		$weights: -select($metadata, weights, $weights);
+	}
+
+	$options: (
+		metadata: $metadata,
+		directory: $directory or '#{$scope}/#{map.get($metadata, id)}/files',
+		family: $family or $name,
+		display: $display or swap,
+		formats: -formats($formats, $legacy, $variable),
+		subsets: -select($metadata, subsets, $subsets or all),
+		weights: $weights or $default-weight,
+		styles: -select($metadata, styles, $styles) or map.get($metadata, defaults, style),
+		axes: $bundle,
+	);
+
+	@if $legacy {
+		@include legacy.generate($options) using ($face) {
+			@content (-properties($options, $face));
+		}
+	} @else {
+		@include selection.generate($options, $axes, $use-index) using ($face) {
+			@content (-properties($options, $face));
+		}
+	}
+}
+
+@function -properties($options, $face) {
+	$properties: map.merge($options, $face);
+	@return map.merge($properties, (
+		font-family: string.quote(map.get($options, family)),
+		font-display: map.get($options, display),
+		unicode-range: map.get($face, unicodeRange),
+	));
+}
+
+@function -formats($formats, $legacy, $variable) {
+	@if not $formats or $formats == all {
+		@if $legacy and not $variable {
+			@return (woff2, woff);
+		}
+		@return woff2;
+	}
+	@if not $legacy and (list.length($formats) != 1 or not list.index($formats, woff2)) {
+		@error 'This package provides only WOFF2 files.';
+	}
+	@return $formats;
+}
+
+@function -select($metadata, $key, $requested) {
+	$available: map.get($metadata, $key);
+	@if $requested == all {
+		@return $available;
+	}
+	@each $value in $requested {
+		@if $value and not list.index($available, $value) {
+			@error 'Unknown Fontsource #{$key}: #{$value}';
+		}
+	}
+	@return $requested;
+}

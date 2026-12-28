@@ -1,0 +1,117 @@
+---
+title: Confetti
+date: 2024-05-26
+description: Confetti animations are best used to delight your users when something special happens
+author: Bankkroll
+published: true
+---
+
+<ComponentPreview name="confetti-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @magicui/confetti
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<InstallDependencies />
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="confetti" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Examples
+
+### Basic
+
+<ComponentPreview name="confetti-basic-cannon" />
+
+### Random Direction
+
+<ComponentPreview name="confetti-random-direction" />
+
+### Fireworks
+
+<ComponentPreview name="confetti-fireworks" />
+
+### Side Cannons
+
+<ComponentPreview name="confetti-side-cannons" />
+
+### Stars
+
+<ComponentPreview name="confetti-stars" />
+
+### Custom Shapes
+
+<ComponentPreview name="confetti-custom-shapes" />
+
+### Emoji
+
+<ComponentPreview name="confetti-emoji" />
+
+### Usage
+
+```tsx showLineNumbers
+import { useRef } from "react"
+
+import { Confetti, type ConfettiRef } from "@/components/ui/confetti"
+
+export function ConfettiDemo() {
+  const confettiRef = useRef<ConfettiRef>(null)
+
+  return (
+    <div>
+      <Confetti ref={confettiRef} manualstart />
+      <button onClick={() => confettiRef.current?.fire()}>
+        Trigger Confetti
+      </button>
+    </div>
+  )
+}
+```
+
+## Props
+
+### Confetti
+
+<PropsTable name="confetti.Confetti" />
+
+### ConfettiRef
+
+<PropsTable name="confetti.ConfettiRef" />
+
+### ConfettiOptions
+
+<PropsTable name="confetti.Confetti.options" />
+
+### ConfettiButton
+
+<PropsTable name="confetti.ConfettiButton" />
+
+## Credits
+
+- Credit to [Bankk](https://www.x.com/bankkroll_eth)
+- Inspired by [canvas-confetti](https://www.npmjs.com/package/canvas-confetti)

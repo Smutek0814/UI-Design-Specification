@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-beam-multiple-inputs",
+  "title": "Animated Beam Multiple Inputs",
+  "description": "Share one destination across three beams.",
+  "registryDependencies": [
+    "@magicui/animated-beam"
+  ],
+  "files": [
+    {
+      "path": "registry/example/animated-beam-multiple-inputs.tsx",
+      "content": "\"use client\"\n\nimport { useRef } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { AnimatedBeam } from \"@/registry/magicui/animated-beam\"\n\nconst node =\n  \"relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground\"\n\nexport default function AnimatedBeamMultipleInputs({\n  className,\n}: {\n  className?: string\n}) {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const hubRef = useRef<HTMLDivElement>(null)\n  const topRef = useRef<HTMLDivElement>(null)\n  const middleRef = useRef<HTMLDivElement>(null)\n  const bottomRef = useRef<HTMLDivElement>(null)\n\n  return (\n    <div\n      ref={containerRef}\n      className={cn(\n        \"relative flex h-60 w-full max-w-md items-center justify-between px-2\",\n        className\n      )}\n    >\n      <div className=\"flex flex-col gap-8\">\n        <div className={node} ref={topRef} />\n        <div className={node} ref={middleRef} />\n        <div className={node} ref={bottomRef} />\n      </div>\n      <div\n        className=\"bg-foreground ring-foreground/10 after:bg-background relative z-10 grid size-12 place-items-center rounded-full shadow-md ring-4 after:size-3 after:rounded-full\"\n        ref={hubRef}\n      />\n      <AnimatedBeam\n        containerRef={containerRef}\n        fromRef={topRef}\n        toRef={hubRef}\n        duration={2.5}\n      />\n      <AnimatedBeam\n        containerRef={containerRef}\n        fromRef={middleRef}\n        toRef={hubRef}\n        duration={2.5}\n        delay={0.25}\n      />\n      <AnimatedBeam\n        containerRef={containerRef}\n        fromRef={bottomRef}\n        toRef={hubRef}\n        duration={2.5}\n        delay={0.5}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "type": "registry:example"
+}

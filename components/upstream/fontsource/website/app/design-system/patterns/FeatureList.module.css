@@ -1,0 +1,136 @@
+.featureLabel code {
+	color: var(--fs-muted);
+	font-family: var(--mantine-font-family-monospace);
+	font-size: var(--fs-type-micro);
+}
+.featureList {
+	min-width: 0;
+	display: grid;
+	gap: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.featureList li + li {
+	border-top: 1px solid var(--fs-line);
+}
+
+.featureControl {
+	margin-inline: -8px;
+	padding: 14px 8px;
+	border-radius: var(--mantine-radius-sm);
+	transition: background-color var(--fs-control-motion) ease;
+}
+
+.featureControl:hover,
+.featureControl:focus-within {
+	background: var(--fs-selection);
+}
+
+.featureSwitchBody {
+	width: 100%;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: start;
+	gap: 16px;
+	cursor: pointer;
+}
+
+.featureSwitchBody input:focus-visible + .featureSwitchTrack {
+	outline: var(--fs-focus-ring);
+	outline-offset: 2px;
+}
+
+.featureSwitchTrack {
+	margin-block-start: 2px;
+}
+
+.featureText {
+	min-width: 0;
+}
+
+.featureLabel {
+	min-width: 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: baseline;
+	column-gap: 8px;
+}
+
+.featureLabel strong {
+	font-size: var(--fs-type-control);
+	font-weight: 650;
+	overflow-wrap: anywhere;
+}
+
+.featureDescription {
+	margin-top: 3px;
+	color: var(--fs-muted);
+	font-size: var(--fs-type-micro);
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+}
+
+@media (pointer: coarse) {
+	.featureControl {
+		min-height: 48px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.featureControl {
+		transition: none;
+	}
+}
+
+.headings,
+.withAction {
+	--column: 3.75rem;
+	display: grid;
+	align-items: center;
+}
+.headings {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	grid-template-columns: minmax(0, 1fr) repeat(2, var(--column));
+	background: light-dark(
+		var(--mantine-color-background-0),
+		var(--mantine-color-background-4)
+	);
+	font-size: 0.875rem;
+	font-weight: 600;
+	padding-block: 8px;
+	text-align: center;
+	span:first-child {
+		text-align: start;
+	}
+}
+.withAction {
+	grid-template-columns: minmax(0, 1fr) var(--column);
+	.featureSwitchBody {
+		grid-template-columns: minmax(0, 1fr) var(--column);
+		align-items: center;
+		gap: 6px;
+	}
+	.featureSwitchTrack {
+		justify-self: center;
+		margin: 0;
+	}
+	.featureLabel {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+	}
+}
+.action {
+	justify-self: center;
+	input[type="checkbox"] {
+		cursor: pointer;
+		&::after {
+			content: "";
+			position: absolute;
+			inset: -10px;
+		}
+	}
+}

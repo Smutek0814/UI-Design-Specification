@@ -1,0 +1,4 @@
+:global([data-mantine-color-scheme='dark']) .light,
+:global([data-mantine-color-scheme='light']) .dark {
+	display: none;
+}

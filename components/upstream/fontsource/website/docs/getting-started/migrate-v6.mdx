@@ -1,0 +1,22 @@
+---
+title: Upgrading Fontsource
+description: Update direct font file references, Sass mixins and metadata lookups.
+---
+
+# Upgrading Fontsource
+
+If you import Fontsource stylesheets, you can usually keep your existing imports. If you reference individual files or use Sass, check the following before upgrading.
+
+## Font Files
+
+Fontsource builds webfonts from source with [Glypht](https://github.com/valadaptive/glypht) by [@valadaptive](https://github.com/valadaptive). Packages use [WOFF2](https://caniuse.com/#search=woff2), which all modern browsers support.
+
+Replace direct references to `.woff` files with the corresponding `.woff2` files. See [Finding Font Files](/docs/api/font-id) to check which files your package includes.
+
+## Sass Integration
+
+If you are using the Fontsource Sass mixins, please update `@fontsource-utils/scss` to version `0.4.0` or later.
+
+## Font Metadata
+
+If your project reads `metadata.json` or `unicode.json` from a font package, use the [package manifest](/docs/api/reference/getPackageOutput) instead. It includes the metadata and Unicode ranges for the version you installed.

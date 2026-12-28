@@ -1,0 +1,90 @@
+---
+title: iPhone
+date: 2024-09-01
+description: A responsive iPhone frame for screenshots, videos and live React content.
+author: dillionverma, Yeom-JinHo
+published: true
+---
+
+<ComponentPreview name="iphone-demo" compact />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @magicui/iphone
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<InstallDependencies />
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="iphone" />
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { Iphone } from "@/components/ui/iphone"
+```
+
+```tsx showLineNumbers
+<Iphone
+  className="max-w-xs"
+  src="/screenshot.png"
+  role="img"
+  aria-label="App home screen"
+/>
+```
+
+The frame fills the width of its container and keeps its aspect ratio. Set a width or max width on the component or its parent.
+
+## Examples
+
+### Image
+
+The frame crops images to fill a 402 × 874 screen, aligned to the top. Use a screenshot from an iPhone 16 Pro to show the full image.
+
+<ComponentPreview name="iphone-demo-2" compact />
+
+### Video
+
+Use `videoSrc` for a muted loop. Set `src` to supply a poster. With autoplay enabled, the video pauses offscreen. Viewers who prefer reduced motion can start playback with the video controls. Set `autoPlay={false}` to show controls for everyone.
+
+<ComponentPreview name="iphone-demo-3" compact />
+
+### Live content
+
+Pass children to render HTML over the image or video. The content scales with the device. Leave 66 pixels at the top for the Dynamic Island.
+
+```tsx showLineNumbers
+<Iphone className="max-w-[260px]">
+  <div className="size-full bg-white px-6 pt-20 text-black">
+    <h1 className="text-3xl font-bold">Your library</h1>
+  </div>
+</Iphone>
+```
+
+## Props
+
+<PropsTable />
+
+The frame accepts standard `div` props.

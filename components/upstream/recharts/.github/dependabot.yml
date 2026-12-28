@@ -1,0 +1,69 @@
+version: 2
+updates:
+  # Enable version updates for npm - production dependencies
+  - package-ecosystem: 'npm'
+    # Look for `package.json` and `lock` files in the `root` directory
+    # With npm workspaces, all dependencies (including workspace packages) are managed from the root
+    directory: '/'
+    # Check the npm registry for updates every day
+    schedule:
+      interval: 'daily'
+    versioning-strategy: auto
+    # add the 'dependencies' label to PRs
+    labels:
+      - 'dependencies'
+    # max of 10 PRs at a time from dependabot
+    open-pull-requests-limit: 10
+    groups:
+      babel:
+        patterns:
+          - '@babel*'
+      playwright:
+        patterns:
+          - 'playwright'
+          - '@playwright/test'
+      react:
+        patterns:
+          - 'react'
+          - 'react-dom'
+          - 'react-is'
+          - '@types/react'
+          - '@types/react-dom'
+          - '@types/react-is'
+      react-router:
+        patterns:
+          - 'react-router'
+          - 'react-router-dom'
+      storybook:
+        patterns:
+          - '@storybook*'
+          - 'storybook'
+      stryker:
+        patterns:
+          - '@stryker*'
+      typescript-eslint:
+        patterns:
+          - 'typescript-eslint'
+          - '@typescript-eslint*'
+          - 'eslint-plugin-typescript*'
+      vite:
+        patterns:
+          - 'vite'
+          - '@vitejs/plugin-react'
+      vitest:
+        patterns:
+          - 'vitest'
+          - '@vitest/*'
+
+  # Enable version updates for GitHub Actions
+  - package-ecosystem: 'github-actions'
+    # Look for workflow files in the `.github/workflows` directory
+    directory: '/'
+    # Check for GitHub Actions updates every day
+    schedule:
+      interval: 'daily'
+    # add the 'dependencies' label to PRs
+    labels:
+      - 'dependencies'
+    # max of 10 PRs at a time from dependabot
+    open-pull-requests-limit: 10

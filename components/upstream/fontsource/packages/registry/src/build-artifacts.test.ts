@@ -1,0 +1,666 @@
+import { hash } from 'node:crypto';
+import { readFile, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+
+import { withFontContext } from '@fontsource-utils/core';
+import { inspectFont, summarizeFont } from '@fontsource-utils/core/inspection';
+import {
+	loadFontFixture,
+	loadStaticFontFixture,
+} from '@fontsource-utils/font-fixtures';
+import {
+	RegistryFamilyDetailSchema,
+	RegistrySubsetSchema,
+} from '@fontsource-utils/formats/views';
+import { temporaryDirectory } from '@fontsource-utils/testing/files';
+import { http, server } from '@fontsource-utils/testing/http';
+import { beforeAll, expect, it } from 'vitest';
+
+import * as identity from './artifacts/identity.ts';
+import { automaticSubsets, compileFamily, planFamily } from './build/family.ts';
+import { buildArtifacts, buildStats } from './build-artifacts.ts';
+import { abelFixture } from './fixtures/abel.ts';
+import {
+	pinProcessorIdentities,
+	serveAbel,
+	writeBuildInputs,
+} from './fixtures/prepared.ts';
+import { packageMetadata } from './fixtures/publication.ts';
+import {
+	mockArtifactBucket,
+	serveLiveCatalog,
+	setupRegistryR2,
+	skipR2Retries,
+} from './fixtures/r2.ts';
+import { recursiveFixture } from './fixtures/recursive.ts';
+import { writeJson } from './shared.ts';
+
+const { artifacts } = setupRegistryR2();
+const api = 'https://api.fontsource.org/v1/registry';
+const unavailable = () =>
+	new Response(null, {
+		status: 503,
+		headers: { 'Retry-After': '120' },
+	});
+
+beforeAll(pinProcessorIdentities);
+
+it('selects named definitions for new text families without v5 imports', () => {
+	const family = {
+		...packageMetadata,
+		id: 'new-text',
+		provider: 'fontsource',
+		classifications: ['serif' as const],
+		languages: ['si_Sinh', 'ml_Mlym', 'en_Latn'],
+	};
+	expect(automaticSubsets(family)).toEqual(
+		new Set(['sinhala', 'malayalam', 'latin']),
+	);
+	expect([
+		...automaticSubsets({
+			...family,
+			languages: ['ja_Jpan', 'ko_Kore', 'zh_Hans'],
+		}),
+	]).toEqual(['korean']);
+	expect(automaticSubsets({ ...family, provider: 'google-icons' }).size).toBe(
+		0,
+	);
+});
+
+it.each([
+	['noto-color-emoji', 'emoji', false],
+	['other-artwork', 'latin', true],
+] as const)(
+	'separates complete SVG artwork from outline-less COLRv1 in %s',
+	async (id, subset, usesPalette) => {
+		const family = { ...packageMetadata, id };
+		const plan = planFamily(
+			family,
+			{ latin: { id: 'latin', unicodeRange: 'U+0041' } },
+			'static',
+		);
+		const source = Buffer.from(loadFontFixture('color-square.ttf'));
+		// Keep the document length fixed when replacing the literal fill.
+		if (usesPalette) {
+			const start = source.indexOf('y="-700"');
+			const end = source.indexOf('/>', start);
+			source.write(
+				'width="5" height="7" fill="var(--color0)"'.padEnd(end - start),
+				start,
+			);
+		}
+		const sources = new Map([[family.previewSource, source]]);
+		await withFontContext(async (context) => {
+			const { faces, fonts } = await compileFamily(context, plan, sources);
+			const base = `${id}-${subset}-400-normal`;
+			expect(faces).toHaveLength(1);
+			expect(faces[0].sources).toEqual([
+				{ filename: `${base}.woff2`, format: 'woff2', tech: 'color-COLRv1' },
+				{ filename: `${base}-svg.woff2`, format: 'woff2', tech: 'color-SVG' },
+			]);
+
+			const files = Object.fromEntries(
+				fonts.map(({ filename, content }) => [filename, content]),
+			);
+			const [primary, fallback] = await Promise.all(
+				faces[0].sources.map(({ filename }) =>
+					inspectFont(context, files[`files/${filename}`]),
+				),
+			);
+			expect(summarizeFont(primary).colorTables).toEqual(['COLR', 'CPAL']);
+			expect(summarizeFont(fallback).colorTables).toEqual(
+				usesPalette ? ['CPAL', 'SVG '] : ['SVG '],
+			);
+			expect(fallback.coverage.equals(primary.coverage)).toBe(true);
+		});
+	},
+);
+
+it('keeps ordinary imports when another weight has whole-font artwork', async () => {
+	const bold = '3'.repeat(64);
+	const family = {
+		...packageMetadata,
+		id: 'mixed-weights',
+		distribution: {
+			...packageMetadata.distribution,
+			static: [
+				{
+					weight: 400,
+					style: 'normal' as const,
+					source: packageMetadata.previewSource,
+				},
+				{ weight: 700, style: 'normal' as const, source: bold },
+			],
+		},
+	};
+	const plan = planFamily(
+		family,
+		{ latin: { id: 'latin', unicodeRange: 'U+0000-00FF' } },
+		'static',
+	);
+	await withFontContext(async (context) => {
+		const { faces, entrypoints } = await compileFamily(
+			context,
+			plan,
+			new Map([
+				[family.previewSource, loadStaticFontFixture()],
+				[bold, loadFontFixture('color-square.ttf')],
+			]),
+		);
+		expect(entrypoints['latin.css'].map((i) => faces[i].weight)).toEqual([
+			400, 700,
+		]);
+		expect(entrypoints['latin-400.css']).toHaveLength(1);
+		expect(entrypoints['extra-400.css']).toHaveLength(1);
+		expect(
+			faces[entrypoints['latin-700.css'][0]].sources.map((file) => file.tech),
+		).toEqual(['color-COLRv1', 'color-SVG']);
+	});
+});
+
+it('keeps standalone SVG and its palette in one unqualified whole font', async () => {
+	const family = {
+		...packageMetadata,
+		id: 'new-tallies',
+		classifications: ['symbols' as const],
+	};
+	const source = Buffer.from(loadFontFixture('color-square.ttf'));
+	// Model an SVG source with a palette but no COLR table.
+	source.write('COLD', source.indexOf('COLR'));
+	await withFontContext(async (context) => {
+		const { fonts, faces } = await compileFamily(
+			context,
+			planFamily(family, {}, 'static'),
+			new Map([[family.previewSource, source]]),
+		);
+		expect(faces[0].sources).toEqual([
+			{ filename: 'new-tallies-symbols-400-normal.woff2', format: 'woff2' },
+		]);
+		expect(
+			summarizeFont(await inspectFont(context, fonts[0].content)).colorTables,
+		).toEqual(['CPAL', 'SVG ']);
+	});
+});
+
+it('restores missing artwork without adding stylistic sets to painted subsets', async () => {
+	const family = { ...packageMetadata, id: 'painted' };
+	// A and B are the same square. ss01 swaps the ordinary and painted glyphs.
+	const source = loadFontFixture('stylistic-square.ttf');
+	const plan = planFamily(
+		family,
+		{
+			first: { id: 'first', unicodeRange: 'U+0041' },
+			second: { id: 'second', unicodeRange: 'U+0042' },
+		},
+		'static',
+	);
+	await withFontContext(async (context) => {
+		const { faces, fonts, outlinePreviews } = await compileFamily(
+			context,
+			plan,
+			new Map([[family.previewSource, source]]),
+		);
+		expect(outlinePreviews).toEqual([family.previewSource]);
+		expect(faces).toHaveLength(2);
+		for (const face of faces) {
+			const base = `painted-${face.subset}-400-normal`;
+			expect(face.sources).toEqual([
+				{ filename: `${base}.woff2`, format: 'woff2', tech: 'color-COLRv1' },
+				{ filename: `${base}-mono.woff2`, format: 'woff2' },
+			]);
+			for (const { filename, tech } of face.sources) {
+				const file = fonts.find(
+					(font) => font.filename === `files/${filename}`,
+				);
+				expect.assert(file);
+				const font = await inspectFont(context, file.content);
+				expect(summarizeFont(font).colorTables).toEqual(
+					tech ? ['COLR', 'CPAL'] : [],
+				);
+				expect([...font.coverage]).toEqual([face.subset === 'first' ? 65 : 66]);
+				expect(font.features.gsub).toEqual(
+					face.subset === 'first' ? ['ss01'] : [],
+				);
+			}
+		}
+	});
+});
+
+it('subsets native SVG with its palette instead of adding an outline file', async () => {
+	const family = {
+		...packageMetadata,
+		id: 'mixed',
+		distribution: {
+			...packageMetadata.distribution,
+			characters: {
+				type: 'subsets' as const,
+				defaultSubset: 'latin',
+				subsets: [{ id: 'latin', definition: 'latin' }],
+			},
+		},
+	};
+	const plan = planFamily(
+		family,
+		// A, B and C share an SVG document. Only A and C are requested;
+		// the separate document for D must not survive the subset.
+		{ latin: { id: 'latin', unicodeRange: 'U+0041, U+0043' } },
+		'static',
+	);
+	await withFontContext(async (context) => {
+		const { fonts, faces, outlinePreviews } = await compileFamily(
+			context,
+			plan,
+			new Map([[family.previewSource, loadFontFixture('svg-squares.ttf')]]),
+		);
+		expect(outlinePreviews).toBeUndefined();
+		expect(fonts.map((f) => f.filename)).toEqual([
+			'files/mixed-latin-400-normal.woff2',
+			'files/mixed-latin-400-normal-svg.woff2',
+		]);
+		expect(faces[0].sources.map(({ tech }) => tech)).toEqual([
+			'color-COLRv1',
+			undefined, // The SVG file also has outlines for browsers without color support.
+		]);
+		const fallback = await inspectFont(context, fonts[1].content);
+		expect(summarizeFont(fallback).colorTables).toEqual(['CPAL', 'SVG ']);
+		expect([...fallback.coverage]).toEqual([65, 67]);
+		const bytes = Buffer.from(
+			await context.compressionContext.decompressToTTF(fonts[1].content),
+		);
+		const svg = bytes.readUInt32BE(bytes.indexOf('SVG ') + 8);
+		const index = svg + bytes.readUInt32BE(svg + 2);
+		expect(bytes.readUInt16BE(index)).toBe(2);
+		expect(bytes.readUInt16BE(index + 2)).toBe(2);
+		expect(bytes.readUInt16BE(index + 4)).toBe(2);
+		expect(bytes.readUInt16BE(index + 14)).toBe(4);
+		expect(bytes.readUInt16BE(index + 16)).toBe(4);
+		expect(bytes.readUInt32BE(index + 6)).toBe(bytes.readUInt32BE(index + 18));
+		expect(bytes.includes('glyph5')).toBe(false);
+	});
+});
+
+it('builds verified web artifacts offline, repairs cached bytes and rejects corrupt sources', async () => {
+	const directory = await temporaryDirectory('fontsource-artifacts');
+	const fixture = abelFixture();
+	const { snapshot } = fixture;
+	const [family] = snapshot.families;
+	const { inputs, sourcePath, snapshotPath } = await writeBuildInputs(
+		directory,
+		fixture,
+	);
+	const out = join(directory, 'out');
+
+	const auto = {
+		...snapshot,
+		families: [
+			{
+				...family,
+				languages: ['en_Latn'],
+				provider: 'fontsource',
+				distribution: { ...family.distribution, characters: { type: 'all' } },
+			},
+		],
+	};
+	await writeJson(snapshotPath, { ...auto, subsets: {} });
+	await expect(buildArtifacts(['abel'], { inputs, out })).rejects.toThrow(
+		'new --inputs directory',
+	);
+	await writeJson(snapshotPath, auto);
+	const [split] = await buildArtifacts(['abel'], { inputs, out });
+	expect({
+		subsets: split.manifest.faces.map((face) => face.subset),
+		entrypoints: split.manifest.entrypoints,
+	}).toMatchSnapshot('automatic subsets');
+	await writeJson(snapshotPath, snapshot);
+	const [first] = await buildArtifacts(['abel'], { inputs, out });
+	expect({
+		files: first.files.map(({ path }) => path),
+		faces: first.manifest.faces,
+	}).toMatchSnapshot('prepared static output');
+	const prefix = join(out, `prepared/abel/static/${first.artifact}`);
+	for (const file of first.files) {
+		const bytes = await readFile(join(prefix, file.path));
+		expect(bytes.byteLength).toBe(file.size);
+		expect(hash('sha256', bytes)).toBe(file.sha256);
+	}
+
+	const cached = join(prefix, first.files[0].path);
+	await writeFile(cached, 'stale');
+	expect(await buildArtifacts(['abel'], { inputs, out })).toEqual([first]);
+	expect(hash('sha256', await readFile(cached))).toBe(first.files[0].sha256);
+	await writeFile(sourcePath, 'changed');
+	await expect(buildArtifacts(['abel'], { inputs, out })).rejects.toThrow(
+		'source integrity mismatch',
+	);
+
+	// Keep the registry unreachable until all offline checks have finished.
+	const { options } = await staging();
+	expect(await buildArtifacts(['abel'], options)).toEqual([first]);
+});
+
+async function staging() {
+	const directory = await temporaryDirectory('fontsource-stage');
+	const options = {
+		revision: 'a'.repeat(40),
+		stage: join(directory, 'shard.json'),
+	};
+	serveAbel(options.revision);
+	return { options, ...mockArtifactBucket() };
+}
+
+// Seed the live index from a real completed stage, never a fabricated manifest.
+async function liveAbel() {
+	const { options, objects, uploaded } = await staging();
+	const [first] = await buildArtifacts(['abel'], options);
+	const catalog = await readFile(options.stage, 'utf8');
+	await rm(options.stage);
+	uploaded.length = 0;
+	serveLiveCatalog(options.revision, catalog);
+	const prefix = `prepared/abel/static/${first.artifact}`;
+	const font = first.files.find((file) => file.path.endsWith('.woff2'));
+	expect.assert(font);
+	return {
+		options,
+		objects,
+		uploaded,
+		first,
+		font,
+		key: `${prefix}/${font.path}`,
+		marker: `${prefix}/manifest.json`,
+	};
+}
+
+it('publishes the completion marker last and resumes a stage without uploading twice', async () => {
+	const { options, uploaded } = await staging();
+	server.use(
+		http.put(
+			`${artifacts}/*.woff2`,
+			() => new Response(null, { status: 403 }),
+			{ once: true },
+		),
+	);
+	await expect(buildArtifacts(['abel'], options)).rejects.toThrow(
+		'Unable to upload prepared/abel/',
+	);
+	expect(uploaded.some((key) => key.endsWith('.json'))).toBe(false);
+	const stats = buildStats();
+	const [first] = await buildArtifacts(['abel'], options, stats);
+	expect(uploaded).not.toContain('prepared/abel/current.json');
+	expect(uploaded.at(-1)).toBe(
+		`prepared/abel/static/${first.artifact}/manifest.json`,
+	);
+	const staged = await readFile(options.stage, 'utf8');
+	expect(JSON.parse(staged)).toEqual({ abel: first.artifact });
+	await rm(options.stage);
+	uploaded.length = 0;
+	expect(await buildArtifacts(['abel'], options, stats)).toEqual([]);
+	expect(uploaded).toEqual([]);
+	expect(await readFile(options.stage, 'utf8')).toBe(staged);
+	expect(stats).toEqual({ compiled: 1, complete: 1, reused: 0, failed: 0 });
+});
+
+it('only repairs missing files for the exact live artifact', async () => {
+	const { options, objects, uploaded, key, marker } = await liveAbel();
+	const repair = { revision: options.revision, repair: true as const };
+	await expect(buildArtifacts([], repair)).rejects.toThrow(
+		'at least one family',
+	);
+	await expect(buildArtifacts(['absent'], repair)).rejects.toThrow(
+		'live family IDs',
+	);
+	serveAbel(options.revision, 'Changed');
+	await expect(buildArtifacts(['abel'], repair)).rejects.toThrow(
+		'cannot repair a different live artifact',
+	);
+	expect(uploaded).toEqual([]);
+	serveAbel(options.revision);
+	const original = objects.get(key);
+	expect.assert(original);
+	objects.delete(key);
+	await buildArtifacts(['abel'], repair);
+	expect(uploaded).toEqual([key]);
+	expect(await objects.get(key)?.bytes()).toEqual(await original.bytes());
+	expect(objects.has(marker)).toBe(true);
+});
+
+it('does not recompile or publish after corrupt or forbidden reads', async () => {
+	const { options, key } = await liveAbel();
+	const incremental = {
+		...options,
+		base: options.revision,
+		revision: 'b'.repeat(40),
+	};
+	const download = serveAbel(incremental.revision, 'New Abel');
+	server.use(
+		http.get(`${artifacts}/${key}`, () => new Response('corrupt'), {
+			once: true,
+		}),
+	);
+	await expect(buildArtifacts(['abel'], incremental)).rejects.toThrow(
+		'artifact integrity mismatch',
+	);
+	await expect(readFile(options.stage)).rejects.toMatchObject({
+		code: 'ENOENT',
+	});
+	server.use(
+		http.get(`${artifacts}/${key}`, () => new Response(null, { status: 403 }), {
+			once: true,
+		}),
+	);
+	await expect(buildArtifacts(['abel'], incremental)).rejects.toThrow(
+		`Unable to read ${key}`,
+	);
+	await expect(readFile(options.stage)).rejects.toMatchObject({
+		code: 'ENOENT',
+	});
+	expect(download).not.toHaveBeenCalled();
+});
+
+it('produces the same updated package from reused files or pinned originals after a read outage', async () => {
+	const { options, objects, uploaded, key, marker, first, font } =
+		await liveAbel();
+	const incremental = {
+		...options,
+		base: options.revision,
+		revision: 'b'.repeat(40),
+	};
+	const download = serveAbel(incremental.revision, 'New Abel');
+	const stats = buildStats();
+	const [updated] = await buildArtifacts(['abel'], incremental, stats);
+	expect(stats).toEqual({ compiled: 0, complete: 0, reused: 1, failed: 0 });
+	expect(updated.artifact).not.toBe(first.artifact);
+	expect(updated.files.find((file) => file.path === font.path)?.sha256).toBe(
+		font.sha256,
+	);
+	expect(
+		updated.files.find((file) => file.path === 'index.css')?.sha256,
+	).not.toBe(first.files.find((file) => file.path === 'index.css')?.sha256);
+	expect(download).not.toHaveBeenCalled();
+
+	await skipR2Retries();
+
+	const prefix = `prepared/abel/static/${updated.artifact}`;
+	const target = `${prefix}/${font.path}`;
+	const original = objects.get(key);
+	expect.assert(original);
+	for (const failedKey of [key, marker]) {
+		objects.delete(`${prefix}/manifest.json`);
+		objects.delete(target);
+		await rm(options.stage);
+		uploaded.length = 0;
+		server.use(
+			http.get(
+				`${artifacts}/${failedKey}`,
+				() => new Response(null, { status: 500 }),
+				{ once: true },
+			),
+		);
+		const recovered = buildStats();
+		expect(await buildArtifacts(['abel'], incremental, recovered)).toEqual([
+			updated,
+		]);
+		expect(await objects.get(target)?.bytes()).toEqual(
+			await original.clone().bytes(),
+		);
+		expect(uploaded.at(-1)).toBe(`${prefix}/manifest.json`);
+		expect(recovered.compiled).toBe(1);
+		expect(JSON.parse(await readFile(options.stage, 'utf8'))).toEqual({
+			abel: updated.artifact,
+		});
+	}
+	expect(download).toHaveBeenCalledTimes(2);
+});
+
+it('holds back only the conflicting family when immutable bytes disagree', async () => {
+	const { options, objects, uploaded, key, marker } = await liveAbel();
+	objects.get(key)?.headers.set('x-amz-meta-sha256', '0'.repeat(64));
+	await expect(
+		buildArtifacts(['abel'], { revision: options.revision, repair: true }),
+	).rejects.toThrow('Existing R2 object does not match');
+	objects.delete(marker);
+	await expect(buildArtifacts(['abel', 'sibling'], options)).rejects.toThrow(
+		'Failed artifact families: abel',
+	);
+	expect(uploaded).not.toContain('prepared/abel/current.json');
+	expect(uploaded).not.toContain('prepared/sibling/current.json');
+	expect(uploaded.at(-1)).toMatch(
+		/^prepared\/sibling\/static\/\w+\/manifest.json$/,
+	);
+	await expect(readFile(options.stage)).rejects.toMatchObject({
+		code: 'ENOENT',
+	});
+});
+
+it('recovers a missing subset for the next family without publishing a partial shard', async () => {
+	const { options, uploaded } = await staging();
+	server.use(http.get(`${api}/subsets/latin`, unavailable, { once: true }));
+	await expect(buildArtifacts(['first', 'second'], options)).rejects.toThrow(
+		'Failed artifact families: first',
+	);
+	expect(uploaded.at(-1)).toMatch(
+		/^prepared\/second\/static\/\w+\/manifest.json$/,
+	);
+	await expect(readFile(options.stage)).rejects.toMatchObject({
+		code: 'ENOENT',
+	});
+});
+
+it('stops a shard after five distinct family failures', async () => {
+	const { options } = await staging();
+	server.use(http.get(`${api}/families/:id`, unavailable));
+	const stats = buildStats();
+	await expect(
+		buildArtifacts(['a', 'a', 'b', 'c', 'd', 'e', 'f'], options, stats),
+	).rejects.toThrow('Failed artifact families: a, b, c, d, e');
+	expect(stats.failed).toBe(5);
+	await expect(readFile(options.stage)).rejects.toMatchObject({
+		code: 'ENOENT',
+	});
+});
+
+it('omits remaining characters only for explicitly selected packages', () => {
+	const { snapshot } = recursiveFixture();
+	const family = RegistryFamilyDetailSchema.parse({
+		...snapshot.families[0],
+		provider: 'google',
+	});
+	const subsets = { latin: RegistrySubsetSchema.parse(snapshot.subsets.latin) };
+	const kinds = ['static', 'variable'] as const;
+	const preserved = RegistryFamilyDetailSchema.parse({
+		...family,
+		provider: 'fontsource',
+		distribution: {
+			...family.distribution,
+			characters: { ...family.distribution.characters, includeExtra: true },
+		},
+	});
+	expect(planFamily(preserved, subsets, 'static')).toEqual(
+		planFamily(family, subsets, 'static'),
+	);
+	for (const omitExtra of [undefined, ['static'], ['variable'], [...kinds]]) {
+		const current = RegistryFamilyDetailSchema.parse({
+			...family,
+			distribution: { ...family.distribution, omitExtra },
+		});
+		for (const kind of kinds) {
+			const plan = planFamily(current, subsets, kind);
+			expect(plan.includeRemainingCharacters).toBe(!omitExtra?.includes(kind));
+		}
+	}
+	for (const omitExtra of [[], ['static', 'static'], ['variable'], ['both']]) {
+		expect(
+			RegistryFamilyDetailSchema.safeParse({
+				...family,
+				distribution: {
+					...family.distribution,
+					variable: undefined,
+					omitExtra,
+				},
+			}).success,
+		).toBe(false);
+	}
+});
+
+it('invalidates only the affected compilation unless coverage or the engine changes', () => {
+	const { snapshot } = recursiveFixture();
+	const family = RegistryFamilyDetailSchema.parse(snapshot.families[0]);
+	const subsets = { latin: RegistrySubsetSchema.parse(snapshot.subsets.latin) };
+	const keys = (compiler = 'a') =>
+		(['static', 'variable'] as const).map((kind) =>
+			identity.compilationIdentity(compiler, planFamily(family, subsets, kind)),
+		);
+	const original = keys();
+	const source = family.sources[0];
+	if (source.type !== 'variable') {
+		throw new Error('Expected variable fixture');
+	}
+	source.axes[0].max = 900;
+	const changed = keys();
+	expect(changed[0]).toBe(original[0]);
+	expect(changed[1]).not.toBe(original[1]);
+	subsets.latin.unicodeRange = 'U+0030-0038';
+	const narrowed = keys();
+	for (const i of [0, 1]) {
+		expect(narrowed[i]).not.toBe(changed[i]);
+		expect(keys('b')[i]).not.toBe(narrowed[i]);
+	}
+});
+
+it('pins both package kinds to one identity and rejects an invalid second kind', async () => {
+	const directory = await temporaryDirectory('fontsource-family-artifacts');
+	const fixture = recursiveFixture();
+	const { snapshot } = fixture;
+	const [family] = snapshot.families;
+	const { inputs, snapshotPath } = await writeBuildInputs(directory, fixture);
+	const out = join(directory, 'out');
+	const first = await buildArtifacts(['recursive'], { inputs, out });
+	expect(first.map((item) => item.kind)).toEqual(['static', 'variable']);
+	expect(first[0].artifact).toBe(first[1].artifact);
+	const digits = await readFile(
+		join(
+			out,
+			'prepared/recursive/static',
+			first[0].artifact,
+			'files/recursive-latin-400-normal.woff2',
+		),
+	);
+	await withFontContext(async (context) => {
+		expect((await inspectFont(context, digits)).features.gsub).toContain(
+			'pnum',
+		);
+	});
+	family.sources[0].axes[0].max = 2000;
+	await writeJson(snapshotPath, snapshot);
+	await expect(
+		buildArtifacts(['recursive'], { inputs, out }),
+	).rejects.toThrow();
+	family.sources[0].axes[0].max = 1000;
+	const { static: _removed, ...variableOnly } = family.distribution;
+	await writeJson(snapshotPath, {
+		...snapshot,
+		families: [{ ...family, distribution: variableOnly }],
+	});
+	const [latest] = await buildArtifacts(['recursive'], { inputs, out });
+	expect(latest.kind).toBe('variable');
+	expect(latest.artifact).not.toBe(first[0].artifact);
+});

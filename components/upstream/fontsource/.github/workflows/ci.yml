@@ -1,0 +1,137 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  # Don't let a later push replace a pending release merge.
+  queue: ${{ github.event_name == 'push' && 'max' || 'single' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  checks:
+    name: ${{ matrix.check }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ matrix.timeout }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { check: lint, timeout: 10 }
+          - { check: packages, timeout: 20 }
+          - { check: api, timeout: 30 }
+          - { check: website, timeout: 20 }
+          - { check: registry, timeout: 20 }
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: '2026.12.16'
+          sha256: 18b1203efc742337a38bac69d0ad0e083ac1209c1f0f5ba63d69cce79d5cc3c5
+          cache: false
+      - name: Lint GitHub Actions
+        if: ${{ matrix.check == 'lint' }}
+        run: mise run lint-workflows-ci
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Run workspace checks
+        env:
+          CHECK: ${{ matrix.check }}
+        run: mise run "check-$CHECK"
+
+  release-please:
+    name: Update tooling releases
+    environment: release
+    if: ${{ github.event_name == 'push' && github.repository == 'fontsource/fontsource' && github.ref == 'refs/heads/main' }}
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    outputs:
+      core: ${{ steps.tags.outputs.core }}
+      scss: ${{ steps.tags.outputs.scss }}
+      cli: ${{ steps.tags.outputs.cli }}
+
+    steps:
+      - name: Create release token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: fontsource
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
+
+      - name: Update the release PR or tag merged releases
+        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+      # Release Please can tag a merge while CI for an earlier push is running.
+      # Select by tested commit, even if another run already created the release.
+      - name: Find tooling tags on this commit
+        id: tags
+        shell: bash
+        run: |
+          git ls-remote --tags "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" |
+            while read -r sha ref; do
+              tag=${ref#refs/tags/}
+              tag=${tag%'^{}'}
+              if [[ $sha == "$GITHUB_SHA" && $tag =~ ^(cli|core|scss)-v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+                echo "${BASH_REMATCH[1]}=$tag"
+              fi
+            done >> "$GITHUB_OUTPUT"
+
+  publish-core:
+    needs: release-please
+    if: ${{ needs.release-please.outputs.core != '' }}
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing in the release job.
+    uses: $/.github/workflows/release.yml
+    with:
+      release_tag: ${{ needs.release-please.outputs.core }}
+
+  publish-scss:
+    needs: release-please
+    if: ${{ needs.release-please.outputs.scss != '' }}
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing in the release job.
+    uses: $/.github/workflows/release.yml
+    with:
+      release_tag: ${{ needs.release-please.outputs.scss }}
+
+  publish-cli:
+    needs: [release-please, publish-core]
+    if: >-
+      ${{ !cancelled() &&
+      needs.release-please.result == 'success' &&
+      needs.release-please.outputs.cli != '' &&
+      (needs.release-please.outputs.core == '' || needs.publish-core.result == 'success') }}
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing in the release job.
+    uses: $/.github/workflows/release.yml
+    with:
+      release_tag: ${{ needs.release-please.outputs.cli }}

@@ -1,0 +1,76 @@
+---
+title: Magic Card
+date: 2024-07-07
+description: A spotlight effect that follows your mouse cursor and highlights borders on hover.
+author: dillionverma, Yeom-JinHo
+published: true
+---
+
+<ComponentPreview name="magic-card-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @magicui/magic-card
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<InstallDependencies />
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="magic-card" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Examples
+
+### Orb
+
+<ComponentPreview name="magic-card-demo-2" />
+
+The orb blend mode follows your Tailwind `dark` variant, so no theme provider is required.
+
+## Usage
+
+```tsx showLineNumbers
+import { MagicCard } from "@/components/ui/magic-card"
+```
+
+```tsx showLineNumbers
+<MagicCard>
+  <div className="p-4">
+    <p>Hello World</p>
+    <span>Hover me</span>
+  </div>
+</MagicCard>
+```
+
+## Props
+
+### MagicCard
+
+`MagicCard` also accepts all standard `div` props.
+
+<PropsTable />
+
+Pointer-tracking animations are automatically disabled when `prefers-reduced-motion: reduce` is enabled.

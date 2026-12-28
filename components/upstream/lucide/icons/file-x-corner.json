@@ -1,0 +1,21 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ericfennis",
+    "danielbayley"
+  ],
+  "use-cases": [],
+  "tags": [
+    "$extends:file-x"
+  ],
+  "categories": [
+    "$extends:file-x"
+  ],
+  "aliases": [
+    {
+      "name": "file-x-2",
+      "deprecated": true,
+      "deprecationReason": "alias.name"
+    }
+  ]
+}

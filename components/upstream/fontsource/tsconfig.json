@@ -1,0 +1,12 @@
+{
+	"exclude": ["node_modules"],
+	"references": [
+		{ "path": "api" },
+		{ "path": "packages/cli" },
+		{ "path": "packages/core" },
+		{ "path": "packages/packager" },
+		{ "path": "packages/publish" },
+		{ "path": "website" }
+	],
+	"files": []
+}

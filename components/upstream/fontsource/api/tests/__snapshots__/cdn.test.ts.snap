@@ -1,0 +1,238 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`cdn routes > pins candidates explicitly without advancing floating selectors or the download pair 1`] = `
+{
+  "candidate": "@font-face {
+  font-family: 'New Math';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/abel@6.0.0-rc.0/full-400-normal.woff2) format(woff2);
+}",
+  "download": {
+    "state": "building",
+    "version": "5.0.0",
+  },
+  "latest": "@font-face {
+  font-family: 'Abel';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/abel@5.0.0/latin-400-normal.woff2) format(woff2), url(https://cdn.jsdelivr.net/fontsource/fonts/abel@5.0.0/latin-400-normal.woff) format(woff);
+  unicode-range: U+0000-00FF;
+}",
+}
+`;
+
+exports[`cdn routes > preserves the published variable index and numbered slices 1`] = `
+{
+  "body": "@font-face {
+  font-family: 'New Variable';
+  font-style: oblique -12.5deg 0deg;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/new-variable:vf@6.0.0/japanese-wght-normal-12.woff2) format('woff2-variations');
+  unicode-range: U+42;
+}
+
+@font-face {
+  font-family: 'New Variable';
+  font-style: oblique -12.5deg 0deg;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/new-variable:vf@6.0.0/japanese-wght-normal-7.woff2) format('woff2-variations');
+  unicode-range: U+41;
+}",
+  "headers": {
+    "cacheControl": "public, max-age=31536000, immutable",
+    "cdnCacheControl": "public, max-age=31536000, immutable",
+    "contentType": "text/css; charset=utf-8",
+    "edgeCacheControl": "public, max-age=31536000, immutable",
+    "etag": "<etag>",
+    "lastModified": "<last-modified>",
+  },
+  "status": 200,
+}
+`;
+
+exports[`cdn routes > public asset outputs > generates correct CSS output 1`] = `
+{
+  "body": "@font-face {
+  font-family: 'Abel';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/abel@5.0.0/latin-400-normal.woff2) format(woff2), url(https://cdn.jsdelivr.net/fontsource/fonts/abel@5.0.0/latin-400-normal.woff) format(woff);
+  unicode-range: U+0000-00FF;
+}",
+  "headers": {
+    "cacheControl": "public, max-age=86400, stale-while-revalidate=604800",
+    "cdnCacheControl": "public, max-age=86400, stale-while-revalidate=604800",
+    "contentType": "text/css; charset=utf-8",
+    "edgeCacheControl": "public, max-age=900, stale-if-error=604800",
+    "etag": "<etag>",
+    "lastModified": "<last-modified>",
+  },
+  "status": 200,
+}
+`;
+
+exports[`cdn routes > public asset outputs > generates variable CSS output 1`] = `
+"@font-face {
+  font-family: 'Recursive Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/recursive:vf@5.0.0/latin-mono-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF;
+}"
+`;
+
+exports[`cdn routes > public asset outputs > serves minified CSS aliases 1`] = `"@font-face{font-family:'Family Pack';font-style:normal;font-display:swap;font-weight:400;src:url(https://cdn.jsdelivr.net/fontsource/fonts/familypack@5.0.0/latin-400-normal.woff2) format(woff2),url(https://cdn.jsdelivr.net/fontsource/fonts/familypack@5.0.0/latin-400-normal.woff) format(woff);unicode-range:U+0000-00FF;}@font-face{font-family:'Family Pack';font-style:normal;font-display:swap;font-weight:700;src:url(https://cdn.jsdelivr.net/fontsource/fonts/familypack@5.0.0/latin-700-normal.woff2) format(woff2),url(https://cdn.jsdelivr.net/fontsource/fonts/familypack@5.0.0/latin-700-normal.woff) format(woff);unicode-range:U+0000-00FF;}"`;
+
+exports[`cdn routes > renders exact manifest entrypoints without legacy catalog coverage or formats 1`] = `
+{
+  "floating": {
+    "body": "@font-face{font-family:'New Math';font-style:normal;font-display:swap;font-weight:400;src:url(https://cdn.jsdelivr.net/fontsource/fonts/new-math@6.0.0/full-400-normal.woff2) format(woff2);}",
+    "headers": {
+      "cacheControl": "public, max-age=86400, stale-while-revalidate=604800",
+      "cdnCacheControl": "public, max-age=86400, stale-while-revalidate=604800",
+      "contentType": "text/css; charset=utf-8",
+      "edgeCacheControl": "public, max-age=900, stale-if-error=604800",
+      "etag": "<etag>",
+      "lastModified": "<last-modified>",
+    },
+    "status": 200,
+  },
+  "pinned": {
+    "body": "@font-face {
+  font-family: 'New Math';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/new-math@6.0.0/full-400-normal.woff2) format(woff2);
+}",
+    "headers": {
+      "cacheControl": "public, max-age=31536000, immutable",
+      "cdnCacheControl": "public, max-age=31536000, immutable",
+      "contentType": "text/css; charset=utf-8",
+      "edgeCacheControl": "public, max-age=31536000, immutable",
+      "etag": "<etag>",
+      "lastModified": "<last-modified>",
+    },
+    "status": 200,
+  },
+}
+`;
+
+exports[`cdn routes > reports a failed asynchronous download build 1`] = `
+{
+  "body": {
+    "error": "Artifact build failed",
+    "status": 502,
+  },
+  "headers": {
+    "cacheControl": "no-store",
+    "cdnCacheControl": "no-store",
+    "contentType": "application/json",
+    "edgeCacheControl": "no-store",
+  },
+  "status": 502,
+}
+`;
+
+exports[`cdn routes > resolves downloads from published packages absent from the catalog: {"static":["6.0.0"],"variable":["6.0.1"]} 1`] = `
+{
+  "body": {
+    "state": "building",
+    "version": "6.0.0",
+  },
+  "headers": {
+    "cacheControl": "no-store",
+    "cdnCacheControl": "no-store",
+    "contentType": "application/json",
+    "edgeCacheControl": "no-store",
+  },
+  "status": 202,
+}
+`;
+
+exports[`cdn routes > resolves downloads from published packages absent from the catalog: {"static":["6.0.0"],"variable":[]} 1`] = `
+{
+  "body": {
+    "state": "building",
+    "version": "6.0.0",
+  },
+  "headers": {
+    "cacheControl": "no-store",
+    "cdnCacheControl": "no-store",
+    "contentType": "application/json",
+    "edgeCacheControl": "no-store",
+  },
+  "status": 202,
+}
+`;
+
+exports[`cdn routes > resolves downloads from published packages absent from the catalog: {"static":[],"variable":["6.0.1"]} 1`] = `
+{
+  "body": {
+    "state": "building",
+    "version": "6.0.1",
+  },
+  "headers": {
+    "cacheControl": "no-store",
+    "cdnCacheControl": "no-store",
+    "contentType": "application/json",
+    "edgeCacheControl": "no-store",
+  },
+  "status": 202,
+}
+`;
+
+exports[`cdn routes > resolves downloads from published packages absent from the catalog: {"static":[],"variable":[]} 1`] = `
+{
+  "body": {
+    "error": "Unable to resolve download: no published versions available",
+    "status": 404,
+  },
+  "headers": {
+    "cacheControl": "public, max-age=60",
+    "cdnCacheControl": "public, max-age=60",
+    "contentType": "application/json",
+    "edgeCacheControl": "public, max-age=60",
+  },
+  "status": 404,
+}
+`;
+
+exports[`cdn routes > returns 502 when the artifact builder fails 1`] = `
+{
+  "body": {
+    "error": "Artifact build failed",
+    "status": 502,
+  },
+  "headers": {
+    "cacheControl": "no-store",
+    "cdnCacheControl": "no-store",
+    "contentType": "application/json",
+    "edgeCacheControl": "no-store",
+  },
+  "status": 502,
+}
+`;
+
+exports[`cdn routes > returns 502 when version lookup upstream fails 1`] = `
+{
+  "body": {
+    "error": "Bad Gateway. Failed to fetch https://data.jsdelivr.com/v1/packages/npm/@fontsource/recursive: 500",
+    "status": 502,
+  },
+  "headers": {
+    "cacheControl": "no-store",
+    "cdnCacheControl": "no-store",
+    "contentType": "application/json",
+    "edgeCacheControl": "no-store",
+  },
+  "status": 502,
+}
+`;

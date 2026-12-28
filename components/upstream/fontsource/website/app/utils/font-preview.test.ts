@@ -1,0 +1,389 @@
+import { describe, expect, it } from 'vitest';
+
+import {
+	getFamilyWeightLabel,
+	getFontFamilyStack,
+	getRegistrySourcePreviewCSS,
+	selectRegistryPreviewSource,
+	specimenSettings,
+	withColorPreview,
+} from './font-preview';
+import type { RegistryFamily, RegistrySource } from './registry';
+
+const registry: RegistryFamily = {
+	id: 'example',
+	family: 'Example',
+	provider: 'fontsource',
+	status: 'active',
+	classifications: ['sans-serif'],
+	tags: [],
+	sourceModified: '2026-08-01',
+	axes: [],
+	languages: [],
+	license: {
+		id: 'OFL-1.1',
+		url: 'https://example.com/license',
+		text: 'License text',
+	},
+	provenance: { type: 'registry' },
+	sources: [],
+	previewSource: 'source',
+	distribution: {
+		static: [],
+		characters: { type: 'all' },
+	},
+};
+
+describe('getFamilyWeightLabel', () => {
+	it('shows the same range for a variable preview and its published weights', () => {
+		const range = { min: 100, max: 900, default: 400 };
+		for (const weights of [[400], [100, 400, 900]]) {
+			expect(getFamilyWeightLabel({ variable: true, weights }, range)).toBe(
+				'Weights 100–900',
+			);
+		}
+	});
+
+	it('prefers the installed package range over a newer preview source', () => {
+		expect(
+			getFamilyWeightLabel(
+				{ variable: true, weights: [400], weightRange: '300–800' },
+				{ min: 100, max: 900, default: 400 },
+			),
+		).toBe('Weights 300–800');
+	});
+
+	it('counts fixed weights even when another axis is variable', () => {
+		expect(getFamilyWeightLabel({ variable: true, weights: [400] }, 400)).toBe(
+			'1 weight',
+		);
+		expect(
+			getFamilyWeightLabel({ variable: false, weights: [400, 700] }, 400),
+		).toBe('2 weights');
+	});
+});
+
+describe('getFontFamilyStack', () => {
+	it('uses the static family when variable metadata is unavailable', () => {
+		const metadata = {
+			id: 'fraunces',
+			family: 'Fraunces',
+			variable: true,
+		};
+
+		expect(getFontFamilyStack(metadata, false, registry)).toBe(
+			'"Fraunces", "Fallback Outline"',
+		);
+		expect(getFontFamilyStack(metadata, true, registry)).toBe(
+			'"Fraunces Variable", "Fallback Outline"',
+		);
+	});
+
+	it('uses a Registry preview context instead of family IDs', () => {
+		const metadata = {
+			id: 'unrelated-name',
+			family: 'Specialist',
+			variable: false,
+		};
+
+		expect(
+			getFontFamilyStack(metadata, false, {
+				...registry,
+				previewContext: {
+					fallbackFamilies: ['Noto Sans JP', 'sans-serif'],
+				},
+			}),
+		).toContain('"Noto Sans JP", sans-serif');
+	});
+});
+
+describe('getRegistrySourcePreviewCSS', () => {
+	const staticSource = {
+		sha256: 'static-400',
+		filename: 'example.ttf',
+		path: 'files/example.ttf',
+		format: 'ttf',
+		size: 1,
+		glyphCount: 1,
+		codepointCount: 1,
+		downloadUrl: '/v1/registry/sources/static-400',
+		capabilitiesUrl: '/v1/registry/sources/static-400/capabilities',
+		fontVersion: null,
+		style: 'normal',
+		type: 'static',
+		weight: 400,
+	} satisfies RegistrySource;
+
+	it('loads the exact static Registry source', () => {
+		expect(getRegistrySourcePreviewCSS(staticSource)).toMatchInlineSnapshot(`
+			"@font-face {
+			  font-family: 'Fontsource Registry Preview';
+			  font-style: normal;
+			  font-display: swap;
+			  font-weight: 400;
+			  src: url(https://api.fontsource.org/v1/registry/sources/static-400) format(truetype);
+			}"
+		`);
+	});
+
+	it('lets the browser choose a color source without preloading the original preview', () => {
+		const preview = withColorPreview(
+			{
+				...registry,
+				sources: [{ ...staticSource, previewUrl: '/preview.woff2' }],
+				distribution: {
+					characters: { type: 'all' },
+					static: [
+						{ style: 'normal', weight: 400, source: staticSource.sha256 },
+					],
+				},
+			},
+			[
+				{
+					weight: 400,
+					style: 'normal',
+					unicodeRange: '',
+					sources: [
+						{ filename: 'emoji.woff2', format: 'woff2', tech: 'color-COLRv1' },
+						{ filename: 'emoji-svg.woff2', format: 'woff2', tech: 'color-SVG' },
+					],
+				},
+			],
+			'https://example.com/build/index.css',
+		);
+		const source = preview.sources[0];
+		expect.assert(source);
+		expect(source.previewUrl).toBeUndefined();
+		expect(getRegistrySourcePreviewCSS(source)).toContain(
+			'src: url(https://example.com/build/files/emoji.woff2) format(woff2) tech(color-COLRv1), url(https://example.com/build/files/emoji-svg.woff2) format(woff2) tech(color-SVG);',
+		);
+	});
+
+	it('uses all-axis outlines and ordinary subsets together when COLRv1 cannot paint', () => {
+		const colorFace = (axisKey: 'MORF' | 'full') => ({
+			axisKey,
+			style: 'normal' as const,
+			weight: '100 900',
+			unicodeRange: 'U+20, U+41',
+			sources: [
+				{
+					filename: `${axisKey}.woff2`,
+					format: 'woff2' as const,
+					tech: 'color-COLRv1' as const,
+				},
+				{ filename: `${axisKey}-mono.woff2`, format: 'woff2' as const },
+			],
+		});
+		const preview = withColorPreview(
+			{
+				...registry,
+				sources: [
+					{
+						...staticSource,
+						type: 'variable',
+						previewUrl: '/preview.woff2',
+						axes: ['MORF', 'SHLN'].map((tag) => ({
+							tag,
+							min: 0,
+							max: 100,
+							default: 0,
+						})),
+					},
+				],
+			},
+			[
+				colorFace('MORF'),
+				colorFace('full'),
+				{
+					axisKey: 'full',
+					style: 'normal',
+					weight: '100 900',
+					unicodeRange: 'U+20, U+42',
+					sources: [{ filename: 'plain.woff2', format: 'woff2' }],
+				},
+			],
+			'https://example.com/build/index.css',
+			[staticSource.sha256],
+		);
+		const [source] = preview.sources;
+		expect.assert(source);
+		expect(source.previewUrl).toBeUndefined();
+		const css = getRegistrySourcePreviewCSS(source);
+		expect(css).toContain('https://api.fontsource.org/preview.woff2');
+		expect(css).toContain('@supports not font-tech(color-COLRv1)');
+		expect(css).toContain('https://example.com/build/files/full-mono.woff2');
+		expect(css).toContain('unicode-range: U+20, U+41;');
+		expect(css).toContain('https://example.com/build/files/plain.woff2');
+		expect(css).not.toContain('MORF-mono');
+	});
+
+	it('preserves a variable source weight range', () => {
+		const source = {
+			...staticSource,
+			sha256: 'variable-standard',
+			filename: 'example.otf',
+			path: 'files/example.otf',
+			format: 'otf',
+			downloadUrl: '/v1/registry/sources/variable-standard',
+			capabilitiesUrl: '/v1/registry/sources/variable-standard/capabilities',
+			style: 'italic',
+			type: 'variable',
+			weight: { min: 100, max: 900, default: 450 },
+			axes: [{ tag: 'wght', min: 100, max: 900, default: 450 }],
+		} satisfies RegistrySource;
+
+		expect(getRegistrySourcePreviewCSS(source)).toMatchInlineSnapshot(`
+			"@font-face {
+			  font-family: 'Fontsource Registry Preview';
+			  font-style: italic;
+			  font-display: swap;
+			  font-weight: 100 900;
+			  src: url(https://api.fontsource.org/v1/registry/sources/variable-standard) format(opentype);
+			}"
+		`);
+	});
+
+	it('keeps a variable weight range when the source declares a package variant', () => {
+		const source = {
+			...staticSource,
+			sha256: 'variable-standard',
+			filename: 'example.ttf',
+			path: 'files/example.ttf',
+			format: 'ttf',
+			downloadUrl: '/v1/registry/sources/variable-standard',
+			capabilitiesUrl: '/v1/registry/sources/variable-standard/capabilities',
+			style: 'normal',
+			declaredVariant: { weight: 400, style: 'normal' },
+			type: 'variable',
+			weight: { min: 100, max: 900, default: 400 },
+			axes: [{ tag: 'wght', min: 100, max: 900, default: 400 }],
+		} satisfies RegistrySource;
+
+		expect(getRegistrySourcePreviewCSS(source)).toContain(
+			'font-weight: 100 900;',
+		);
+		const previewCSS = getRegistrySourcePreviewCSS({
+			...source,
+			previewUrl: `${source.downloadUrl}/preview/1.woff2`,
+		});
+		expect(previewCSS).toMatchInlineSnapshot(`
+			"@font-face {
+			  font-family: 'Fontsource Registry Preview';
+			  font-style: normal;
+			  font-display: swap;
+			  font-weight: 100 900;
+			  src: url(https://api.fontsource.org/v1/registry/sources/variable-standard/preview/1.woff2) format(woff2), url(https://api.fontsource.org/v1/registry/sources/variable-standard) format(truetype);
+			}"
+		`);
+	});
+
+	it('supports a source-specific preview family name', () => {
+		expect(
+			getRegistrySourcePreviewCSS(staticSource, 'Preview static-400'),
+		).toContain("font-family: 'Preview static-400';");
+	});
+
+	it('ignores an invalid source URL instead of breaking the preview', () => {
+		expect(
+			getRegistrySourcePreviewCSS({
+				...staticSource,
+				downloadUrl: 'https://%',
+			}),
+		).toBe('');
+	});
+});
+
+describe('selectRegistryPreviewSource', () => {
+	const staticNormal = {
+		sha256: 'static-normal-400',
+		filename: 'normal.ttf',
+		path: 'files/normal.ttf',
+		format: 'ttf',
+		size: 1,
+		glyphCount: 1,
+		codepointCount: 1,
+		downloadUrl: '/normal.ttf',
+		capabilitiesUrl: '/normal.json',
+		fontVersion: null,
+		style: 'normal',
+		type: 'static',
+		weight: 400,
+	} satisfies RegistrySource;
+	const staticItalic = {
+		...staticNormal,
+		sha256: 'static-italic-700',
+		filename: 'italic.ttf',
+		downloadUrl: '/italic.ttf',
+		capabilitiesUrl: '/italic.json',
+		style: 'italic',
+		weight: 700,
+	} satisfies RegistrySource;
+	const variableItalic = {
+		...staticItalic,
+		sha256: 'variable-italic',
+		filename: 'italic-variable.ttf',
+		downloadUrl: '/italic-variable.ttf',
+		capabilitiesUrl: '/italic-variable.json',
+		type: 'variable',
+		weight: { min: 100, max: 900, default: 400 },
+		axes: [{ tag: 'wght', min: 100, max: 900, default: 400 }],
+	} satisfies RegistrySource;
+	const family = {
+		...registry,
+		sources: [staticNormal, staticItalic, variableItalic],
+		previewSource: staticNormal.sha256,
+		distribution: {
+			static: [
+				{ weight: 400, style: 'normal', source: staticNormal.sha256 },
+				{ weight: 700, style: 'italic', source: staticItalic.sha256 },
+			],
+			variable: [
+				{
+					axisKey: 'standard',
+					style: 'italic',
+					source: variableItalic.sha256,
+				},
+			],
+			characters: { type: 'all' as const },
+		},
+	} satisfies RegistryFamily;
+
+	it('follows the selected variable style source', () => {
+		expect(
+			selectRegistryPreviewSource(family, {
+				variableAvailable: true,
+				style: 'italic',
+				weight: 600,
+			}),
+		).toBe(variableItalic);
+	});
+
+	it('uses the nearest distributed static source', () => {
+		expect(
+			selectRegistryPreviewSource(family, {
+				variableAvailable: false,
+				style: 'italic',
+				weight: 600,
+			}),
+		).toBe(staticItalic);
+	});
+
+	it('falls back to the registry preview source', () => {
+		expect(
+			selectRegistryPreviewSource(family, {
+				variableAvailable: true,
+				style: 'normal',
+				weight: 400,
+			}),
+		).toBe(staticNormal);
+	});
+});
+
+it('preserves fractional axes and explicitly disabled features in preview CSS', () => {
+	expect(
+		specimenSettings({ opsz: 12.5, wght: 450 }, { liga: false, tnum: true }),
+	).toEqual({
+		fontVariationSettings: '"opsz" 12.5, "wght" 450',
+		fontFeatureSettings: '"liga" 0, "tnum" 1',
+	});
+});

@@ -1,0 +1,33 @@
+.feedback {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	padding-block: 10px;
+	font-size: 0.875rem;
+	color: var(--fs-muted);
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+
+	&[data-role='alert'] {
+		border-inline-start: 3px solid var(--fs-danger);
+		padding-inline-start: 12px;
+		color: var(--fs-ink);
+	}
+
+	> div {
+		flex: 1 1 240px;
+		min-width: 0;
+	}
+
+	strong {
+		display: block;
+		color: var(--fs-ink);
+		margin-bottom: 4px;
+	}
+
+	button {
+		min-height: var(--fs-target-size);
+		color: var(--fs-action);
+	}
+}

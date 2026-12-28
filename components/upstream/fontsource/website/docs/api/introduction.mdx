@@ -1,0 +1,43 @@
+---
+title: API Overview
+description: Get started with the public, read-only Fontsource API and its request limits.
+---
+
+# API Overview
+
+The Fontsource API is public and read-only. [Browse the API reference](/docs/api/reference) for request parameters, response fields and examples, or [download the OpenAPI document](https://api.fontsource.org/openapi.json) to generate a client.
+
+## Your First Request
+
+Use [List Fonts](/docs/api/reference/listFonts) to find a family. For example, to look up Cardo:
+
+```sh
+curl 'https://api.fontsource.org/v1/fonts?id=cardo'
+```
+
+The response is an array. Use the `id` of a matching family to [find its font files](/docs/api/font-id) or [look up its download statistics](/docs/api/reference/getFontStats).
+
+For original font files, licensing and language coverage, see [Working with the Registry](/docs/api/registry).
+
+## HTTP Status Codes
+
+| Code | Description |
+| --- | --- |
+| `200` | The request was successful. |
+| `202` | The archive is being built. Retry after the interval in `Retry-After`. |
+| `304` | The resource has not changed. Reuse the cached response. |
+| `400` | The request was malformed. |
+| `404` | The requested resource was not found. |
+| `422` | The request could not be processed. |
+| `429` | The request was rate limited. |
+| `500` | An internal server error occurred. |
+| `502` | The API could not retrieve or build the requested resource. |
+
+If the response includes an `ETag`, send it in the `If-None-Match` header on your next request to check for changes.
+
+## Limits
+
+- We reserve the right to add more properties to objects, but will never change or remove them.
+- While the intention is not to throttle the API, we reserve the right to do so if necessary under fair use. The current hard limit is 2500 requests per 10 seconds but constant usage at this rate can result in a temporary ban.
+
+[Support Fontsource](/support)

@@ -1,0 +1,24 @@
+{
+	"name": "@fontsource-utils/registry-client",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"description": "Bounded, cancellable reads for Fontsource registry inputs.",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"test": "vitest run",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@fontsource-utils/api": "workspace:*",
+		"ky": "2.3.0"
+	},
+	"devDependencies": {
+		"@fontsource-utils/testing": "workspace:*",
+		"@types/node": "catalog:node24",
+		"typescript": "catalog:",
+		"vitest": "catalog:"
+	}
+}

@@ -1,0 +1,54 @@
+---
+title: Finding Font Files
+description: Check which weights, styles and subsets a family provides before requesting a file.
+---
+
+# Finding Font Files
+
+Use the package manifest to find the files a font family provides. A family can match both `weights=700` and `styles=italic` without providing a bold italic file. For example, Cardo has a regular italic face and a bold upright face, but no bold italic face.
+
+## Find a Package
+
+1. [Search for a family](/docs/api/reference/listFonts) to get its font ID.
+2. Look up the ID in [List Published Packages](/docs/api/reference/listPublishedPackages). Choose `static` or `variable`. If a key is missing, that kind of package isn't available.
+3. Request the [package manifest](/docs/api/reference/getPackageOutput) for that exact version. If you're inspecting an installed package, use its installed version instead.
+
+## Check the Available Files
+
+Each entry in `manifest.faces` describes a face and lists its source files. This example prints the URLs for Cardo's Latin italic face at weight 400. Change the weight to 700 and no files match.
+
+```js
+const api = 'https://api.fontsource.org';
+
+async function read(path) {
+  const response = await fetch(api + path);
+  if (!response.ok) throw new Error(path + ': ' + response.status);
+  return response.json();
+}
+
+const packages = await read('/v1/packages');
+const version = packages.cardo?.static;
+if (!version) throw new Error('No static package for Cardo');
+
+const { manifest } = await read('/v1/packages/cardo/static/' + version);
+for (const face of manifest.faces) {
+  if (face.subset !== 'latin' || Number(face.weight) !== 400 || face.style !== 'italic') continue;
+
+  for (const source of face.sources) {
+    // The CDN tag already contains the family ID.
+    const file = source.filename.replace(/^cardo-/, '');
+    const url = api + '/fonts/cardo@' + version + '/' + file;
+    console.log(face.weight, face.style, face.subset, url);
+  }
+}
+```
+
+## CSS and Font Files
+
+To find all the files a stylesheet uses, follow the indices in `manifest.entrypoints` in order. For example, each index in `manifest.entrypoints['index.css']` selects a face in `manifest.faces`.
+
+Use the same package tag for the [stylesheet](/docs/api/reference/getCssFile) and its [font files](/docs/api/reference/getBinaryAsset). For example, `cardo@latest` follows the current static release. For reproducible builds, replace `latest` with an [exact version](/docs/api/reference/getFontVersions).
+
+For a variable package, choose `variable` in the package lookup and add `:vf` to the family ID, as in `inter:vf@latest`. A face can cover a range of weights.
+
+To download a whole family instead of individual files, [request a ZIP archive](/docs/api/reference/downloadFont).

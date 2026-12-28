@@ -1,0 +1,48 @@
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+
+import * as css from '@ayuhito/unicode-set/css';
+import { parseNam, parseSlices } from '@fontsource-utils/providers/nam';
+import { describe, expect, it } from 'vitest';
+
+import { registryData } from './data.ts';
+import { readEmojiDefinitions } from './providers/google-emoji.ts';
+
+const fixture = (directory: string, filename: string): Promise<string> =>
+	readFile(
+		resolve(import.meta.dirname, 'fixtures', directory, filename),
+		'utf8',
+	);
+
+it('derives standalone emoji coverage from the same numbered web faces', async () => {
+	const definitions = await readEmojiDefinitions(
+		resolve(registryData, 'google-web'),
+	);
+	const web = definitions.get('kablammo-emoji-web');
+	expect(web?.slices?.length).toBeGreaterThan(0);
+	expect(definitions.get('kablammo-emoji')).toEqual({
+		unicodeRange: web?.unicodeRange,
+		source: web?.source,
+	});
+});
+
+describe('NAM normalization', () => {
+	it('normalizes machine-readable NAM files into minimal ranges', async () => {
+		const codepoints = parseNam(
+			await fixture('nam-files', 'latin_unique-glyphs.nam'),
+		);
+		expect(codepoints.size).toBeGreaterThan(100);
+		expect(css.format(parseNam('0x42\n0x41\n0x42\n0x45'))).toBe(
+			'U+0041-0042, U+0045',
+		);
+	});
+
+	it('keeps Google slice priority and rejects invalid Unicode scalars', async () => {
+		const slices = parseSlices(await fixture('slices', 'japanese_default.txt'));
+		expect(slices).toHaveLength(120);
+		expect(slices[0]?.has(0x20)).toBe(true);
+		expect(() => parseNam('0xD800 SURROGATE')).toThrow(
+			'Invalid Unicode scalar',
+		);
+	});
+});

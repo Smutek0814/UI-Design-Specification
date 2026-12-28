@@ -1,0 +1,61 @@
+{
+	"name": "@fontsource-utils/registry",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		"./concurrency": "./src/concurrency.ts",
+		"./catalog": "./src/artifact-catalog.ts",
+		"./published": "./src/published.ts",
+		"./submission-data": "./src/submission-data.ts",
+		"./artifacts": "./src/build-artifacts.ts",
+		"./family": "./src/build/family.ts",
+		"./inputs": "./src/build/inputs.ts",
+		"./prepared-output": "./src/build/prepared-output.ts",
+		"./testing": "./src/fixtures/testing.ts",
+		"./testing/publication": "./src/fixtures/publication.ts",
+		"./data": "./src/data.ts",
+		"./storage": "./src/catalog/storage.ts",
+		"./font-check": "./src/font-check.ts"
+	},
+	"scripts": {
+		"sync": "node scripts/sync.ts all",
+		"sync-community": "node scripts/sync.ts community",
+		"archive": "node scripts/archive.ts stage",
+		"promote": "node scripts/archive.ts promote",
+		"build-shard": "node scripts/build-shard.ts",
+		"build-artifacts": "node scripts/build-artifacts.ts",
+		"check-ots": "node scripts/check-ots.ts",
+		"check-font-files": "node scripts/check-font-files.ts",
+		"compare-google-web": "node scripts/compare-google-web.ts",
+		"generate": "node scripts/generate.ts",
+		"refresh-emoji": "node scripts/refresh-emoji.ts",
+		"refresh-specimens": "node scripts/refresh-specimens.ts",
+		"validate": "node scripts/validate.ts",
+		"test": "pnpm --filter '@fontsource-utils/core' build && vitest run",
+		"typecheck": "pnpm --filter '@fontsource-utils/core' build && tsc --noEmit"
+	},
+	"dependencies": {
+		"@aws-sdk/client-s3": "^3.1191.0",
+		"@fontsource-utils/api": "workspace:*",
+		"@fontsource-utils/core": "workspace:*",
+		"@fontsource-utils/registry-client": "workspace:*",
+		"@fontsource-utils/sanitizer": "workspace:*",
+		"@fontsource-utils/telemetry": "workspace:*",
+		"esbuild": "catalog:",
+		"fastq": "^1.20.5",
+		"@ayuhito/unicode-set": "catalog:",
+		"zod": "4.6.7",
+		"@fontsource-utils/formats": "workspace:*",
+		"@fontsource-utils/providers": "workspace:*",
+		"@fontsource-utils/git": "workspace:*",
+		"@fontsource-utils/pipeline": "workspace:*"
+	},
+	"devDependencies": {
+		"@fontsource-utils/testing": "workspace:*",
+		"@fontsource-utils/font-fixtures": "workspace:*",
+		"@types/node": "catalog:node26",
+		"typescript": "catalog:",
+		"vitest": "catalog:"
+	}
+}

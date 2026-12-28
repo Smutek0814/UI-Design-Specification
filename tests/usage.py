@@ -59,7 +59,7 @@ def build_usage(src, rows, write):
         groups[key].append(row)
     contents = ["# 组件接入清单", "",
                 "按 ID 搜索对应分类，点击名称查看源码或 Kotlin 用法。每次构建从组件索引重新生成。",
-                "", "[接入步骤与公共 API](../../../docs/组件选型.md)", "",
+                "", "[接入步骤与公共 API](../../../docs/组件选型.md) · [外部库源码与验收](../../../docs/资源与验收.md)", "",
                 "| 分类 | 条目 | 用途与复验 |", "|---|---:|---|"]
     guides = dict(WEB)
     guides["mochi"] = ("Mochi", "先核对源码所在模块与目标平台，再用产品状态驱动控件。")

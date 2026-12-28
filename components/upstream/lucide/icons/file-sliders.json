@@ -1,0 +1,20 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "danielbayley"
+  ],
+  "use-cases": [],
+  "tags": [
+    "$extends:file",
+    "$extends:sliders-horizontal",
+    "configuration",
+    "preferences",
+    "system",
+    "admin",
+    "edit"
+  ],
+  "categories": [
+    "$extends:file",
+    "development"
+  ]
+}

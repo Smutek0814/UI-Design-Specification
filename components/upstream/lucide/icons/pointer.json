@@ -1,0 +1,22 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ericfennis"
+  ],
+  "use-cases": [],
+  "tags": [
+    "mouse",
+    "hand",
+    "finger",
+    "point",
+    "pointing",
+    "index finger",
+    "tap",
+    "touch",
+    "click",
+    "select"
+  ],
+  "categories": [
+    "cursors"
+  ]
+}

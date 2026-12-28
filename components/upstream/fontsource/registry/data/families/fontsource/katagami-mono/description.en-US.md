@@ -1,0 +1,1 @@
+Katagami Mono takes the squared forms of Katagami Sans and fits them to a cell five-eighths of an em wide. The capital I has serifs and the lowercase l ends in a tail, making both easier to distinguish from the digit 1 in code. Box-drawing characters and Braille patterns fit the same terminal grid.

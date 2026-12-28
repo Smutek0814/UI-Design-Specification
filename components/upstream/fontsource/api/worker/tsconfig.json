@@ -1,0 +1,16 @@
+{
+	"extends": "../tsconfig.json",
+	"compilerOptions": {
+		"module": "preserve",
+		"lib": ["es2022"],
+		"customConditions": ["workerd"],
+		"types": ["@cloudflare/vitest-plugin", "vite/client"]
+	},
+	"include": [
+		"./src/**/*.ts",
+		"./src/**/*.d.ts",
+		"../shared/**/*.ts",
+		"../shared/**/*.d.ts",
+		"../.cloudflare/types/index.d.ts"
+	]
+}

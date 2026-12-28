@@ -21,3 +21,7 @@
 - [Lucian](components/licenses/lucian.txt)
 - [Galaxy](components/licenses/galaxy.txt)
 - [Tailwind CSS](components/licenses/tailwindcss.txt)
+
+## 内置上游源码
+
+components/upstream 下 13 个源码目录分别保留各自授权、版权声明和包内许可。仓库与提交见 manifest.json，逐文件摘要见同名 .sha256。快照排除了依赖缓存及测试、文档音视频，长路径图像映射见 renamed。字体文件适用各字体随附条款。项目原创许可只适用于原创部分。

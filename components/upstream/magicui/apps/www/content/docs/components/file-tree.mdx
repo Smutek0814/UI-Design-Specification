@@ -1,0 +1,92 @@
+---
+title: File Tree
+date: 2023-07-20
+description: A component used to showcase the folder and file structure of a directory.
+author: dillionverma
+published: true
+---
+
+<ComponentPreview name="file-tree-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @magicui/file-tree
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<InstallDependencies />
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="file-tree" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { Tree } from "@/components/ui/file-tree"
+import type { TreeViewElement } from "@/components/ui/file-tree"
+```
+
+```tsx showLineNumbers
+const elements: TreeViewElement[] = [
+  {
+    id: "src",
+    type: "folder",
+    name: "src",
+    children: [
+      { id: "components", type: "folder", name: "components" },
+      { id: "app", type: "folder", name: "app" },
+      { id: "page", name: "page.tsx" },
+      { id: "layout", name: "layout.tsx" },
+    ],
+  },
+]
+
+<Tree elements={elements} />
+```
+
+When you pass `elements` and omit `children`, the tree is rendered from data and siblings are sorted automatically using a folders-first alphabetical order. Use `sort="none"` to preserve the input order, or pass a custom comparator.
+
+## Props
+
+### Tree
+
+<PropsTable name="file-tree.Tree" />
+
+### TreeViewElement
+
+<PropsTable name="file-tree.TreeViewElement" />
+
+### Folder
+
+<PropsTable name="file-tree.Folder" />
+
+### File
+
+<PropsTable name="file-tree.File" />
+
+### CollapseButton
+
+<PropsTable name="file-tree.CollapseButton" />

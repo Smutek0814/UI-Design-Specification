@@ -1,0 +1,24 @@
+{
+  "$schema": "../icon.schema.json",
+  "contributors": [
+    "ericfennis",
+    "karsa-mistmere",
+    "danielbayley"
+  ],
+  "use-cases": [],
+  "tags": [
+    "$extends:file",
+    "$group:code",
+    "script",
+    "gist",
+    "html",
+    "xml",
+    "property list",
+    "plist",
+    "source"
+  ],
+  "categories": [
+    "$extends:file",
+    "development"
+  ]
+}

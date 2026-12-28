@@ -1,0 +1,30 @@
+---
+title: Introduction
+description: Learn why and how to self-host open-source fonts with Fontsource.
+---
+
+# Introduction
+
+Fontsource packages open-source fonts as npm dependencies. Install a family and serve its font files from your own site. This is called **self-hosting**.
+
+## Advantages
+
+### 1. Performance
+
+Serving fonts from the same origin as your site can save the browser a separate DNS lookup and connection to a font provider. The speedup depends on your site and how you load the fonts.
+
+### 2. Version control
+
+Manage fonts like any other dependency. Pin a package version to control when your site picks up changes to the font.
+
+### 3. Privacy
+
+Visitors can load fonts directly from your site without sending font requests to a third-party provider.
+
+### 4. Offline
+
+Self-hosted fonts can work offline when your app caches the font files and stylesheets for offline use.
+
+### 5. Additional Fonts
+
+Fontsource also distributes [open-source fonts from other projects](https://github.com/fontsource/font-files).

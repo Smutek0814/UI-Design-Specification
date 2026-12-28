@@ -1,0 +1,111 @@
+---
+title: Variable Fonts
+description: Install, import, and configure variable font packages from Fontsource.
+---
+
+# Variable Fonts
+
+A variable font lets you adjust properties such as weight or width within a single file. Each adjustable property is called an **axis**. One variable font can be smaller than several static fonts when you need a range of weights.
+
+## 1. Install Package
+
+Install the variable package for your font family. For example, to use Nunito Sans:
+
+<PackageManagerCode cmd="@fontsource-variable/nunito-sans" />
+
+## 2. Import the Font
+
+After installing the package, you can import the font into your project like this:
+
+```jsx
+// Supports weights 200-1000 with one variable face per subset.
+import "@fontsource-variable/nunito-sans";
+```
+
+This imports the default variable face, usually the normal style across the full weight range. The CSS also uses `unicode-range`, so browsers can download just the font files needed for the text on the page. If you want an italic style or a different set of axes, import the corresponding CSS file instead:
+
+```jsx
+// Supports weights 200-1000 in italic style.
+import "@fontsource-variable/nunito-sans/wght-italic.css";
+```
+
+## 3. CSS
+
+Use `font-weight` to set the weight. To adjust width as well, replace the default import with the stylesheet that includes the width (`wdth`) and weight (`wght`) axes:
+
+```jsx
+import "@fontsource-variable/nunito-sans/wdth.css";
+```
+
+```css
+body {
+    font-family: "Nunito Sans Variable", sans-serif;
+    font-weight: 500;
+    font-stretch: 75%;
+}
+```
+
+Nunito Sans supports widths from 75% to 125%. A width of 100% is the font’s normal width, so 75% selects a condensed design. The available range depends on the font.
+
+## 4. Fallbacks
+
+Use `@supports` to provide a fallback for browsers without variable font support. This example uses a system font unless the browser supports font variations.
+
+```css
+body {
+    font-family: sans-serif;
+    font-weight: 500;
+}
+
+@supports (font-variation-settings: normal) {
+    body {
+        font-family: "Nunito Sans Variable", sans-serif;
+        font-stretch: 75%;
+    }
+}
+```
+
+## Understanding variable axes
+
+### Standard axes
+
+The registered axes are weight (`wght`), width (`wdth`), slant (`slnt`), optical size (`opsz`), and italic (`ital`). Not every font supports all five. Choose one of these imports for Nunito Sans, depending on the style and axes you need:
+
+```jsx
+import "@fontsource-variable/nunito-sans/wght.css";
+import "@fontsource-variable/nunito-sans/wdth-italic.css";
+import "@fontsource-variable/nunito-sans/opsz.css";
+```
+
+To use all available standard axes together, import `standard.css`. Add the italic stylesheet if you need italics too:
+
+```jsx
+import "@fontsource-variable/nunito-sans/standard.css";
+import "@fontsource-variable/nunito-sans/standard-italic.css";
+```
+
+> **Note:** Choose one axis combination per style. Importing multiple stylesheets for the same style doesn’t combine their axes.
+
+### Custom axes
+
+Some fonts have additional axes specific to their design. For example, Nunito Sans has a lowercase height axis (`YTLC`). Import its stylesheet and use `font-variation-settings` to set the axis value:
+
+```jsx
+import "@fontsource-variable/nunito-sans/ytlc.css";
+```
+
+```css
+body {
+    font-family: "Nunito Sans Variable", sans-serif;
+    font-variation-settings: "YTLC" 520;
+}
+```
+
+Check the font’s page for supported axes and ranges. The [Axis Registry](https://fonts.google.com/variablefonts#axis-definitions) explains what individual axes control.
+
+To include all available axes, use the `full` stylesheets instead:
+
+```jsx
+import "@fontsource-variable/nunito-sans/full.css";
+import "@fontsource-variable/nunito-sans/full-italic.css";
+```

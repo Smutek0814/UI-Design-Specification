@@ -1,0 +1,58 @@
+{
+	"name": "@fontsource-utils/core",
+	"version": "0.10.0",
+	"description": "A library for processing fonts for the Fontsource ecosystem.",
+	"type": "module",
+	"license": "MIT",
+	"homepage": "https://github.com/fontsource/fontsource/tree/main/packages/core#readme",
+	"bugs": {
+		"url": "https://github.com/fontsource/fontsource/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/fontsource/fontsource",
+		"directory": "packages/core"
+	},
+	"author": "Ayuhito <hello@ayuhito.com>",
+	"files": [
+		"dist"
+	],
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": "./dist/index.js",
+		"./css": "./dist/css/index.js",
+		"./inspection": "./dist/inspection/index.js",
+		"./variable": "./dist/variable.js",
+		"./package.json": "./package.json"
+	},
+	"dependencies": {
+		"@glypht/bundler-utils": "catalog:",
+		"@glypht/core": "catalog:",
+		"@ayuhito/unicode-set": "catalog:"
+	},
+	"devDependencies": {
+		"@fontsource-utils/font-fixtures": "workspace:*",
+		"@types/node": "catalog:node24",
+		"@vitest/coverage-v8": "catalog:",
+		"tsdown": "catalog:",
+		"typescript": "catalog:",
+		"vitest": "catalog:"
+	},
+	"scripts": {
+		"build": "tsdown",
+		"dev": "tsdown --watch",
+		"prepack": "pnpm run build",
+		"test": "vitest run",
+		"test:coverage": "vitest run --coverage",
+		"test:watch": "vitest",
+		"typecheck": "tsc --noEmit && tsc -p tsconfig.tests.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"engines": {
+		"node": ">=24.24.0"
+	}
+}

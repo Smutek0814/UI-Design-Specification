@@ -1,0 +1,529 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`buildFont integration with real fixtures > builds only explicit sparse static variants and removes variable axes 1`] = `
+{
+  "css": [
+    {
+      "content": "@font-face {
+  font-family: 'Recursive';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/recursive-latin-400-normal.woff2) format(woff2);
+  unicode-range: U+20-22;
+}",
+      "filenames": [
+        "400.css",
+        "latin.css",
+        "latin-400.css",
+        "index.css",
+      ],
+    },
+    {
+      "content": "@font-face {
+  font-family: 'Recursive';
+  font-style: oblique 15deg;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./files/recursive-latin-700-italic.woff2) format(woff2);
+  unicode-range: U+20-22;
+}",
+      "filenames": [
+        "700-italic.css",
+        "latin-italic.css",
+        "latin-700-italic.css",
+      ],
+    },
+  ],
+  "entrypoints": {
+    "400.css": [
+      0,
+    ],
+    "700-italic.css": [
+      1,
+    ],
+    "index.css": [
+      0,
+    ],
+    "latin-400.css": [
+      0,
+    ],
+    "latin-700-italic.css": [
+      1,
+    ],
+    "latin-italic.css": [
+      1,
+    ],
+    "latin.css": [
+      0,
+    ],
+  },
+  "faces": [
+    {
+      "axisKey": undefined,
+      "isVariable": false,
+      "sliceIndex": 0,
+      "sources": [
+        {
+          "filename": "recursive-latin-400-normal.woff2",
+          "format": "woff2",
+        },
+      ],
+      "stretch": null,
+      "style": "normal",
+      "subset": "latin",
+      "unicodeRange": "U+20-22",
+      "weight": 400,
+    },
+    {
+      "axisKey": undefined,
+      "isVariable": false,
+      "sliceIndex": 0,
+      "sources": [
+        {
+          "filename": "recursive-latin-700-italic.woff2",
+          "format": "woff2",
+        },
+      ],
+      "stretch": null,
+      "style": "oblique 15deg",
+      "subset": "latin",
+      "unicodeRange": "U+20-22",
+      "variantStyle": "italic",
+      "weight": 700,
+    },
+  ],
+  "files": [
+    {
+      "filename": "files/recursive-latin-400-normal.woff2",
+      "format": "woff2",
+    },
+    {
+      "filename": "files/recursive-latin-700-italic.woff2",
+      "format": "woff2",
+    },
+  ],
+}
+`;
+
+exports[`buildFont integration with real fixtures > deduplicates identical files and rejects distinct outputs at the same filename 1`] = `
+{
+  "css": [
+    {
+      "content": "@font-face {
+  font-family: 'Abel';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/abel-full-400-normal.woff2) format(woff2);
+}",
+      "filenames": [
+        "400.css",
+        "full.css",
+        "full-400.css",
+        "index.css",
+      ],
+    },
+  ],
+  "entrypoints": {
+    "400.css": [
+      0,
+    ],
+    "full-400.css": [
+      0,
+    ],
+    "full.css": [
+      0,
+    ],
+    "index.css": [
+      0,
+    ],
+  },
+  "faces": [
+    {
+      "axisKey": undefined,
+      "isVariable": false,
+      "sliceIndex": 0,
+      "sources": [
+        {
+          "filename": "abel-full-400-normal.woff2",
+          "format": "woff2",
+        },
+      ],
+      "stretch": null,
+      "style": "normal",
+      "subset": "full",
+      "unicodeRange": "",
+      "weight": 400,
+    },
+  ],
+  "files": [
+    {
+      "filename": "files/abel-full-400-normal.woff2",
+      "format": "woff2",
+    },
+  ],
+}
+`;
+
+exports[`buildFont integration with real fixtures > keeps named subset imports separate from numbered aggregate slices 1`] = `
+{
+  "css": [
+    {
+      "content": "@font-face {
+  font-family: 'Abel';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/abel-latin-400-normal.woff2) format(woff2);
+  unicode-range: U+20-22;
+}
+
+@font-face {
+  font-family: 'Abel';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/abel-japanese-400-normal-1.woff2) format(woff2);
+  unicode-range: U+41;
+}
+
+@font-face {
+  font-family: 'Abel';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/abel-japanese-400-normal-2.woff2) format(woff2);
+  unicode-range: U+42;
+}",
+      "filenames": [
+        "400.css",
+        "index.css",
+      ],
+    },
+    {
+      "content": "@font-face {
+  font-family: 'Abel';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/abel-latin-400-normal.woff2) format(woff2);
+  unicode-range: U+20-22;
+}",
+      "filenames": [
+        "latin.css",
+        "latin-400.css",
+      ],
+    },
+    {
+      "content": "@font-face {
+  font-family: 'Abel';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/abel-japanese-400-normal.woff2) format(woff2);
+  unicode-range: U+41-42;
+}",
+      "filenames": [
+        "japanese.css",
+        "japanese-400.css",
+      ],
+    },
+  ],
+  "entrypoints": {
+    "400.css": [
+      0,
+      2,
+      3,
+    ],
+    "index.css": [
+      0,
+      2,
+      3,
+    ],
+    "japanese-400.css": [
+      1,
+    ],
+    "japanese.css": [
+      1,
+    ],
+    "latin-400.css": [
+      0,
+    ],
+    "latin.css": [
+      0,
+    ],
+  },
+  "faces": [
+    {
+      "axisKey": undefined,
+      "isVariable": false,
+      "sliceIndex": 0,
+      "sources": [
+        {
+          "filename": "abel-latin-400-normal.woff2",
+          "format": "woff2",
+        },
+      ],
+      "stretch": null,
+      "style": "normal",
+      "subset": "latin",
+      "unicodeRange": "U+20-22",
+      "weight": 400,
+    },
+    {
+      "axisKey": undefined,
+      "isVariable": false,
+      "sliceIndex": 0,
+      "sources": [
+        {
+          "filename": "abel-japanese-400-normal.woff2",
+          "format": "woff2",
+        },
+      ],
+      "stretch": null,
+      "style": "normal",
+      "subset": "japanese",
+      "unicodeRange": "U+41-42",
+      "weight": 400,
+    },
+    {
+      "axisKey": undefined,
+      "isVariable": false,
+      "sliceIndex": 1,
+      "sources": [
+        {
+          "filename": "abel-japanese-400-normal-1.woff2",
+          "format": "woff2",
+        },
+      ],
+      "stretch": null,
+      "style": "normal",
+      "subset": "japanese",
+      "unicodeRange": "U+41",
+      "weight": 400,
+    },
+    {
+      "axisKey": undefined,
+      "isVariable": false,
+      "sliceIndex": 2,
+      "sources": [
+        {
+          "filename": "abel-japanese-400-normal-2.woff2",
+          "format": "woff2",
+        },
+      ],
+      "stretch": null,
+      "style": "normal",
+      "subset": "japanese",
+      "unicodeRange": "U+42",
+      "weight": 400,
+    },
+  ],
+  "files": [
+    {
+      "filename": "files/abel-latin-400-normal.woff2",
+      "format": "woff2",
+    },
+    {
+      "filename": "files/abel-japanese-400-normal.woff2",
+      "format": "woff2",
+    },
+    {
+      "filename": "files/abel-japanese-400-normal-1.woff2",
+      "format": "woff2",
+    },
+    {
+      "filename": "files/abel-japanese-400-normal-2.woff2",
+      "format": "woff2",
+    },
+  ],
+}
+`;
+
+exports[`buildFont integration with real fixtures > pins excluded axes and respects variable style selection 1`] = `
+{
+  "css": [
+    {
+      "content": "@font-face {
+  font-family: 'Recursive Variable';
+  font-style: oblique 15deg;
+  font-display: swap;
+  font-weight: 300 1000;
+  src: url(./files/recursive-latin-wght-italic.woff2) format('woff2-variations');
+  unicode-range: U+20-22;
+}",
+      "filenames": [
+        "wght-italic.css",
+        "index.css",
+      ],
+    },
+    {
+      "content": "@font-face {
+  font-family: 'Recursive Variable';
+  font-style: oblique 0deg 15deg;
+  font-display: swap;
+  font-weight: 300 1000;
+  src: url(./files/recursive-latin-full-normal.woff2) format('woff2-variations');
+  unicode-range: U+20-22;
+}",
+      "filenames": [
+        "full.css",
+      ],
+    },
+  ],
+  "entrypoints": {
+    "full.css": [
+      1,
+    ],
+    "index.css": [
+      0,
+    ],
+    "wght-italic.css": [
+      0,
+    ],
+  },
+  "faces": [
+    {
+      "axes": [
+        {
+          "default": 300,
+          "max": 1000,
+          "min": 300,
+          "tag": "wght",
+        },
+      ],
+      "axisKey": "wght",
+      "isVariable": true,
+      "sliceIndex": 0,
+      "sources": [
+        {
+          "filename": "recursive-latin-wght-italic.woff2",
+          "format": "woff2",
+        },
+      ],
+      "stretch": null,
+      "style": "oblique 15deg",
+      "subset": "latin",
+      "unicodeRange": "U+20-22",
+      "variantStyle": "italic",
+      "weight": "300 1000",
+    },
+    {
+      "axes": [
+        {
+          "default": 0,
+          "max": 1,
+          "min": 0,
+          "tag": "CASL",
+        },
+        {
+          "default": 0,
+          "max": 0,
+          "min": -15,
+          "tag": "slnt",
+        },
+        {
+          "default": 300,
+          "max": 1000,
+          "min": 300,
+          "tag": "wght",
+        },
+      ],
+      "axisKey": "full",
+      "isVariable": true,
+      "sliceIndex": 0,
+      "sources": [
+        {
+          "filename": "recursive-latin-full-normal.woff2",
+          "format": "woff2",
+        },
+      ],
+      "stretch": null,
+      "style": "oblique 0deg 15deg",
+      "subset": "latin",
+      "unicodeRange": "U+20-22",
+      "variantStyle": "normal",
+      "weight": "300 1000",
+    },
+  ],
+  "files": [
+    {
+      "filename": "files/recursive-latin-wght-italic.woff2",
+      "format": "woff2",
+    },
+    {
+      "filename": "files/recursive-latin-full-normal.woff2",
+      "format": "woff2",
+    },
+  ],
+}
+`;
+
+exports[`buildFont integration with real fixtures > preserves full coverage for compressed inputs and groups formats 1`] = `
+{
+  "css": [
+    {
+      "content": "@font-face {
+  font-family: 'Abel';
+  font-style: normal;
+  font-display: block;
+  font-weight: 400;
+  src: url(/fonts/abel-full-400-normal.woff2) format(woff2), url(/fonts/abel-full-400-normal.woff) format(woff);
+}",
+      "filenames": [
+        "400.css",
+        "full.css",
+        "full-400.css",
+        "index.css",
+      ],
+    },
+  ],
+  "entrypoints": {
+    "400.css": [
+      0,
+    ],
+    "full-400.css": [
+      0,
+    ],
+    "full.css": [
+      0,
+    ],
+    "index.css": [
+      0,
+    ],
+  },
+  "faces": [
+    {
+      "axisKey": undefined,
+      "isVariable": false,
+      "sliceIndex": 0,
+      "sources": [
+        {
+          "filename": "abel-full-400-normal.woff2",
+          "format": "woff2",
+        },
+        {
+          "filename": "abel-full-400-normal.woff",
+          "format": "woff",
+        },
+      ],
+      "stretch": null,
+      "style": "normal",
+      "subset": "full",
+      "unicodeRange": "",
+      "weight": 400,
+    },
+  ],
+  "files": [
+    {
+      "filename": "files/abel-full-400-normal.woff2",
+      "format": "woff2",
+    },
+    {
+      "filename": "files/abel-full-400-normal.woff",
+      "format": "woff",
+    },
+  ],
+}
+`;

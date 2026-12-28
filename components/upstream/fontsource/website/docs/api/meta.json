@@ -1,0 +1,11 @@
+{
+	"title": "API",
+	"defaultOpen": true,
+	"pages": [
+		"---API Guides---",
+		"introduction",
+		"font-id",
+		"registry",
+		"reference"
+	]
+}

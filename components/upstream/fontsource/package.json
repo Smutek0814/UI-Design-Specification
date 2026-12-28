@@ -1,0 +1,31 @@
+{
+	"name": "fontsource",
+	"version": "5.3.0",
+	"packageManager": "pnpm@12.29.0",
+	"author": "Ayuhito <hello@ayuhito.com>",
+	"license": "MIT",
+	"private": true,
+	"scripts": {
+		"fonts:publish": "node packages/publish/src/cli.ts",
+		"build": "pnpm --workspace-concurrency=1 --recursive --if-present run build",
+		"build:storybook": "pnpm --filter website build-storybook",
+		"build:packages": "pnpm --workspace-concurrency=1 --recursive --filter './packages/*' --if-present run build",
+		"check": "biome check --error-on-warnings .",
+		"ci": "mise run check",
+		"fix": "biome check --write .",
+		"knip": "knip --cache",
+		"pack:check": "pnpm --workspace-concurrency=1 --recursive --filter '@fontsource-utils/cli' --filter '@fontsource-utils/core' --filter '@fontsource-utils/scss' pack --dry-run",
+		"test": "pnpm build:packages && pnpm --workspace-concurrency=1 --recursive --if-present run test",
+		"test:coverage": "pnpm --workspace-concurrency=1 --recursive --if-present run test:coverage",
+		"test:watch": "pnpm --recursive --parallel --if-present run test:watch",
+		"typecheck": "pnpm build:packages && pnpm --workspace-concurrency=1 --recursive --if-present run typecheck"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "catalog:",
+		"knip": "catalog:"
+	},
+	"engines": {
+		"node": "^24.24.0 || ^26.15.0",
+		"pnpm": ">=12.29.0 <13"
+	}
+}

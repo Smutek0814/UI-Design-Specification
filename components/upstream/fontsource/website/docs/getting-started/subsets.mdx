@@ -1,0 +1,26 @@
+---
+title: Individual Subsets
+description: Import individual Fontsource language subsets and font variants.
+---
+
+# Individual Subsets
+
+To include just one subset, import its CSS file. For example, to use the `latin` subset of Open Sans:
+
+```js
+import "@fontsource/open-sans/latin.css";
+```
+
+For a specific weight or style, choose the matching stylesheet instead. For example:
+
+```js
+// Latin Extended, light
+import "@fontsource/open-sans/latin-ext-300.css";
+
+// Greek, bold italic
+import "@fontsource/open-sans/greek-700-italic.css";
+```
+
+Individual subset stylesheets are only available for static fonts.
+
+> **Tip:** In most cases, use the default stylesheet. Fontsource uses `unicode-range` to tell the browser which characters each font file covers. The browser downloads the files needed for the text on the page, not individual characters.

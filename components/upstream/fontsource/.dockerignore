@@ -1,0 +1,11 @@
+.git
+**/node_modules
+.pnpm-store
+**/.dev.vars
+**/.wrangler
+**/.cloudflare
+**/coverage
+**/dist
+**/build
+**/*.tsbuildinfo
+api/bin

@@ -1,0 +1,83 @@
+---
+title: Bento Grid
+date: 2023-11-09
+description: Bento grid is a layout used to showcase the features of a product in a simple and elegant way.
+author: dillionverma
+published: true
+---
+
+<ComponentPreview name="bento-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @magicui/bento-grid
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<InstallDependencies />
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="bento-grid" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Examples
+
+<ComponentPreview name="bento-demo-vertical" />
+
+## Usage
+
+```tsx showLineNumbers
+import { FileTextIcon } from "@radix-ui/react-icons"
+
+import { BentoCard, BentoGrid } from "@/components/ui/bento-grid"
+```
+
+```tsx showLineNumbers
+<BentoGrid>
+  <BentoCard
+    name="Save your files"
+    description="We automatically save your files as you type."
+    Icon={FileTextIcon}
+    href="#"
+    cta="Learn more"
+    background={<div />}
+    className="col-span-3 lg:col-span-1"
+  />
+</BentoGrid>
+```
+
+## Props
+
+### BentoGrid
+
+`BentoGrid` also accepts all standard `div` props.
+
+<PropsTable name="bento-grid.BentoGrid" />
+
+### BentoCard
+
+`BentoCard` also accepts all standard `div` props.
+
+<PropsTable name="bento-grid.BentoCard" />

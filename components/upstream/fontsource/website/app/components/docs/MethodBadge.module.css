@@ -1,0 +1,19 @@
+.badge,
+:global(.api-operation .not-prose:has(> .font-mono + button[aria-haspopup='dialog']) > span.font-mono) {
+	display: inline-grid;
+	place-items: center;
+	flex: none;
+	min-width: 2.625rem;
+	padding: 0.1875rem 0.375rem;
+	border-radius: 4px;
+	font: 700 0.6875rem/1.25 'Source Code Pro', monospace;
+	letter-spacing: 0.025em;
+	color: var(--method-ink, light-dark(#086545, #78dfbc));
+	background: var(--method-surface, light-dark(#e1f6ed, #143c37));
+}
+
+.badge[data-method='POST'],
+:global(.api-operation[data-method='POST']) {
+	--method-ink: light-dark(#174da6, #a3caff);
+	--method-surface: light-dark(#e5efff, #1c355c);
+}

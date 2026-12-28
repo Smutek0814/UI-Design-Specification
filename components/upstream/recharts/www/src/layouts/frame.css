@@ -1,0 +1,31 @@
+html {
+  /* Keeps anchor targets from scrolling under the sticky header below. */
+  scroll-padding-top: 60px;
+}
+
+header {
+  width: 100%;
+  background-color: var(--color-surface-raised);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.25);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: 60px;
+  line-height: 60px;
+  display: flex;
+  flex-direction: row;
+
+  .logo {
+    margin: 0;
+    padding-left: 2vw;
+    font-family: var(--font-family-code), monospace;
+    font-weight: 300;
+    font-size: var(--font-size-xl);
+    white-space: nowrap;
+
+    > a {
+      color: var(--color-solid-info-1);
+      text-decoration: none;
+    }
+  }
+}

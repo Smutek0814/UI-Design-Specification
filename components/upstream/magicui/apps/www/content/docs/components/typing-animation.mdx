@@ -1,0 +1,110 @@
+---
+title: Typing Animation
+date: 2024-05-22
+description: Characters appearing in typed animation
+author: imanubhardwaj
+published: true
+---
+
+<ComponentPreview name="typing-animation-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @magicui/typing-animation
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<InstallDependencies />
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="typing-animation" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+<Step>Add the cursor animation to your global CSS file.</Step>
+
+```css title="app/globals.css" showLineNumbers
+@theme inline {
+  --animate-blink-cursor: blink-cursor 1.2s step-end infinite;
+
+  @keyframes blink-cursor {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+}
+```
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Examples
+
+### Basic Usage
+
+<ComponentPreview name="typing-animation-demo" />
+
+### Multiple Words with Loop
+
+<ComponentPreview name="typing-animation-demo-2" />
+
+### Custom Speed
+
+<ComponentPreview name="typing-animation-demo-3" />
+
+### Start on View
+
+<ComponentPreview name="typing-animation-demo-4" />
+
+### Without Cursor
+
+<ComponentPreview name="typing-animation-demo-5" />
+
+### Single Play (No Loop)
+
+<ComponentPreview name="typing-animation-demo-6" />
+
+### Cursor Blinking
+
+<ComponentPreview name="typing-animation-demo-7" />
+
+### Cursor Styles
+
+<ComponentPreview name="typing-animation-demo-8" />
+
+## Usage
+
+```tsx showLineNumbers
+import { TypingAnimation } from "@/components/ui/typing-animation"
+```
+
+```tsx showLineNumbers
+<TypingAnimation>Hello World! 👋</TypingAnimation>
+```
+
+## Props
+
+<PropsTable />

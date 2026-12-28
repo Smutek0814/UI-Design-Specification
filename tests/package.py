@@ -9,14 +9,17 @@ for folder in ['docs','demos','components','tests','.agents/skills/product-ui','
     paths += sorted((root/folder).rglob('*'))
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as package:
     for path in paths:
-        if path.is_file() and not set(path.relative_to(root).parts).intersection({'evidence','__pycache__','.gradle','build','.kotlin','node_modules','bin','obj','.vs'}) and path.name!='local.properties':
+        if path.is_file() and path.is_relative_to(root / 'components/upstream'):
+            package.write(path, path.relative_to(root))
+        elif path.is_file() and not set(path.relative_to(root).parts).intersection({'evidence','__pycache__','.gradle','build','.kotlin','node_modules','bin','obj','.vs'}) and path.name!='local.properties':
             package.write(path,path.relative_to(root))
 with zipfile.ZipFile(out) as package:
     assert package.testzip() is None
     assert 'components/registry.json' in package.namelist()
     assert sum(p.startswith('components/web/') and p.endswith('.html') for p in package.namelist())==4282
     assert sum(p.endswith('/DesignUI.kt') for p in package.namelist())==2
-    assert not any('jszip' in p or p.endswith(('.part','.class','.log')) for p in package.namelist())
+    assert 'components/upstream/manifest.json' in package.namelist()
+    assert not any('jszip' in p or p.endswith(('.part','.class','.log')) for p in package.namelist() if not p.startswith('components/upstream/'))
     assert 'components/compose/gradle.properties' in package.namelist()
     assert 'components/compose/gradle/wrapper/gradle-wrapper.jar' in package.namelist()
     assert not any(name.startswith('docs/') and not name.endswith('.md') for name in package.namelist())
