@@ -1,34 +1,33 @@
-name: Native Apple player
+name: Ledger iOS
 on:
   workflow_dispatch:
   push:
-    branches: [main, native-gallery-apple]
+    branches: [main]
     paths:
       - 'demos/apple/**'
-      - 'demos/media/**'
       - '.github/workflows/gallery-apple.yml'
 permissions:
   contents: read
 jobs:
-  gallery:
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 20
+  ledger:
+    runs-on: macos-15-intel
+    timeout-minutes: 28
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - target: FieldNotes
-            runner: macos-15-intel
-            file: FieldNotes.ipa
-          - target: FieldNotesMac
-            runner: macos-15
-            file: FieldNotesMac.zip
+        target: [device, simulator]
     steps:
       - uses: actions/checkout@v6
+        with:
+          sparse-checkout: demos/apple
       - run: brew install xcodegen
       - run: bash demos/apple/build.sh ${{ matrix.target }}
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: ${{ matrix.target }}
-          path: demos/apple/build/${{ matrix.file }}
+          name: Ledger-${{ matrix.target }}
+          path: |
+            demos/apple/build/*.ipa
+            demos/apple/build/*.mp4
+            demos/apple/build/*.png
           if-no-files-found: error
