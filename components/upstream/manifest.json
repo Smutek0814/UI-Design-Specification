@@ -16,11 +16,9 @@
   "primitives": {
     "repo": "radix-ui/primitives",
     "revision": "908134eaca6e6c7cf2376b20729ae8a218c72600",
-    "files": 851,
+    "files": 852,
     "symlinks": {},
-    "excluded": [
-      "apps/storybook/stories/test.mp3"
-    ]
+    "excluded": []
   },
   "lucide": {
     "repo": "lucide-icons/lucide",
@@ -1486,20 +1484,16 @@
   "magicui": {
     "repo": "magicuidesign/magicui",
     "revision": "d5042d92418bbddde0cb4e89fa968b1927f10b84",
-    "files": 1091,
+    "files": 1092,
     "symlinks": {},
-    "excluded": [
-      "apps/www/tests/browser/fixtures/video.webm"
-    ]
+    "excluded": []
   },
   "floating-ui": {
     "repo": "floating-ui/floating-ui",
     "revision": "267c995f139f2beabf9d38a2e3c5fa2f02ddaddd",
-    "files": 1706,
+    "files": 1707,
     "symlinks": {},
-    "excluded": [
-      "website/public/safe-polygon.mp4"
-    ]
+    "excluded": []
   },
   "sonner": {
     "repo": "emilkowalski/sonner",
@@ -1550,12 +1544,18 @@
   "axe-core": {
     "repo": "dequelabs/axe-core",
     "revision": "a2d21d2becd4d3c6fe391b5b54f48b71119e744d",
-    "files": 2085,
+    "files": 2088,
     "symlinks": {},
-    "excluded": [
-      "test/assets/moon-speech.mp3",
-      "test/assets/video.mp4",
-      "test/assets/video.webm"
-    ]
+    "excluded": [],
+    "modified": {
+      "test/assets/video.mp4": {
+        "originalSha256": "ce4bfdc8fda0c1a3393dbb6850de2bee1f44e9be6839a377499009dde493a1f8",
+        "audioSource": "primitives/apps/storybook/stories/test.mp3"
+      },
+      "test/assets/video.webm": {
+        "originalSha256": "b51bd37e509db881ab56ee37bb7801b726edcac6658180de64b301e3c06496e8",
+        "audioSource": "primitives/apps/storybook/stories/test.mp3"
+      }
+    }
   }
 }

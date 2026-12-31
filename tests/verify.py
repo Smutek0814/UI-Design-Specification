@@ -101,6 +101,28 @@ with TemporaryDirectory() as temp, sync_playwright() as tool:
     page.set_default_timeout(6500)
     errors=[]
     page.on('pageerror',lambda err: errors.append(str(err)))
+    # 使用浏览器真实解码测试资源，禁止自动播放。
+    upstream = docs.parent / "components/upstream"
+    media = {
+        "primitives/apps/storybook/stories/test.mp3": 30,
+        "magicui/apps/www/tests/browser/fixtures/video.webm": None,
+        "floating-ui/website/public/safe-polygon.mp4": None,
+        "axe-core/test/assets/moon-speech.mp3": 27,
+        "axe-core/test/assets/video.mp4": 14,
+        "axe-core/test/assets/video.webm": 14,
+    }
+    probe = Path(temp) / "media.html"
+    probe.write_text("<!doctype html>", encoding="utf8")
+    page.goto(probe.as_uri())
+    for name, seconds in media.items():
+        duration = page.evaluate("""url => new Promise((resolve, reject) => {
+            const clip = document.createElement("video")
+            clip.preload = "metadata"
+            clip.onloadedmetadata = () => resolve(Math.round(clip.duration))
+            clip.onerror = () => reject(new Error(url + " " + clip.error.message))
+            clip.src = url
+        })""", (upstream / name).as_uri())
+        assert seconds is None or duration == seconds, (name, duration)
     fixture=Path(temp)/'mount.html'
     fixture.write_text(f'<div data-ui></div><script src="{(assets/"index.js").as_uri()}"></script>',encoding='utf8')
     page.goto(fixture.as_uri())

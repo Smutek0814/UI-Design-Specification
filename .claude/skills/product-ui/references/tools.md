@@ -15,19 +15,19 @@
 |---|---|---:|---|
 | shadcn/ui | 从按钮和表单复制可编辑结构；提交中保留变体、cn 和依赖映射。 | 6,580 | 许可  · [提交](https://github.com/shadcn-ui/ui/tree/42c55c5e1be513ae0229df1a328816b6bd116e62) |
 | Tailwind CSS | 将间距、容器查询和颜色角色映射为工具类，检查生产扫描路径。 | 569 | 许可  · [提交](https://github.com/tailwindlabs/tailwindcss/tree/4a74dde2ee972de7f58548ac6f8b626ffc19f002) |
-| Radix UI | 对话框和菜单收拢键盘导航，Esc 退出后测试焦点回到触发器。 | 851 | 许可  · [提交](https://github.com/radix-ui/primitives/tree/908134eaca6e6c7cf2376b20729ae8a218c72600) |
+| Radix UI | 对话框和菜单收拢键盘导航，Esc 退出后测试焦点回到触发器。 | 852 | 许可  · [提交](https://github.com/radix-ui/primitives/tree/908134eaca6e6c7cf2376b20729ae8a218c72600) |
 | Lucide | 同尺寸使用同一线宽；装饰图标隐藏，纯图标按钮写出动作名称。 | 6,649 | 许可  · [提交](https://github.com/lucide-icons/lucide/tree/89204a69c8cfa63369fdf300cd89540144ec69be) |
 | Motion | 跨布局转场从当前值接续，开启减少动效时直接定位。 | 2,253 | 许可  · [提交](https://github.com/motiondivision/motion/tree/95c12c662dafdc03a923567d930a132b33e585f4) |
-| Magic UI | 首屏只保留一处光效，校验文字对比，离屏后停帧。 | 1,091 | 许可  · [提交](https://github.com/magicuidesign/magicui/tree/d5042d92418bbddde0cb4e89fa968b1927f10b84) |
-| Floating UI | 锚点靠边时翻转并平移，滚动时跟随，关闭时清理监听。 | 1,706 | 许可  · [提交](https://github.com/floating-ui/floating-ui/tree/267c995f139f2beabf9d38a2e3c5fa2f02ddaddd) |
+| Magic UI | 首屏只保留一处光效，校验文字对比，离屏后停帧。 | 1,092 | 许可  · [提交](https://github.com/magicuidesign/magicui/tree/d5042d92418bbddde0cb4e89fa968b1927f10b84) |
+| Floating UI | 锚点靠边时翻转并平移，滚动时跟随，关闭时清理监听。 | 1,707 | 许可  · [提交](https://github.com/floating-ui/floating-ui/tree/267c995f139f2beabf9d38a2e3c5fa2f02ddaddd) |
 | Sonner | 复制成功轻提示，同一操作去重；保存失败在表单内持续显示。 | 33 | 许可  · [提交](https://github.com/emilkowalski/sonner/tree/0d32cb4cdab9bba16d373bd2b73450c1ae4a321b) |
 | dnd kit | 排序使用稳定 ID，提供上移下移，取消拖动时恢复原序。 | 1,060 | 许可  · [提交](https://github.com/clauderic/dnd-kit/tree/5fb553acf8c1b76812db82f595290903ebd56508) |
 | Recharts | 金额轴标注单位，图形和文字共用一次聚合，允许逐项读数。 | 5,561 | 许可  · [提交](https://github.com/recharts/recharts/tree/ec1ec9948f67d49322214fbc22736fdd436aea84) |
 | Fontsource | 选择所需字重和字符集；自托管字体与对应字体许可一起部署，缺字回退系统字体。 | 14,846 | 许可  · [提交](https://github.com/fontsource/fontsource/tree/fd51c21327fd71a31f4107f608eb6cc27f600e35) |
 | Embla Carousel | 上一项、下一项与滑动切换共用索引；循环时回到首项，非循环时在边界禁用，焦点可退出。 | 3,678 | 许可  · [提交](https://github.com/davidjerleke/embla-carousel/tree/c543bb7d557d5b5ddc4d781e8d3f3d4785e602bd) |
-| axe-core | 在每次打开浮层或切换主题后扫描，人工补查阅读顺序、手势和焦点。 | 2,085 | 许可  · [提交](https://github.com/dequelabs/axe-core/tree/a2d21d2becd4d3c6fe391b5b54f48b71119e744d) |
+| axe-core | 在每次打开浮层或切换主题后扫描，人工补查阅读顺序、手势和焦点。 | 2,088 | 许可  · [提交](https://github.com/dequelabs/axe-core/tree/a2d21d2becd4d3c6fe391b5b54f48b71119e744d) |
 
-这 13 份源码独立于原有的 4,418 个索引条目。按清单的 repo 与 revision 定位 GitHub 提交。保留各上游目录、示例、配置、图标、样式、测试及授权。排除 Motion 的 Yarn 依赖缓存、演示和测试音视频，9 张超长路径基准图按 renamed 映射缩短路径。Fontsource 仓库含字体包生成器；实际选用的字体二进制随使用方附带。上游工作区各有锁文件，分别在其根目录按包管理器构建。不要对子目录批量运行安装脚本。
+这 13 份源码独立于原有的 4,418 个索引条目。按清单的 repo 与 revision 定位 GitHub 提交。保留各上游目录、示例、配置、图标、样式、测试及授权。仅排除 Motion 的 Yarn 依赖缓存。Radix 的弹层音频、Magic UI 的视频样例、Floating UI 的指针示范和 axe-core 的三项测试媒体均已内置。axe-core 视频保留画面，使用 Radix 的测试音替换原音轨，保留音频检测与时长测试。9 张超长路径基准图按 renamed 映射缩短路径。Fontsource 仓库含字体包生成器；实际选用的字体二进制随使用方附带。上游工作区各有锁文件，分别在其根目录按包管理器构建。不要对子目录批量运行安装脚本。
 
 ## 快照和验收工具的边界
 

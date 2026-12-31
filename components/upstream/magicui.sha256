@@ -1065,6 +1065,7 @@ dc6551d8a927a1e4d35b2b85a282812fbe9562fce9f90b3d6de57601ff7438af  apps/www/tests
 ae61acc79c700b924bca8437f74a876dcd16a1282bc34fdb2569348bf7a26b0d  apps/www/tests/browser/blur-fade.spec.ts
 0cc3a0572b3a88265f7c806b0765f9b2be20e4a3c40c4c30a3917a593ffef354  apps/www/tests/browser/component-preview.spec.ts
 1f371ebcb94c17189c779d4912eb571a27802968ddf18d5e66a134409dbeb4a7  apps/www/tests/browser/examples.spec.ts
+7312b1261212fc32cf68e524903e2d5a16177b004a3f723b8f7afc12872509f3  apps/www/tests/browser/fixtures/video.webm
 0bf7b3c4b68a339b65ecd060697cff258c4e0054c2ea7e26260f0d6dbab8c2ca  apps/www/tests/browser/icon-cloud.spec.ts
 6b5cff4349dd4712c6da61b2a2635b413cbd8366347367ec99505a4ee3803395  apps/www/tests/browser/lens.spec.ts
 f844dba9d50fd0aca62cbfe39cc49ead8d07d06a4efc80e760deee687248c018  apps/www/tests/browser/manual-install.spec.ts

@@ -2,6 +2,8 @@
 
 [网页展厅](demos/web) · [Windows 桌面版](demos/windows) · [Android 账本](demos/android) · [iOS 账本](demos/apple) · [构建与验收](demos/README.md)
 
+[下载四端交付物及校验文件](https://github.com/Smutek0814/UI-Design-Specification/releases/tag/after-hours-v1) · Windows 需 WebView2，Android 提供调试包。iOS 提供模拟器实录及需自行签名的设备包。
+
 ## After Hours · 一张雨夜照片，四幕交互
 
 点击「探索组件」进入展厅。滑轮、左右方向键和触摸手势都能推进镜头。切换霓虹反射，收藏镜头，调整回弹时长，再复制色彩变量。整段使用同一幅[雨夜街头实拍](demos/web/public/CREDITS.txt)。
@@ -51,7 +53,7 @@ python -m http.server 4173 --bind 127.0.0.1 --directory dist/showroom
 
 [上游源码目录](components/upstream) · [固定提交清单](components/upstream/manifest.json)
 
-按任务选用 shadcn/ui、Tailwind CSS、Radix UI、Lucide、Fontsource、Magic UI、Motion、Floating UI、Embla Carousel、Sonner、dnd kit 和 Recharts。axe-core 随库提供。13 份快照共 46,962 个文件，独立于原有片段索引。克隆后执行 `python tests/upstream.py` 核对内容。
+按任务选用 shadcn/ui、Tailwind CSS、Radix UI、Lucide、Fontsource、Magic UI、Motion、Floating UI、Embla Carousel、Sonner、dnd kit 和 Recharts。axe-core 随库提供。13 份快照共 46,968 个文件，独立于原有片段索引。克隆后执行 `python tests/upstream.py` 核对内容。
 
 ## 四个库的交互实录
 

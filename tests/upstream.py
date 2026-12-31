@@ -7,6 +7,8 @@ root = Path(__file__).resolve().parents[1] / "components/upstream"
 repos = json.loads((root / "manifest.json").read_text(encoding="utf8"))
 assert len(repos) == 13
 for name, spec in repos.items():
+    for omitted in spec["excluded"]:
+        assert name == "motion" and omitted.startswith(".yarn/cache/"), (name, omitted)
     folder = root / name
     assert len(spec["revision"]) == 40 and list(folder.glob("LICENSE*")), name
     rows = (root / f"{name}.sha256").read_text(encoding="utf8").splitlines()
