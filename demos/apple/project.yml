@@ -3,8 +3,8 @@ settings:
   base:
     GENERATE_INFOPLIST_FILE: YES
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.1"
+    CURRENT_PROJECT_VERSION: "2"
     PRODUCT_BUNDLE_IDENTIFIER: org.designui.ledger
     INFOPLIST_KEY_CFBundleDisplayName: 小账
 targets:

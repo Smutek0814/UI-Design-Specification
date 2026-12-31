@@ -2,10 +2,15 @@ import SwiftUI
 
 
 private let green = Color(red: 0.03, green: 0.36, blue: 0.29)
-private let paper = Color(red: 0.956, green: 0.965, blue: 0.944)
+private let paper = Color(uiColor: UIColor { traits in
+    traits.userInterfaceStyle == .dark ? .systemBackground : UIColor(red: 0.956, green: 0.965, blue: 0.944, alpha: 1)
+})
+private let accent = Color(uiColor: UIColor { traits in
+    traits.userInterfaceStyle == .dark ? .systemMint : UIColor(red: 0.03, green: 0.36, blue: 0.29, alpha: 1)
+})
 private let groups = ["餐饮", "交通", "购物", "生活", "工资", "其他"]
 private let icons = ["fork.knife", "tram.fill", "bag.fill", "house.fill", "briefcase.fill", "square.grid.2x2"]
-private let tints: [Color] = [.orange, .blue, .purple, .pink, green, .indigo]
+private let tints: [Color] = [.orange, .blue, .purple, .pink, accent, .indigo]
 
 private func money(_ cents: Int) -> String {
     String(format: "%@%ld.%02ld", cents < 0 ? "−" : "", abs(cents) / 100, abs(cents) % 100)
@@ -31,7 +36,7 @@ private func parse(_ input: String) -> Int? {
 struct LedgerApp: App {
     var body: some Scene {
         WindowGroup {
-            Ledger().tint(green).preferredColorScheme(.light)
+            Ledger().tint(accent)
                 .environment(\.locale, Locale(identifier: "zh_CN"))
         }
     }
@@ -66,15 +71,8 @@ private struct Ledger: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
-                    HStack {
-                        Button { move(-1) } label: { Image(systemName: "chevron.left").frame(width: 44, height: 44) }
-                            .accessibilityLabel("上个月")
-                        Spacer()
-                        Text(month, format: .dateTime.year().month(.wide)).font(.headline)
-                        Spacer()
-                        Button { move(1) } label: { Image(systemName: "chevron.right").frame(width: 44, height: 44) }
-                            .accessibilityLabel("下个月")
-                    }
+                    Text(month, format: .dateTime.year().month(.wide))
+                        .font(.title.bold()).accessibilityAddTraits(.isHeader)
                     Summary(rows: visible)
                     Text("收支明细").font(.title2.bold())
                     if entries == nil {
@@ -93,7 +91,7 @@ private struct Ledger: View {
                                 }
                                 Spacer()
                                 Text((row.cents > 0 ? "+" : "") + money(row.cents)).monospacedDigit()
-                                    .fontWeight(.semibold).foregroundStyle(row.cents > 0 ? green : Color.primary)
+                                    .fontWeight(.semibold).foregroundStyle(row.cents > 0 ? accent : Color.primary)
                             }.contentShape(Rectangle())
                         }.buttonStyle(.plain).accessibilityIdentifier("entry-" + row.memo)
                     }
@@ -102,11 +100,7 @@ private struct Ledger: View {
             }
             .background(paper).navigationTitle("小账").navigationBarTitleDisplayMode(.inline)
             .safeAreaInset(edge: .bottom) {
-                Button { editing = true } label: {
-                    Label("记一笔", systemImage: "plus").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 9)
-                }.buttonStyle(.borderedProminent).buttonBorderShape(.capsule)
-                    .disabled(entries == nil).accessibilityIdentifier("add")
-                    .padding(.horizontal, 20).padding(.vertical, 10).background(paper)
+                LedgerDock(month: month, move: move, add: { editing = true }, canAdd: entries != nil)
             }
             .sheet(isPresented: $editing) {
                 EntryForm(month: month) { row in
@@ -130,6 +124,61 @@ private struct Ledger: View {
             }
             .alert("保存失败，请重试", isPresented: $error) { Button("好") {} }
         }
+    }
+}
+
+// Keep glass on the floating controls so the ledger itself stays readable.
+private struct LedgerDock: View {
+    let month: Date
+    let move: (Int) -> Void
+    let add: () -> Void
+    let canAdd: Bool
+    @Environment(\.accessibilityReduceTransparency) private var opaque
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var monthControl: some View {
+        HStack(spacing: 0) {
+            Button { move(-1) } label: {
+                Image(systemName: "chevron.left").frame(width: 48, height: 50).contentShape(Rectangle())
+            }.accessibilityLabel("上个月")
+            Text(month, format: .dateTime.month(.abbreviated))
+                .font(.headline).lineLimit(1).minimumScaleFactor(0.7)
+                .frame(minWidth: 48).accessibilityLabel(month.formatted(.dateTime.year().month(.wide)))
+            Button { move(1) } label: {
+                Image(systemName: "chevron.right").frame(width: 48, height: 50).contentShape(Rectangle())
+            }.accessibilityLabel("下个月")
+        }.buttonStyle(.plain).foregroundStyle(.primary)
+    }
+
+    private var compose: some View {
+        Button(action: add) {
+            Label("记一笔", systemImage: "plus")
+                .font(.headline).lineLimit(1).minimumScaleFactor(0.75)
+                .frame(maxWidth: .infinity, minHeight: 32)
+        }.buttonBorderShape(.capsule).disabled(!canAdd).accessibilityIdentifier("add")
+    }
+
+    var body: some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: 12)) : AnyLayout(HStackLayout(spacing: 14))
+        Group {
+            if #available(iOS 26.0, *), !opaque {
+                GlassEffectContainer(spacing: 10) {
+                    layout {
+                        monthControl.glassEffect(.regular, in: Capsule())
+                        compose.buttonStyle(.glassProminent).tint(green)
+                    }
+                }
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("liquid-glass-dock")
+            } else {
+                layout {
+                    monthControl.background(Color(uiColor: .secondarySystemBackground), in: Capsule())
+                    compose.buttonStyle(.borderedProminent).tint(green)
+                }.padding(6).background(Color(uiColor: .systemBackground), in: RoundedRectangle(cornerRadius: 32))
+            }
+        }
+        .frame(maxWidth: 480).padding(.horizontal, 18).padding(.vertical, 10)
     }
 }
 
@@ -219,9 +268,19 @@ private struct EntryForm: View {
                             let date = cal.isDate(Date(), equalTo: month, toGranularity: .month) ? Date() : cal.dateInterval(of: .month, for: month)!.start
                             submitted = save(Entry(date: date, category: category, cents: income ? cents : -cents, memo: memo))
                             if submitted { dismiss() } else { problem = "保存失败，请重试" }
-                        }.disabled(submitted).accessibilityIdentifier("save")
+                        }.disabled(submitted).accessibilityIdentifier("save").modifier(ConfirmStyle())
                     }
                 }
+        }
+    }
+}
+
+private struct ConfirmStyle: ViewModifier {
+    @ViewBuilder func body(content: Content) -> some View {
+        if #available(iOS 26.0, *) {
+            content.buttonStyle(.glassProminent).tint(green)
+        } else {
+            content
         }
     }
 }

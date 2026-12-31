@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   ledger:
-    runs-on: macos-15-intel
+    runs-on: macos-26
     timeout-minutes: 28
     strategy:
       fail-fast: false
@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           sparse-checkout: demos/apple
-      - run: brew install xcodegen
+      - run: HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
       - run: bash demos/apple/build.sh ${{ matrix.target }}
       - uses: actions/upload-artifact@v4
         if: always()

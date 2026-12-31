@@ -7,6 +7,9 @@ final class LedgerTests: XCTestCase {
         app.launch()
         let add = app.buttons["add"]
         XCTAssertTrue(add.waitForExistence(timeout: 15))
+        if #available(iOS 26.0, *) {
+            XCTAssertTrue(app.descendants(matching: .any)["liquid-glass-dock"].waitForExistence(timeout: 5))
+        }
         func record(_ amount: String, _ memo: String, income: Bool = false) {
             add.tap()
             let input = app.textFields["amount"]
