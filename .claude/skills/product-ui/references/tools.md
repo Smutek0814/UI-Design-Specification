@@ -68,7 +68,19 @@ npm.cmd --prefix demos/web run build
 npm.cmd --prefix demos/web test
 ```
 
-Penpot 设计端使用浏览器。运行 `penpot-mcp` 后，在 Penpot 的插件管理中载入 `http://localhost:4400/manifest.json`，由设计文件的使用者发起连接。MCP 本地端点为 `http://localhost:4401/mcp`。检查图层时先用空白画板验证选区和读写范围。自托管编辑服务的部署单独依赖容器与持久卷。见 [Penpot 连接指南](https://help.penpot.app/mcp/)。
+Penpot 设计端使用浏览器。Windows 上的 `@penpot/mcp` 2.15.4 会通过 Corepack 调用 pnpm，首次启动需联网安装依赖并编译插件。若系统没有 Corepack，先补装再启动。
+
+```powershell
+if (-not (Get-Command corepack.cmd -ErrorAction SilentlyContinue)) {
+    npm.cmd install -g corepack
+}
+corepack.cmd pnpm --version
+penpot-mcp.cmd
+```
+
+如果 pnpm 12 报 `ERR_PNPM_IGNORED_BUILDS`，进入 `Join-Path (npm.cmd root -g) "@penpot/mcp"` 指向的工作区，核对依赖版本并运行 `corepack.cmd pnpm approve-builds`。本次仅启用了 esbuild 和 sharp 的构建脚本。再次运行 `penpot-mcp.cmd`，等待编译结束。
+
+在另一终端执行 `(Invoke-RestMethod http://localhost:4400/manifest.json).name` 验证插件可用。随后在 Penpot 的插件管理中载入 `http://localhost:4400/manifest.json`，由设计文件的使用者发起连接。MCP 本地端点为 `http://localhost:4401/mcp`。检查图层时先用空白画板验证选区和读写范围。自托管编辑服务的部署单独依赖容器与持久卷。见 [Penpot 连接指南](https://help.penpot.app/mcp/)。
 
 本机技能安装以 SKILL.md 的 name 为准，已有同名目录时保留原目录，另装带 -upstream 后缀的快照。要调用具体版本可直接指定路径。项目技能的第二份副本由同步脚本维护。工具安装和项目接入分别验证，网页开发依赖以 demos/web/package-lock.json 为准。
 
