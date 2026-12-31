@@ -1,0 +1,15 @@
+现场摄影 · 雨中撑伞的行人
+https://unsplash.com/photos/a-woman-walking-down-a-street-holding-an-umbrella-dgxY172QpKs
+https://images.unsplash.com/photo-1635431543098-fbbcec72cf72
+
+Unsplash License · https://unsplash.com/license
+CSS 裁切、调色、缩放与位移。图片随本地站点提供。
+Lucide · ISC / MIT · https://lucide.dev
+Embla Carousel / Sonner / shadcn/ui · MIT
+字体 Anton / IBM Plex Mono / Space Grotesk · SIL OFL
+
+
+https://github.com/shadcn-ui/ui/tree/42c55c5e1be513ae0229df1a328816b6bd116e62
+https://github.com/davidjerleke/embla-carousel/tree/c543bb7d557d5b5ddc4d781e8d3f3d4785e602bd
+https://github.com/emilkowalski/sonner/tree/0d32cb4cdab9bba16d373bd2b73450c1ae4a321b
+https://github.com/lucide-icons/lucide/tree/89204a69c8cfa63369fdf300cd89540144ec69be

@@ -3,22 +3,20 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose") version "2.5.0"
 }
 android {
-    namespace = "gallery.field"
+    namespace = "design.ledger"
     compileSdk { version = release(37) { minorApiLevel = 2 } }
     defaultConfig {
-        applicationId = "gallery.field"
+        applicationId = "design.ledger"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
     }
     buildFeatures { compose = true }
-    androidResources { noCompress += "mp3" }
-    sourceSets["main"].assets.srcDir("../media")
 }
 dependencies {
     implementation("gallery:miuix:local")
-    implementation("gallery:symbols:local")
+
     implementation("androidx.activity:activity-compose:1.13.1")
     implementation("org.jetbrains.compose.foundation:foundation:1.13.0")
 }

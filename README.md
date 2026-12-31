@@ -1,12 +1,55 @@
 # 个人 UI 设计规范与组件库
 
-从一项操作开始，选控件、接数据，再到不同屏幕上检查使用结果。这里收录 4,282 个 Web 片段和 136 条 Compose 用法与分类说明。
+[网页展厅](demos/web) · [Windows 桌面版](demos/windows) · [Android 账本](demos/android) · [iOS 账本](demos/apple) · [构建与验收](demos/README.md)
 
-[个人 UI 设计规范](docs/个人UI设计规范.md) · [视觉设计方法](docs/视觉设计方法.md) · [外部设计案例](docs/外部设计案例.md) · [组件选型与接入](docs/组件选型.md)
+## After Hours · 一张雨夜照片，四幕交互
+
+点击「探索组件」进入展厅。滑轮、左右方向键和触摸手势都能推进镜头。切换霓虹反射，收藏镜头，调整回弹时长，再复制色彩变量。整段使用同一幅[雨夜街头实拍](demos/web/public/CREDITS.txt)。
+
+![Edge 实际操作录制，从雨伞全景推进到组件、缓动曲线和颜色变量，再回到开场](demos/previews/web.gif)
+
+### 搜索并运行组件
+
+进入「组件库 → 浏览全部组件」，输入编号或分类。4,282 个 Web 片段可在沙箱中预览和切换浅深主题，136 条 Compose 记录提供 Kotlin 源码或分类用法。下面这段操作还展示了滑动切换和对话框的打开与关闭。
+
+![搜索 Web 组件、切换源码、查找 Compose 记录，再打开摄影信息](demos/previews/library.gif)
+
+### Windows · 独立窗口
+
+.NET 10 WPF 用 WebView2 加载本机打包资源。窗口支持全屏和键盘翻页。下图取自运行中的 Windows 应用。
+
+![Windows WebView2 实际运行，从序幕推进到组件库、时间曲线和夜色采样](demos/previews/windows.gif)
+
+## 小账 · 同一笔支出如何改变两端账单
+
+Android 通过本地 Miuix 和 Compose 实现，iOS 使用 SwiftUI。录入金额后，分类占比、支出和结余一起刷新。切换月份或重启应用可以复核保存结果。
+
+| Android · 模拟器 | iOS · iPhone 模拟器 |
+| :---: | :---: |
+| ![Android 打开记账弹层、选交通、输入 42 元并保存，明细和占比同步刷新](demos/previews/android.gif) | ![iOS 重启后读取流水，切换月份，打开详情并确认删除，结余随之变化](demos/previews/ios.gif) |
+| [Kotlin 入口](demos/android/src/main/java/design/ledger/LedgerActivity.kt) | [SwiftUI 入口](demos/apple/Sources/Ledger.swift) · [构建与 UI 测试](.github/workflows/gallery-apple.yml) |
+
+## 快速体验
+
+[构建与操作说明](demos/README.md) · [雨夜实拍来源及授权](demos/web/public/CREDITS.txt) · [动效与色彩故事](demos/web/src/Controls.stories.jsx)
+
+安装 Python、Node.js 和 npm。在仓库根目录运行以下命令，然后用浏览器访问 [本地展厅](http://127.0.0.1:4173)。
+
+```sh
+npm --prefix demos/web ci
+npm --prefix demos/web run build
+python -m http.server 4173 --bind 127.0.0.1 --directory dist/showroom
+```
+
+生成目录包含静态页面、字体、照片和按需读取的组件源码。Windows 打包、APK 构建、iOS 录屏与签名条件见[各端说明](demos/README.md)。
+
+## 设计与开发
+
+[通用规范](docs/个人UI设计规范.md) · [视觉方法](docs/视觉设计方法.md) · [外部案例](docs/外部设计案例.md) · [组件接入](docs/组件选型.md) · [页面规划](docs/页面与组件规划.md) · [来源与验收](docs/资源与验收.md)
 
 ## 直接使用源码
 
-[页面与组件规划](docs/页面与组件规划.md) · [选型、许可与验收](docs/资源与验收.md) · [上游源码目录](components/upstream) · [固定提交清单](components/upstream/manifest.json)
+[上游源码目录](components/upstream) · [固定提交清单](components/upstream/manifest.json)
 
 按任务选用 shadcn/ui、Tailwind CSS、Radix UI、Lucide、Fontsource、Magic UI、Motion、Floating UI、Embla Carousel、Sonner、dnd kit 和 Recharts。axe-core 随库提供。13 份快照共 46,962 个文件，独立于原有片段索引。克隆后执行 `python tests/upstream.py` 核对内容。
 
@@ -45,10 +88,6 @@ Web 项目在仓库根目录执行 `npm run build`，把 `dist/components/` 放�
 
 Compose 项目在 [Gradle 工程](components/compose/README.md)中选择一套主题入口，再按[接入示例](docs/组件选型.md)给开关或复选框传入业务状态和回调。
 
-## 页面计划
-
-Windows 浏览器承载科幻展厅，Android 和 iOS 用本地账本验证同一组收支数据。平台入口、交互和验收数值见[页面与组件规划](docs/页面与组件规划.md)。当前示例的运行说明见 [demos](demos/README.md)。
-
 ## 修改规范和组件
 
 | 修改内容 | 编辑位置 |
@@ -63,13 +102,16 @@ Windows 浏览器承载科幻展厅，Android 和 iOS 用本地账本验证同�
 
 ## 使用项目技能
 
+[设计工具与检查流程](docs/资源与验收.md)涵盖两份清单里的 20 个项目，列出原型、素材、控件、交互动效和回归测试的入口。
+
 将 [product-ui](.agents/skills/product-ui) 目录复制到目标仓库的 `.agents/skills/` 或 `.claude/skills/`。技能包含通用规范、视觉方法、组件选型、交互验证与静态页面检查脚本。[查看技能入口](.agents/skills/product-ui/SKILL.md)
 
 ## 本地维护
 
-只阅读规范或查看源码时，可直接打开 Markdown 和对应的组件目录。构建需要 Python 和 npm。浏览器测试还需安装 Python Playwright 和 Edge。
+只阅读规范或查看源码时，可直接打开 Markdown 和对应的组件目录。构建需要 Python 和 npm。预览测试还需要 Pillow。浏览器测试还需安装 Python Playwright 和 Edge。
 
 ```sh
+python -m pip install pillow playwright
 npm test
 python -X utf8 tests/sync.py
 python -X utf8 tests/skill_checks.py
@@ -79,6 +121,8 @@ python -X utf8 tests/skill_checks.py
 - `npm test` 先构建，再核对索引、源码、规范链接，抽查组件挂载、主题与交互。
 - `tests/sync.py` 将规范同步到两份项目技能。`tests/skill_checks.py` 检查内容一致性和验收脚本。
 - `python -X utf8 tests/package.py` 按需打包规范、组件源码、项目技能和构建脚本。
+
+完整源码校验运行 `python tests/upstream.py`。展厅单独运行 `npm --prefix demos/web test`。组件故事与可执行样例见[运行说明](demos/README.md)。
 
 ## 来源与许可
 

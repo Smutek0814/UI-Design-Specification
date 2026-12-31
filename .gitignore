@@ -32,3 +32,11 @@ demos/windows/obj/
 demos/apple/*.xcodeproj/
 
 *.hprof
+
+/demos/web/test-results/
+/demos/web/playwright-report/
+/demos/web/storybook-static/
+/demos/web/.storybook/cache/
+/demos/android/.kotlin/
+
+/demos/web/.storybook/storybook.lock

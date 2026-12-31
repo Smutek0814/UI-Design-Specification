@@ -167,11 +167,14 @@ fun SelectAll(visible: Set<Long>, selected: Set<Long>, update: (Set<Long>) -> Un
 例如在 demos/web 下直接从内置 Embla 入口创建轮播。绑定真实裁切容器与前进按钮，页面卸载时调用返回的函数。
 
 ```ts
-import EmblaCarousel from "../../components/upstream/embla-carousel/packages/embla-carousel/src/index"
+import EmblaCarousel from "../../components/upstream/embla-carousel/packages/embla-carousel/src/components/EmblaCarousel"
 
 export function connect(viewport: HTMLElement, next: HTMLButtonElement) {
-  const carousel = EmblaCarousel(viewport, { loop: true })
+  const carousel = EmblaCarousel(viewport, { loop: false })
   const advance = () => carousel.goToNext()
+  const update = () => { next.disabled = !carousel.canGoToNext() }
+  carousel.on("select", update).on("reinit", update)
+  update()
   next.addEventListener("click", advance)
   return () => {
     next.removeEventListener("click", advance)

@@ -1,4 +1,5 @@
 from pathlib import Path
+from PIL import Image
 from playwright.sync_api import sync_playwright, expect
 from urllib.parse import urlsplit, unquote
 import json
@@ -67,25 +68,32 @@ guides = list((src / "usage" / "catalog").glob("*.md"))
 guide_text = "\n".join(path.read_text(encoding="utf8") for path in guides)
 paths = re.findall(r"\]\(\.\./\.\./((?:web|usage)/[^)]+\.(?:md|html))\)", guide_text)
 assert sorted(paths) == sorted(row["path"] for row in catalog)
-for doc in [*guides, *docs.parent.glob('*.md'), *docs.glob('*.md'), src/'compose/README.md']:
+targets = [
+    *guides, *docs.parent.glob('*.md'), *docs.glob('*.md'),
+    src/'compose/README.md', docs.parent/'demos/README.md', src/'upstream/README.md',
+]
+for doc in targets:
     for link in re.findall(r'\]\(([^)]+)\)',doc.read_text(encoding='utf8')):
         url=urlsplit(link)
         if not url.scheme and url.path:
             assert (doc.parent/unquote(url.path)).exists(),(doc.name,link)
 
-# 检查原生入口、组件依赖和随包媒体。
+# 入口文件和发布预览必须与实际交付的平台一致。交互测试见 demos/web/tests。
+
 demo = docs.parent / 'demos'
-android = (demo / 'android/src/main/java/gallery/field/PlayerActivity.kt').read_text(encoding='utf8')
-apple = (demo / 'apple/Sources/FieldNotes.swift').read_text(encoding='utf8')
-windows = (demo / 'windows/MainWindow.xaml.cs').read_text(encoding='utf8')
-assert 'WindowBottomSheet(' in android and 'Slider(' in android and 'MediaPlayer()' in android
-assert 'AVAudioPlayer(contentsOf:' in apple and 'MPVolumeView' in apple
-assert 'MediaPlayer' in windows and 'Wpf.Ui.Controls.FluentWindow' in windows
-for n in range(3):
-    for ext in ('mp3', 'jpg'):
-        assert (demo / 'media' / f'{n}.{ext}').stat().st_size > 0
-for preview in ('android', 'windows'):
-    assert (demo / 'previews' / f'{preview}.webp').is_file()
+for entry in ('android/src/main/java/design/ledger/LedgerActivity.kt',
+              'apple/Sources/Ledger.swift', 'windows/Kinetic.csproj', 'web/src/main.jsx'):
+    assert (demo / entry).is_file(), entry
+for name in ('android', 'ios', 'windows', 'web', 'library'):
+    with Image.open(demo / 'previews' / f'{name}.gif') as recording:
+        assert recording.is_animated and recording.n_frames > 2, name
+readme = (docs.parent / 'README.md').read_text(encoding='utf8')
+previews = re.findall(r'!\[[^\]]*\]\(([^)]+)\)', readme)
+assert len(previews) >= 9
+for filename in previews:
+    assert filename.endswith('.gif'), filename
+    with Image.open(docs.parent / filename) as preview:
+        assert preview.is_animated, filename
 
 with TemporaryDirectory() as temp, sync_playwright() as tool:
     browser=tool.chromium.launch(channel='msedge')

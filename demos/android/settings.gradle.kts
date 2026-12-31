@@ -5,10 +5,9 @@ pluginManagement {
     repositories { google(); mavenCentral(); gradlePluginPortal() }
 }
 dependencyResolutionManagement { repositories { google(); mavenCentral() } }
-rootProject.name = "FieldNotes"
+rootProject.name = "Ledger"
 includeBuild("../../components/compose/miuix") {
     dependencySubstitution {
-        substitute(module("gallery:symbols")).using(project(":miuix-icons-symbol"))
         substitute(module("gallery:miuix")).using(project(":miuix-ui"))
     }
 }

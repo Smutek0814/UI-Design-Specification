@@ -1,0 +1,72 @@
+import { test, expect } from '@playwright/test'
+import { createRequire } from 'node:module'
+
+const require = createRequire(import.meta.url)
+for (const width of [320, 390, 768, 1440]) {
+  test('巡览、输入与焦点 ' + width, async ({ page }) => {
+    test.setTimeout(15500)
+    const errors = []
+    page.on('pageerror', (e) => errors.push(e.message))
+    await page.setViewportSize({ width, height: 900 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/')
+    await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') })
+    async function audit() {
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      )
+      const issues = await page.evaluate(async () =>
+        (await window.axe.run()).violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+      )
+      expect.soft(issues).toEqual([])
+    }
+    const button = (name) => page.getByRole('button', { name, exact: true })
+    await audit()
+    await button('探索组件').click()
+    await button('浏览全部组件').click()
+    const search = page.getByRole('searchbox')
+    await search.fill('galaxy-0001')
+    await expect(page.locator('iframe')).toHaveCount(1)
+    await expect(page.frameLocator('iframe').locator('body')).not.toBeEmpty()
+    await button('切换浅色').click()
+    await expect(page.frameLocator('iframe').locator('html')).toHaveAttribute('data-theme', 'light')
+    await button('查看源码').click()
+    await expect(page.locator('pre')).toContainText('html')
+    await search.fill('no-such-control-xyz')
+    await expect(page.getByText(/没有匹配项/)).toBeVisible()
+    await search.fill('miuix')
+    await expect(page.locator('pre')).toContainText('.kt')
+    await page.keyboard.press('Escape')
+    const toggle = page.getByRole('switch')
+    await toggle.click()
+    await expect(toggle).not.toBeChecked()
+    await page.getByRole('slider').press('End')
+    await expect(toggle).toBeChecked()
+    await audit()
+    await button('下一个组件').click()
+    await button('收藏镜头').click()
+    await expect(button('取消收藏')).toBeVisible()
+    await button('下一个组件').click()
+    await button('查看摄影信息').click()
+    await expect(page.getByRole('dialog')).toBeVisible()
+    await audit()
+    await page.keyboard.press('Escape')
+    await expect(button('查看摄影信息')).toBeFocused()
+    await button('动效实验').first().click()
+    await page.getByRole('radio', { name: '回弹' }).click()
+    await page.getByRole('slider').press('Home')
+    await expect(page.getByRole('slider')).toHaveAttribute('aria-valuenow', '100')
+    await audit()
+    await page.getByRole('navigation').getByText('设计规范').click()
+    await audit()
+    await button('序幕').click()
+    await expect(page.locator('main .title')).toHaveCount(1)
+    await expect(page.locator('main .desk')).toHaveCount(0)
+    await page.reload()
+    await expect(page.getByRole('navigation')).toBeVisible()
+    await page.keyboard.press('ArrowRight')
+    await button('下一个组件').click()
+    await expect(button('取消收藏')).toBeVisible()
+    expect(errors).toEqual([])
+  })
+}

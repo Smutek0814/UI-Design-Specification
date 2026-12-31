@@ -25,3 +25,8 @@
 ## 内置上游源码
 
 components/upstream 下 13 个源码目录分别保留各自授权、版权声明和包内许可。仓库与提交见 manifest.json，逐文件摘要见同名 .sha256。快照排除了依赖缓存及测试、文档音视频，长路径图像映射见 renamed。字体文件适用各字体随附条款。项目原创许可只适用于原创部分。
+
+
+## After Hours 的素材与集成
+
+展厅使用 Unsplash 街头实拍。照片地址、许可、字体、图标及直接编译的第三方源码声明在 demos/web/public/CREDITS.txt 和同目录文本文件中。原片按 CSS 布局进行取景和亮度调整。Web 端使用 Vite 别名解析本地 shadcn/ui 的 cn 帮助函数，Sonner 直接读取 src，Embla 采用运行时入口，Lucide 从 SVG 原文件按需打包。第三方内容按原许可使用。
