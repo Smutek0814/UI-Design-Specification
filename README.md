@@ -2,7 +2,7 @@
 
 [网页展厅](demos/web) · [Windows 桌面版](demos/windows) · [Android 账本](demos/android) · [iOS 账本](demos/apple) · [构建与验收](demos/README.md)
 
-[下载四端交付物及校验文件](https://github.com/Smutek0814/UI-Design-Specification/releases/tag/after-hours-v1) · Windows 需 WebView2，Android 提供调试包。iOS 提供模拟器实录及需自行签名的设备包。
+[下载 iOS 26 液态玻璃版](https://github.com/Smutek0814/UI-Design-Specification/releases/tag/ledger-ios-v1.1) · [下载 Web、Windows 与 Android](https://github.com/Smutek0814/UI-Design-Specification/releases/tag/after-hours-v1) · Windows 需 WebView2，Android 提供调试包。iOS 提供模拟器实录及需自行签名的设备包。
 
 ## After Hours · 一张雨夜照片，四幕交互
 
@@ -24,11 +24,11 @@
 
 ## 小账 · 同一笔支出如何改变两端账单
 
-Android 通过本地 Miuix 和 Compose 实现，iOS 使用 SwiftUI。录入金额后，分类占比、支出和结余一起刷新。切换月份或重启应用可以复核保存结果。
+Android 通过本地 Miuix 和 Compose 实现，iOS 26+ 使用 SwiftUI 原生 Liquid Glass。底部玻璃胶囊可切换月份，旁边的「记一笔」打开表单。开启降低透明度后，底栏切换为实底。录入金额后，分类占比、支出和结余一起刷新。切换月份或重启应用可以复核保存结果。
 
-| Android · 模拟器 | iOS · iPhone 模拟器 |
+| Android · 模拟器 | iOS 26 · Liquid Glass |
 | :---: | :---: |
-| ![Android 打开记账弹层、选交通、输入 42 元并保存，明细和占比同步刷新](demos/previews/android.gif) | ![iOS 重启后读取流水，切换月份，打开详情并确认删除，结余随之变化](demos/previews/ios.gif) |
+| ![Android 打开记账弹层、选交通、输入 42 元并保存，明细和占比同步刷新](demos/previews/android.gif) | ![iOS 26 浮动操作栏打开记账表单、切换月份、展开详情与删除确认](demos/previews/ios.gif) |
 | [Kotlin 入口](demos/android/src/main/java/design/ledger/LedgerActivity.kt) | [SwiftUI 入口](demos/apple/Sources/Ledger.swift) · [构建与 UI 测试](.github/workflows/gallery-apple.yml) |
 
 ## 快速体验

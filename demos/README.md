@@ -5,7 +5,7 @@
 | Web | [After Hours](web/src/main.jsx)，React 与 Vite | Edge 的 320、390、768、1440 四种宽度，交互和 axe 自动检查。预览录自真实浏览器 |
 | Windows | [Kinetic](windows/Kinetic.csproj)，WPF 与 WebView2 | 发布 win-x64 自包含程序，运行宿主并通过 WebView2 捕获四幕交互 |
 | Android | [小账](android/src/main/java/design/ledger/LedgerActivity.kt)，Kotlin、Compose、Miuix | Android 模拟器安装 APK，新增、切月、错误处理、重启、取消和确认删除 |
-| iOS | [小账](apple/Sources/Ledger.swift)，SwiftUI | [macOS 构建与交互测试](https://github.com/Smutek0814/UI-Design-Specification/actions/runs/52293928164)，iPhone 模拟器录屏和 arm64 设备编译 |
+| iOS | [小账](apple/Sources/Ledger.swift)，SwiftUI | [macOS 构建与交互测试](https://github.com/Smutek0814/UI-Design-Specification/actions/runs/52961896508)，iPhone 模拟器录屏和 arm64 设备编译 |
 
 ## 打开展厅
 
@@ -33,7 +33,7 @@ python -m http.server 4173 --bind 127.0.0.1 --directory dist/showroom
 | [Web](previews/web.gif) 和 [目录](previews/library.gif) | Playwright 驱动 Edge，记录鼠标、键盘操作和浏览器绘制的连续帧 |
 | [Windows](previews/windows.gif) | 本机 WPF 测试宿主通过 WebView2 捕获画面，在连续帧之间触发与键盘相同的章节切换 |
 | [Android](previews/android.gif) | 模拟器录屏，使用 adb 操作表单，金额通过键盘输入 |
-| [iOS](previews/ios.gif) | iPhone 模拟器用 simctl 录制 XCUITest 流程，连续截取重开、切月和确认删除一段 |
+| [iOS](previews/ios.gif) | iPhone 模拟器用 simctl 录制 XCUITest 流程，节选浮动操作栏打开表单、切月及删除确认两段 |
 
 ## Windows
 
@@ -58,9 +58,11 @@ adb shell am start -n design.ledger/.LedgerActivity
 
 ## iOS
 
-需要 macOS、Xcode、XcodeGen 与 iOS 17 或更新版本。执行 `bash demos/apple/build.sh simulator` 生成工程、启动 iPhone 模拟器并运行 [UI 测试](apple/UITests/LedgerTests.swift)。在新测试模拟器运行，保持初始账本为空。录屏和截图输出到 demos/apple/build。录屏从系统启动开始，README 节选重启与删除时的连续画面。
+用 macOS、Xcode 26 或更新版本、XcodeGen 和 iOS 26 模拟器构建。最低部署目标为 iOS 17。执行 `bash demos/apple/build.sh simulator` 生成工程、启动 iPhone 模拟器并运行 [UI 测试](apple/UITests/LedgerTests.swift)。在新测试模拟器运行，保持初始账本为空。录屏和截图输出到 demos/apple/build。录屏从系统启动开始，README 节选两段实际操作。测试会查找原生液态玻璃操作栏，运行前保持系统默认透明度。
 
-`bash demos/apple/build.sh device` 创建用于后续签名的 Ledger.ipa。该包未签名。要在 iPhone 上安装，运行 `xcodegen generate --spec demos/apple/project.yml`，在 Xcode 打开 Ledger 工程，选择自己的开发团队、唯一 Bundle ID 和目标设备，完成签名后运行。模拟器与设备包分别保存在[构建记录](https://github.com/Smutek0814/UI-Design-Specification/actions/runs/52293928164)的 Ledger-simulator 和 Ledger-device。真机签名、安装与 VoiceOver 待验证。
+在 iOS 26 上检查月份胶囊、记账和保存按钮的触控反馈，再用系统设置检查深色、大字号、降低透明度与减弱动态效果。大字号应让操作栏上下排列，切月和打开最后一条流水都不应被遮挡。旧系统与上述辅助功能分支仍需单独验收。
+
+`bash demos/apple/build.sh device` 创建用于后续签名的 Ledger.ipa。该包未签名。要在 iPhone 上安装，运行 `xcodegen generate --spec demos/apple/project.yml`，在 Xcode 打开 Ledger 工程，选择自己的开发团队、唯一 Bundle ID 和目标设备，完成签名后运行。模拟器与设备包分别保存在[构建记录](https://github.com/Smutek0814/UI-Design-Specification/actions/runs/52961896508)的 Ledger-simulator 和 Ledger-device。真机签名、安装与 VoiceOver 待验证。
 
 ## 用三笔记录复算
 
